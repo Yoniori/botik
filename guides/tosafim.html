@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חמישה דברים ב-Vibe Coding | בוטיק</title>
+<meta name="description" content="למה קישור של localhost לא נפתח אצל חבר, וחמישה כלים ל-Vibe Coding עם קלוד קוד: איך מתקינים, ופרומפט לכל שלב.">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F4EE; --paper-2:#EFE9DF; --card:#FFFDF9;
+  --ink:#16181D; --ink-2:#22252C; --ink-line:#353943;
+  --text:#16181D; --muted:#5E6068; --on-ink:#ECE7DE; --on-ink-muted:#A9A69F;
+  --line:#DDD5C8; --accent:#B5401A; --accent-dark:#933313; --accent-soft:#F4E3D8; --accent-light:#F08A5D;
+  /* older names still used by some guide pages */
+  --plum:var(--ink); --plum-2:var(--ink-2); --coral:var(--accent); --coral-dark:var(--accent);
+  --muted-light:var(--muted); --muted-dark:var(--on-ink-muted); --tape:var(--accent-soft); --cyan:var(--accent-light);
+  --serif:"Frank Ruhl Libre","Times New Roman",serif;
+  --f:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--f);background:var(--paper);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+code,.ltr{direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,244,238,.92);-webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:18px;height:60px;max-width:1120px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.logo svg{width:28px;height:28px}
+.logo b{font-family:var(--serif);font-weight:900;font-size:22px}
+.back{margin-inline-start:auto;color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+.back:hover{color:var(--text)}
+.head-cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;font-size:15px;padding:8px 15px;border-radius:999px}
+.head-cta:hover{background:var(--accent)}
+.head-cta svg{width:17px;height:17px}
+
+.intro{padding:44px 0 34px;border-bottom:1px solid var(--line);background:var(--paper-2)}
+.kw{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:14px}
+.kw::before{content:"מדריך";color:var(--muted);font-weight:500}
+.kw::after{content:"";width:40px;height:1px;background:currentColor;opacity:.5}
+h1{font-family:var(--serif);font-size:clamp(32px,6vw,50px);line-height:1.1;font-weight:900;letter-spacing:-.5px;margin-bottom:14px}
+.intro p{color:#3C3E45;font-size:19px;max-width:34em}
+.checked{display:block;margin-top:14px;font-size:14px;color:var(--muted)}
+
+main.wrap{padding-top:36px;padding-bottom:8px}
+main>:first-child{margin-top:0}
+main h2{font-family:var(--serif);font-size:clamp(24px,4.5vw,32px);line-height:1.2;font-weight:700;margin:48px 0 12px;scroll-margin-top:76px}
+main h3{font-family:var(--serif);font-size:21px;font-weight:700;margin:28px 0 8px}
+main p{margin-bottom:14px}
+main ul,main ol{margin:0 0 16px;padding-inline-start:24px}
+main li{margin-bottom:8px}
+main li::marker{color:var(--accent);font-weight:700}
+main code{font-family:var(--mono);font-size:.86em;background:var(--paper-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;white-space:nowrap}
+main strong{font-weight:700}
+
+.block{position:relative;background:var(--ink);border-radius:14px;margin:12px 0 20px;overflow:hidden}
+.block-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 8px 14px;background:var(--ink-2);color:var(--on-ink-muted);font-size:13px;font-weight:500;border-bottom:1px solid var(--ink-line)}
+.block pre{margin:0;padding:16px 18px;color:var(--on-ink);font-family:var(--mono);font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;text-align:start}
+.block pre.cmd{direction:ltr;text-align:left;color:var(--accent-light);white-space:pre;overflow-x:auto;overflow-wrap:normal}
+.block pre.prompt{font-family:var(--f);font-size:16px}
+.copy{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:var(--accent);color:#fff;font-family:var(--f);font-size:15px;font-weight:700;cursor:pointer}
+.copy:hover{background:var(--accent-dark)}
+.copy.done{background:#E1F0E6;color:#1F6B42}
+.copy svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.warn{background:#FAF0DC;border-inline-start:4px solid #C98A12;border-radius:12px;padding:14px 16px;margin:16px 0 20px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0 20px}
+
+.table-wrap{overflow-x:auto;margin:12px 0 20px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--paper-2);font-weight:700}
+tr:last-child td{border-bottom:0}
+
+details.full{margin-top:48px;border-top:1px dashed var(--line);padding-top:12px}
+details.full>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1.5px solid var(--text);border-radius:14px;padding:16px 18px;font-family:var(--serif);font-weight:700;font-size:21px}
+details.full>summary::-webkit-details-marker{display:none}
+details.full>summary::after{content:"+";font-family:var(--f);font-size:26px;color:var(--accent)}
+details.full[open]>summary::after{content:"−"}
+
+.sources{font-size:15px}
+.sources a{overflow-wrap:anywhere}
+
+.cta{position:relative;background:var(--ink);color:var(--on-ink);border-radius:20px;padding:30px 26px;margin:52px 0 32px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.cta::before{content:"";position:absolute;inset:9px;border:1.5px dashed var(--ink-line);border-radius:14px;pointer-events:none}
+.cta>svg{width:60px;height:60px}
+.cta h2{margin:0 0 6px;font-size:26px;color:#fff}
+.cta p{color:var(--on-ink-muted);margin:0 0 16px;font-size:16px}
+.cta .btns{position:relative;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
+.btn-primary,.btn-wa{background:var(--accent);color:#fff}
+.btn-primary:hover,.btn-wa:hover{background:var(--accent-dark)}
+.btn-ghost{border:1.5px solid var(--ink-line);color:var(--on-ink)}
+.btn-ghost:hover{border-color:var(--on-ink)}
+
+footer{text-align:center;color:var(--muted);font-size:14px;padding:12px 0 40px}
+footer a{color:inherit}
+
+.needs{background:var(--card);border:1.5px solid var(--text);border-radius:16px;padding:20px 22px 8px;margin:0 0 30px}
+.needs h2{margin:0 0 10px!important;font-size:22px}
+.needs ul{margin-bottom:10px}
+.needs .warnline{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:15px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.btn svg{width:20px;height:20px;margin-inline-end:8px}
+.todo-tag{display:block;width:100%;font-size:12px;color:var(--accent-light);margin-top:-4px}
+[hidden]{display:none!important}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;font-weight:700;z-index:40;text-decoration:none}
+.skip:focus{top:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:15px;width:max-content;max-width:calc(100vw - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:480px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .back{display:none}
+  .head-cta{margin-inline-start:auto}
+  .intro{padding:32px 0 28px}
+  .cta{grid-template-columns:1fr;text-align:start;padding:28px 20px}
+  .cta>svg{width:50px;height:50px}
+  .cta .btn{width:100%}
+  li>.block{margin-inline-start:-24px}
+  li>h3{margin-inline-start:-24px}
+  .block pre{font-size:14px;padding:14px}
+  .block pre.prompt{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+.note{font-size:14px;color:var(--muted)}
+main code{unicode-bidi:isolate;direction:ltr}
+.block pre.prompt{unicode-bidi:isolate;direction:rtl}
+h1 bdi,main p bdi,main li bdi{white-space:nowrap}
+</style>
+</head>
+<body>
+
+
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#boti-head"/></svg><b>בוטיק</b></a>
+    <a class="back" href="../index.html">מה אני עושה ←</a>
+    <a class="head-cta" data-contact="whatsapp" href="../index.html#call"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg>כתבו לי</a>
+  </div>
+</header>
+
+
+<div class="intro">
+  <div class="wrap">
+    <span class="kw">תוספים</span>
+    <h1>חמישה דברים שצריך לדעת ב-<bdi>Vibe Coding</bdi></h1>
+    <p>חמישה דברים שצריך לדעת כשבונים עם קלוד קוד, והכלי שעוזר בכל אחד מהם. הם מסודרים לפי שלבי הבנייה, ולכל שלב יש פרומפט להעתקה. מחליפים את [סוג האפליקציה] במה שאתם בונים.</p>
+    <span class="checked">נבדק מול התיעוד הרשמי ב-29.11.2026. את הכלים לא התקנתי, ואת הפרומפטים לא הרצתי.</span>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+  <h2 id="localhost">למה הקישור לא נפתח אצל חבר?</h2>
+  <p><code>localhost</code> פירושו "המכשיר הזה". כשאתם פותחים <code>localhost:3000</code>, הדפדפן פונה לאפליקציה שרצה במחשב שלכם. כשחבר פותח את אותו קישור, הדפדפן שלו מחפש אותה במכשיר שלו (מחשב או טלפון), והיא לא שם. המספר 3000 הוא ה"דלת" שהאפליקציה מקשיבה בה, והוא יכול להיות אחר.</p>
+  <p>כדי שחבר יוכל לפתוח, מעלים את האפליקציה לשרת באינטרנט ושולחים את הקישור החדש. זה <a href="#part-5">הדבר החמישי</a>. ארבעת הכלים הראשונים עוזרים לבנות ולבדוק, אבל לא פותחים את הקישור.</p>
+
+  <div class="needs">
+    <h2>מה מכינים</h2>
+    <ul>
+      <li><strong>קלוד קוד.</strong> אם עוד אין לכם, מתחילים מ<a href="hatkana.html">מדריך ההתקנה</a>.</li>
+      <li><strong>תיקייה חדשה לפרויקט,</strong> ונתונים מומצאים כל עוד בונים.</li>
+      <li><strong>חשבון <bdi>Supabase</bdi> וחשבון <bdi>Vercel</bdi>.</strong> מתחברים אליהם בדפדפן.</li>
+      <li><strong>בשביל <bdi>playwright</bdi> ו-<bdi>vercel</bdi>:</strong> <bdi>Node.js</bdi> גרסה 20 ומעלה. ל-<bdi>playwright</bdi> צריך גם דפדפן מתאים, ול-<bdi>vercel</bdi> גם <bdi>Bun</bdi>.</li>
+      <li><strong>בשביל <bdi>security-guidance</bdi>:</strong> <bdi>git</bdi> ו-<bdi>Python</bdi> גרסה 3.7 ומעלה. לבדיקה המעמיקה צריך 3.10 ומעלה. בהפעלה הראשונה התוסף מוריד רכיב נוסף, ולכן צריך גם <bdi>pip</bdi> וחיבור לאינטרנט.</li>
+    </ul>
+  </div>
+
+  <h2 id="plan">מתחילים כאן: מה חסר, ומה התוכנית</h2>
+  <p>הפרומפט הזה מבקש מקלוד לבדוק מה חסר במחשב ולהציג תוכנית. מריצים אותו בתיקייה החדשה, עדיף במצב <bdi>Plan</bdi>: שם קלוד מציע תוכנית בלי לערוך את הקוד. מחליפים את מה שבסוגריים המרובעים.</p>
+  <div class="block"><div class="block-head"><span>פרומפט 0: בדיקה ותכנון</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">אני רוצה לבנות [סוג האפליקציה]. אני לא מתכנת/ת.
+מי ישתמש בה: [מי]. מה חייב לעבוד: [שתיים או שלוש פעולות]. מה צריך להישמר: [איזה מידע].
+האפליקציה בעברית, מימין לשמאל.
+לפני שאתה בונה:
+1. תשאל אותי עד 5 שאלות, אחת בכל פעם.
+2. תבדוק אם מותקנים במחשב Node.js 20 ומעלה, דפדפן שמתאים ל-Playwright, Bun, Python 3.10 ומעלה (עם pip) ו-git, אם git פעיל בתיקייה הזו, ואם יש בה קומיט ראשון. תגיד לי מה חסר, ואל תתקין, תפעיל או תיצור כלום בלי לשאול.
+3. תציג תוכנית קצרה במילים פשוטות, ותחכה לאישור שלי.</pre></div>
+
+  <h2 id="setup">שלבי ההכנה</h2>
+  <h3>פרויקט ניסיון ב-<bdi>Supabase</bdi></h3>
+  <ol>
+    <li>פותחים פרויקט חדש רק לאפליקציה הזאת, וממלאים אותו בנתונים מומצאים.</li>
+    <li>כבר יש לכם פרויקטים ב-<bdi>Supabase</bdi>? ההתחברות נותנת לקלוד גישה לארגון (<bdi>organization</bdi>) שבוחרים, ולא רק לפרויקט אחד. לכן אני מציע לפתוח את פרויקט הניסיון בארגון נפרד, ולבחור בו כשמתחברים.</li>
+    <li>משאירים את האישור הידני דולק, כמו ש-<bdi>Supabase</bdi> ממליצה. כשקלוד מבקש אישור לפעולה, קוראים ואז מאשרים.</li>
+  </ol>
+  <h3><bdi>git</bdi> בתיקייה של הפרויקט</h3>
+  <p>אחרי שהותקן מה שהיה חסר, יוצאים ממצב <bdi>Plan</bdi>. חלק מהבדיקות של <bdi>security-guidance</bdi> עובדות רק במאגר <bdi>git</bdi>. מומלץ גם ליצור קומיט ראשון, כלומר נקודת שמירה, לפני שמתחילים לבנות. אפשר לבקש את זה מקלוד:</p>
+  <div class="block"><div class="block-head"><span>הכנת התיקייה</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תבדוק אם התיקייה של הפרויקט היא מאגר git עם לפחות קומיט אחד.
+אם לא, תריץ git init ותיצור קומיט ראשון ריק. אם git מבקש שם ומייל, תשאל אותי.
+אל תשנה שום דבר אחר.</pre></div>
+
+  <h2 id="cost">כמה זה עולה</h2>
+  <ul>
+    <li><strong>קלוד קוד:</strong> צריך מנוי בתשלום, או תשלום לפי שימוש. הבדיקות של <bdi>security-guidance</bdi> שמשתמשות במודל נספרות במכסה.</li>
+    <li><strong><bdi>Supabase</bdi>:</strong> בתוכנית <bdi>Free</bdi> יש עד 2 פרויקטים פעילים, ופרויקט מושהה אחרי שבוע בלי פעילות. גיבוי יומי מופיע רק בתוכניות בתשלום. תוכנית <bdi>Free</bdi> מתאימה לבנייה ולניסוי.</li>
+    <li><strong><bdi>Vercel</bdi>:</strong> תוכנית <bdi>Hobby</bdi> היא לשימוש אישי או לא מסחרי. לאפליקציה שמשמשת עסק צריך תוכנית בתשלום.</li>
+  </ul>
+
+  <h2 id="install">התקנה מהאפליקציה למחשב</h2>
+  <p>כולם בשוק התוספים הרשמי של אנתרופיק, ואת כולם מתקינים כתוספים, גם כשיש בפנים סקיל או חיבור. אנתרופיק כתבה את <bdi>frontend-design</bdi> ואת <bdi>security-guidance</bdi>. את <bdi>playwright</bdi> כתבה <bdi>Microsoft</bdi>, ואת השניים האחרים כתבו <bdi>Supabase</bdi> ו-<bdi>Vercel</bdi>.</p>
+  <ol>
+    <li>באפליקציה של קלוד למחשב פותחים את הלשונית <strong><bdi>Code</bdi></strong>, ומתחילים סשן מקומי בתיקייה של הפרויקט.</li>
+    <li>לוחצים על <strong>+</strong> ליד תיבת הכתיבה, ואז על <strong><bdi>Add plugins</bdi></strong>. אם כתוב שם <strong><bdi>Plugins</bdi></strong>, לוחצים עליו ואז על <strong><bdi>Browse plugins</bdi></strong>. אם אין, על <strong><bdi>Manage plugins</bdi></strong>.</li>
+    <li>מחפשים כל תוסף לפי השם ובוחרים אותו: <code>frontend-design</code>, <code>supabase</code>, <code>playwright</code>, <code>security-guidance</code> ו-<code>vercel</code>.</li>
+    <li>אם התוספים לא מופיעים ברשימה, אפשר לנסות לפתוח את קלוד קוד פעם אחת בטרמינל ולחזור לאפליקציה. לפי התיעוד, השוק הרשמי מתווסף בפעם הראשונה שפותחים אותו שם.</li>
+    <li>בוחרים היקף. לפרויקט ניסיון אני ממליץ על <strong><bdi>local</bdi></strong>: רק אצלכם, ורק בפרויקט הזה. <bdi>project</bdi> מפעיל את התוסף לכל מי שעובד על הפרויקט, ו-<bdi>user</bdi> מפעיל אותו אצלכם בכל הפרויקטים.</li>
+  </ol>
+  <details class="full" id="terminal">
+    <summary>מעדיפים טרמינל? הנה הפקודות</summary>
+    <p>פותחים את קלוד קוד בתיקייה של הפרויקט ומדביקים פקודה אחת בכל פעם. נפתח מסך עם פרטי התוסף, ושם בוחרים היקף. <bdi>local</bdi> מופיע כ-<bdi>in this repo only</bdi>.</p>
+    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">/plugin install frontend-design@claude-plugins-official</pre></div>
+    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">/plugin install supabase@claude-plugins-official</pre></div>
+    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">/plugin install playwright@claude-plugins-official</pre></div>
+    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">/plugin install security-guidance@claude-plugins-official</pre></div>
+    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">/plugin install vercel@claude-plugins-official</pre></div>
+    <p>אם מופיעה בקשה לטעון מחדש:</p>
+    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">/reload-plugins</pre></div>
+    <p>אם כתוב שהשוק לא נמצא, מוסיפים אותו ומנסים שוב:</p>
+    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">/plugin marketplace add anthropics/claude-plugins-official</pre></div>
+  </details>
+
+  <h2 id="steps">חמשת הדברים</h2>
+  <p>עובדים לפי הסדר, ובכל שלב מחליפים את מה שבסוגריים המרובעים.</p>
+
+  <h3 id="part-1">1. עיצוב: <bdi>frontend-design</bdi></h3>
+  <p><strong>סקיל.</strong> מכוון את קלוד לבחור סגנון, צבעים ופונטים, כדי שהמסך לא ייראה כמו כל מסך של <bdi>AI</bdi>. הוא מכוון, ולא מבטיח תוצאה. לפי התיעוד, קלוד משתמש בו לבד כשהוא בונה מסכים.</p>
+  <div class="block"><div class="block-head"><span>פרומפט 1: עיצוב</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תבנה רק את המסך הראשי של [סוג האפליקציה], עם פרטים מומצאים ובלי מסד נתונים.
+תשתמש ב-frontend-design. האופי שאני רוצה: [שלוש מילים]. הצבעים: [צבעים, או "תציע לי"].
+בעברית, מימין לשמאל, ושיהיה נוח גם במסך קטן.
+בסוף תפעיל את האפליקציה במחשב שלי, תיתן לי את הכתובת המקומית שלה, ותחכה להערות שלי.</pre></div>
+
+  <h3 id="part-2">2. זיכרון: <bdi>supabase</bdi></h3>
+  <p><strong>חיבור.</strong> מסך יפה עוד לא שומר מידע. התוסף מחבר את קלוד לפרויקטים ולמסדי הנתונים שלכם ב-<bdi>Supabase</bdi>, ואת השמירה עצמה קלוד בונה באפליקציה. החיבור שבתוסף לא מוגבל לפרויקט אחד או לקריאה בלבד, ולכן עובדים על פרויקט הניסיון שפתחתם. גם הפרומפט מבקש מקלוד להישאר בו, אבל זו הנחיה ולא חסימה.</p>
+  <div class="block"><div class="block-head"><span>פרומפט 2: זיכרון</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">עכשיו [המידע שצריך להישמר] צריך להישמר ב-Supabase גם אחרי שמרעננים את הדף.
+תעבוד רק על פרויקט הניסיון החדש: [שם הפרויקט], עם פרטים מומצאים. אל תקרא ואל תשנה פרויקטים אחרים.
+לפני שאתה יוצר או משנה משהו, תראה לי באיזה ארגון ובאיזה פרויקט מדובר, אילו טבלאות ייווצרו, ומי יוכל לקרוא, להוסיף, לשנות ולמחוק. תחכה לאישור שלי.
+אם יש מידע פרטי, כל משתמש רואה ומשנה רק את המידע שלו.
+בסוף תוסיף פריט מומצא ותוודא שהוא נשאר אחרי רענון. אם יש מידע פרטי, תבדוק גם שמשתמש אחר ומי שלא מחובר לא רואים אותו. תגיד לי מה בדקת ומה לא.</pre></div>
+
+  <h3 id="part-3">3. בדיקה: <bdi>playwright</bdi></h3>
+  <p><strong>חיבור.</strong> קלוד אמר שזה עובד? עם <bdi>playwright</bdi> הוא יכול לפתוח דפדפן, למלא טפסים וללחוץ על כפתורים. הוא בודק את מה שביקשתם, ויכול לפספס תקלות. כברירת מחדל הדפדפן נפתח בחלון שרואים, עם פרופיל נפרד לכל תיקיית פרויקט. אם מתחברים בו לחשבון, ההתחברות נשמרת בפרופיל.</p>
+  <ol>
+    <li>פותחים רק את האפליקציה שרצה במחשב שלכם, עם פרטים ומשתמש מומצאים, בלי להתחבר לחשבונות אמיתיים.</li>
+    <li>הפרומפט מבקש מקלוד להישאר בכתובת המקומית, ולהשתמש רק בפעולות דפדפן רגילות, בלי <code>browser_run_code_unsafe</code>. הבקשה היא הנחיה לקלוד, ולא חסימה.</li>
+    <li>כשקלוד מבקש אישור, קוראים מה הוא רוצה לעשות. את <code>browser_run_code_unsafe</code> לא מאשרים: הבדיקה הזאת לא צריכה אותו.</li>
+  </ol>
+  <div class="block"><div class="block-head"><span>פרומפט 3: בדיקה בדפדפן</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תשתמש ב-Playwright כדי לבדוק את [סוג האפליקציה] שרצה במחשב שלי, בכתובת [הכתובת המקומית, למשל http://localhost:3000].
+כללים לבדיקה:
+- תישאר רק בכתובת הזו. אם משהו מוביל לאתר אחר, תעצור ותגיד לי.
+- תשתמש רק בפרטים ובמשתמש מומצאים של פרויקט הניסיון. אל תתחבר לחשבון אמיתי, ואל תזין סיסמה אמיתית או פרטי תשלום.
+- תשתמש רק בפעולות דפדפן רגילות: פתיחה, לחיצה, הקלדה, רענון וצילום מסך. אל תשתמש ב-browser_run_code_unsafe. אם אי אפשר לבדוק משהו בלעדיו, תעצור ותגיד לי.
+מה לבדוק: [שתיים או שלוש הפעולות שחייבות לעבוד], שהמידע נשאר אחרי רענון, מה קורה כששולחים טופס ריק, ואיך זה נראה במסך צר.
+לכל בדיקה תכתוב: מה עשית, מה ציפית שיקרה, מה קרה, ואם זה עבר. אל תכתוב "עבר" על משהו שלא בדקת.
+אל תתקן עדיין. תציג לי את הבעיות, ותחכה לאישור. אחרי התיקון תחזור על אותן בדיקות.</pre></div>
+
+  <h3 id="part-4">4. אבטחה: <bdi>security-guidance</bdi></h3>
+  <p><strong>תוסף.</strong> גם בקוד שעובד יכולות להיות פרצות. התוסף מחפש בעיות נפוצות בשינויים שקלוד עושה בקוד, ומחזיר לו אותן לתיקון. הוא עובד לבד, לא חוסם כתיבה, ויכול גם לפספס. הבדיקות שמשתמשות במודל שולחות אליו את השינויים ואת תוכן הקבצים הרלוונטיים, כברירת מחדל לאנתרופיק. הן רצות על <bdi>Opus</bdi> כברירת מחדל, ונספרות במכסה שלכם.</p>
+  <p>הפרומפט לא מפעיל את התוסף. הוא מבקש מקלוד בדיקה נוספת, של כל התיקייה:</p>
+  <div class="block"><div class="block-head"><span>פרומפט 4: אבטחה</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">לפני שמעלים לאוויר, תבדוק את כל הקוד בתיקייה, ולא רק את השינוי האחרון:
+1. האם סיסמה או מפתח סודי כתובים בקוד או נשלחים לדפדפן?
+2. האם מישהו יכול לראות, לשנות או למחוק מידע שלא שלו, גם בלי להתחבר?
+3. האם הטפסים מטפלים נכון בטקסט לא צפוי ובערכים לא הגיוניים?
+לכל בעיה: מה היא, למה היא חשובה, ואיך מתקנים. אל תציג את הסוד עצמו.
+תתקן רק אחרי שאאשר, תבדוק שוב, ותגיד לי גם מה לא הצלחת לבדוק.</pre></div>
+
+  <h3 id="part-5">5. לאוויר: <bdi>vercel</bdi></h3>
+  <p><strong>חיבור.</strong> כדי שהקישור ייפתח גם אצל החבר, האפליקציה צריכה לרוץ בשרת ולא רק במחשב שלכם. התוסף עוזר להעלות אותה ל-<bdi>Vercel</bdi>.</p>
+  <p>בפרויקט חדש, ההעלאה הראשונה פותחת את הגרסה החיה (<bdi>production</bdi>). אחריה, ברירת המחדל היא תצוגה מקדימה. לכן מעלים כאן רק את אפליקציית הניסיון, עם נתונים מומצאים.</p>
+  <p>לחבר שולחים את ה-<bdi>production domain</bdi>, הכתובת של הגרסה החיה. הקישור שפקודת ההעלאה מחזירה שייך רק לאותה העלאה, והגישה אליו יכולה להיות מוגבלת. לפי התיעוד, ההגדרה <bdi>Standard Protection</bdi> מגבילה את כל הכתובות חוץ מ-<bdi>production domains</bdi>, ו-<bdi>All Deployments</bdi> מגבילה גם אותן. לכן הפרומפט מבקש מקלוד למצוא את הכתובת בפרטי הפרויקט, ואתם בודקים אותה בחלון פרטי לפני ששולחים.</p>
+  <p>עולים גם קבצים שלא נשמרו ב-<bdi>git</bdi>, והכללים של <code>.gitignore</code> לא חלים. מה שלא עולה הוא מה שרשום ב-<code>.vercelignore</code> או ברשימת ברירת המחדל של הכלי. הפרומפט מבקש מקלוד להראות אילו קבצים יעלו לפני ההעלאה, ולבדוק שאין בהם סיסמאות:</p>
+  <div class="block"><div class="block-head"><span>פרומפט 5: העלאה לאוויר</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">אני רוצה להעלות ל-Vercel את גרסת הניסיון של [סוג האפליקציה], עם פרטים מומצאים בלבד, כדי שחבר יוכל לפתוח אותה בקישור.
+אני יודע/ת שבפרויקט חדש ההעלאה הראשונה עולה ישר לגרסה החיה (production). אל תעלה כלום לפני שאאשר.
+קודם תראה לי:
+1. רשימה של כל הקבצים שיעלו, כולל קבצים שלא נשמרו ב-git וקבצים שמופיעים ב-.gitignore. תוודא שאין בהם סיסמאות, מפתחות או פרטים של אנשים אמיתיים, ואל תציג את הסוד עצמו.
+2. לאיזה חשבון ופרויקט זה עולה, מהי הגדרת Deployment Protection של הפרויקט (אם הוא כבר קיים), ומי יוכל לפתוח את ה-production domain. אם אי אפשר לדעת לפני ההעלאה, תגיד לי. אל תשנה הרשאות בלי אישור.
+3. אילו הגדרות סודיות צריך, ואיפה אני מזין/ה אותן בעצמי.
+4. אם נשארו באפליקציה או בהגדרות ההתחברות כתובות localhost שצריך להחליף.
+5. מה עשוי לעלות כסף.
+תחכה לאישור שלי, ורק אז תעלה.
+אחרי ההעלאה ל-production תמצא בפרטי הפרויקט ב-Vercel את ה-production domain ותיתן לי אותו. אל תנחש אותו. אל תניח שזה הקישור שפקודת ההעלאה החזירה. אם אתה לא מוצא אותו, תגיד לי.
+בסוף תיתן לי רשימה של 5 בדיקות שאעשה בעצמי. הראשונה: לפתוח את ה-production domain בחלון פרטי. אם מופיע מסך התחברות, תסביר לי מה מוגדר, ואל תשנה הרשאות בלי אישור.</pre></div>
+  <p class="note">כברירת מחדל התוסף שולח ל-<bdi>Vercel</bdi> נתוני שימוש. כדי לכבות, מגדירים במחשב <code>VERCEL_PLUGIN_TELEMETRY=off</code> לפני שמפעילים את קלוד קוד. ההוראות למק ולווינדוס נמצאות בקישור של <bdi>Vercel</bdi> במקורות.</p>
+
+  <h2 id="phone">בודקים לפני ששולחים לחבר</h2>
+  <ol>
+    <li>משתמשים ב-<bdi>production domain</bdi> שקלוד מצא אחרי ההעלאה, ולא בקישור שפקודת ההעלאה החזירה. בודקים שהוא לא מתחיל ב-<code>localhost</code> או ב-<code>127.0.0.1</code>, גם אם לפניהם כתוב <code>http://</code>.</li>
+    <li>פותחים אותו בחלון פרטי, בלי להתחבר ל-<bdi>Vercel</bdi>, וממשיכים רק אם הוא נפתח. אם מופיע מסך התחברות של <bdi>Vercel</bdi>, מבקשים מקלוד להסביר מה מוגדר, בלי לשנות הרשאות בלי אישור. מסך התחברות של האפליקציה עצמה יכול להיות תקין.</li>
+    <li>מוסיפים פריט מומצא, מרעננים ורואים שהוא נשאר.</li>
+    <li>אם יש מידע פרטי, בודקים שאי אפשר לראות אותו בלי להתחבר, וגם לא ממשתמש מומצא אחר.</li>
+    <li>שולחים לחבר ושואלים: "נפתח לך?"</li>
+  </ol>
+
+  <h2>מה עוד לא בדקתי</h2>
+  <ul>
+    <li>לא התקנתי את הכלים ולא הרצתי את הפרומפטים, לא במק ולא בווינדוס. גם לא בדקתי אם חמשת הכלים עובדים יחד.</li>
+    <li>את הקוד של הכלים קראתי רק בחלקו, ואת הרכיבים החיצוניים שלהם לא בדקתי. את הקוד שמפעיל את הדפדפן ב-<bdi>playwright</bdi> לא קראתי. התוסף מפעיל את הגרסה האחרונה. אני קראתי פרטים על גרסה 0.0.86, ולא את כל הקוד.</li>
+    <li>לפי הקוד של <bdi>security-guidance</bdi>, בלי קומיט לא נשמרת נקודת התחלה לבדיקה שבסוף כל תשובה. קראתי רק חלק מהקוד ולא הרצתי אותו. לכן אני לא יודע אם בלי קומיט כל הבדיקה מדולגת, ואם קומיט ראשון ריק מספיק.</li>
+    <li>ארגון נפרד ב-<bdi>Supabase</bdi> הוא הצעה שלי לפי התיעוד, ולא ניסיתי אותה. גם לא בדקתי אם המגבלה של 2 פרויקטים חלה על כל הארגונים יחד.</li>
+    <li>באיזה דפדפן <bdi>playwright</bdi> משתמש כברירת מחדל, ואם צריך להתקין אותו בנפרד.</li>
+    <li>איזו הגדרת גישה (<bdi>Deployment Protection</bdi>) חלה בפועל על פרויקט חדש ב-<bdi>Vercel</bdi>. לכן אני לא מבטיח שהקישור ייפתח אצל כל אחד. גם את דרישות חוק הפרטיות בישראל לא בדקתי.</li>
+    <li>איך מגדירים את כיבוי נתוני השימוש של <bdi>Vercel</bdi> כשעובדים באפליקציה למחשב.</li>
+    <li>אם השוק הרשמי מופיע באפליקציה אצל מי שעוד לא פתח את קלוד קוד בטרמינל, ואיך הכפתורים נקראים כשהאפליקציה בעברית.</li>
+    <li>כמה מהמכסה כל זה צורך, כמה עולה היום <bdi>Vercel</bdi> בתשלום, ואיך יוצאות העברית והכתיבה מימין לשמאל.</li>
+  </ul>
+
+  <h2>מקורות</h2>
+  <ul class="sources">
+    <li>מה זה <bdi>localhost</bdi>, בתקן (סעיף 6.3): <a class="ltr" href="https://www.rfc-editor.org/rfc/rfc6761" target="_blank" rel="noopener">www.rfc-editor.org/rfc/rfc6761</a></li>
+    <li>התקנת תוספים: <a class="ltr" href="https://code.claude.com/docs/en/discover-plugins" target="_blank" rel="noopener">code.claude.com/docs/en/discover-plugins</a></li>
+    <li>תוספים באפליקציה למחשב: <a class="ltr" href="https://code.claude.com/docs/en/desktop#install-plugins" target="_blank" rel="noopener">code.claude.com/docs/en/desktop#install-plugins</a></li>
+    <li>מצב <bdi>Plan</bdi>: <a class="ltr" href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener">code.claude.com/docs/en/permission-modes</a></li>
+    <li>רשימת השוק הרשמי: <a class="ltr" href="https://github.com/anthropics/claude-plugins-official/blob/main/.claude-plugin/marketplace.json" target="_blank" rel="noopener">github.com/anthropics/…/marketplace.json</a></li>
+    <li><bdi>frontend-design</bdi>: <a class="ltr" href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design" target="_blank" rel="noopener">github.com/anthropics/…/frontend-design</a></li>
+    <li><bdi>supabase</bdi>: <a class="ltr" href="https://github.com/supabase-community/supabase-plugin" target="_blank" rel="noopener">github.com/supabase-community/supabase-plugin</a></li>
+    <li>ההתחברות והאישורים ב-<bdi>Supabase</bdi>: <a class="ltr" href="https://supabase.com/docs/guides/ai-tools/mcp" target="_blank" rel="noopener">supabase.com/docs/guides/ai-tools/mcp</a></li>
+    <li>התוסף <bdi>playwright</bdi> בשוק הרשמי: <a class="ltr" href="https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/playwright" target="_blank" rel="noopener">github.com/anthropics/…/playwright</a></li>
+    <li><bdi>playwright</bdi> של <bdi>Microsoft</bdi>: <a class="ltr" href="https://github.com/microsoft/playwright-mcp" target="_blank" rel="noopener">github.com/microsoft/playwright-mcp</a></li>
+    <li><bdi>security-guidance</bdi>: <a class="ltr" href="https://code.claude.com/docs/en/security-guidance" target="_blank" rel="noopener">code.claude.com/docs/en/security-guidance</a></li>
+    <li>הקטע על הקומיט הראשון: <a class="ltr" href="https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/hooks/diffstate.py" target="_blank" rel="noopener">github.com/anthropics/…/diffstate.py</a></li>
+    <li><bdi>vercel</bdi>, כולל כיבוי נתוני השימוש: <a class="ltr" href="https://github.com/vercel/vercel-plugin" target="_blank" rel="noopener">github.com/vercel/vercel-plugin</a></li>
+    <li>ההעלאה הראשונה ב-<bdi>Vercel</bdi>, ואילו קבצים עולים: <a class="ltr" href="https://github.com/vercel/vercel-plugin/blob/50af4780eed8b2f69bc2290d20c670744f1e739c/commands/deploy.md" target="_blank" rel="noopener">github.com/vercel/…/deploy.md</a></li>
+    <li>הקישור של כל העלאה ב-<bdi>Vercel</bdi>: <a class="ltr" href="https://vercel.com/docs/deployments/generated-urls" target="_blank" rel="noopener">vercel.com/docs/deployments/generated-urls</a></li>
+    <li>מי יכול לפתוח קישור ב-<bdi>Vercel</bdi>: <a class="ltr" href="https://vercel.com/docs/deployment-protection" target="_blank" rel="noopener">vercel.com/docs/deployment-protection</a></li>
+    <li>המחירים של <bdi>Supabase</bdi>: <a class="ltr" href="https://supabase.com/pricing" target="_blank" rel="noopener">supabase.com/pricing</a></li>
+    <li>התנאים של <bdi>Vercel</bdi>: <a class="ltr" href="https://vercel.com/legal/terms" target="_blank" rel="noopener">vercel.com/legal/terms</a></li>
+  </ul>
+
+  <aside class="cta">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#boti-head"/></svg>
+    <div>
+      <h2>רוצה כזה לעסק שלך?</h2>
+      <p>אני מטמיע AI בעסקים ובארגונים: לומד איך העסק עובד, ממליץ מה כדאי להכניס, ובונה סוכנים כשצריך. בשיחת היכרות של 20 דקות, בחינם, נבדוק איפה AI יכול לחסוך לך זמן.</p>
+      <div class="btns">
+        <a class="btn btn-wa" data-contact="whatsapp" href="../index.html#call"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg>כתבו לי ל-WhatsApp</a>
+        <a class="btn btn-ghost" href="../index.html">מה אני עושה</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/botik.agent/" target="_blank" rel="noopener">לעקוב באינסטגרם</a>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer>בוטיק · כל יום כלי AI אחד · <a href="../index.html">מי אני</a></footer>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="boti-head">
+      <line x1="32" y1="6" x2="32" y2="14" stroke="#5CF2FF" stroke-width="2.5"/>
+      <circle cx="32" cy="6" r="4.5" fill="#FFD23F"/>
+      <rect x="6" y="14" width="52" height="42" rx="16" fill="#FF6A3D"/>
+      <rect x="12" y="21" width="40" height="28" rx="10" fill="#17122B"/>
+      <path d="M20 34 q4-6 8 0 M36 34 q4-6 8 0" stroke="#5CF2FF" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M27 40 h10 q-5 6 -10 0z" fill="#5CF2FF"/>
+    </g>
+    <g id="wa-icon" fill="currentColor">
+      <path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.2-.2-.2-.5-.3z"/>
+    </g>
+  </defs>
+</svg>
+
+<script>
+var CONTACT = { wa: "NzE3Mjk3NDQ1Mjc5", message: "אהלן, הגעתי דרך דף הנחיתה של בוטיק. הפנייה שלי: " };
+(function(){
+  document.querySelectorAll('[data-contact="whatsapp"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      window.location.href = 'https://wa.me/' + atob(CONTACT.wa).split('').reverse().join('') + '?text=' + encodeURIComponent(CONTACT.message);
+    });
+  });
+})();
+(function(){
+  var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  var toast=document.querySelector('.toast'), t;
+  function say(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(t);t=setTimeout(function(){toast.classList.remove('show')},1800)}
+  function fallback(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,text.length);
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function selectPre(pre){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+  function copy(btn){
+    var pre=btn.closest('.block').querySelector('pre'), text=pre.textContent.replace(/\n$/,'');
+    function done(){btn.classList.add('done');btn.innerHTML=ICON+'הועתק';say('הועתק. עכשיו מדביקים');setTimeout(function(){btn.classList.remove('done');btn.innerHTML=ICON+'העתקה'},2000)}
+    function fail(){selectPre(pre);say('סימנתי את הטקסט. לוחצים עליו ארוכות ובוחרים "העתק"')}
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done,function(){fallback(text)?done():fail()});
+    }else{fallback(text)?done():fail()}
+  }
+  document.querySelectorAll('.block').forEach(function(b){
+    var btn=b.querySelector('.copy');btn.innerHTML=ICON+'העתקה';
+    btn.addEventListener('click',function(){copy(btn)});
+  });
+  function openHash(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+  openHash();window.addEventListener('hashchange',openHash);
+})();
+</script>
+</body>
+</html>
