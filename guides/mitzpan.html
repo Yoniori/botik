@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>נותנים לקלוד מפה של הפרויקט | בוטיק</title>
+<meta name="description" content="מדריך התקנה ל-Graphify בקלוד קוד: איך מתקינים, בונים מפה, פותחים אותה בדפדפן ושואלים אותה, ומה יכול להגיע למודל.">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F4EE; --paper-2:#EFE9DF; --card:#FFFDF9;
+  --ink:#16181D; --ink-2:#22252C; --ink-line:#353943;
+  --text:#16181D; --muted:#5E6068; --on-ink:#ECE7DE; --on-ink-muted:#A9A69F;
+  --line:#DDD5C8; --accent:#B5401A; --accent-dark:#933313; --accent-soft:#F4E3D8; --accent-light:#F08A5D;
+  /* older names still used by some guide pages */
+  --plum:var(--ink); --plum-2:var(--ink-2); --coral:var(--accent); --coral-dark:var(--accent);
+  --muted-light:var(--muted); --muted-dark:var(--on-ink-muted); --tape:var(--accent-soft); --cyan:var(--accent-light);
+  --serif:"Frank Ruhl Libre","Times New Roman",serif;
+  --f:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--f);background:var(--paper);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+code,.ltr{direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,244,238,.92);-webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:18px;height:60px;max-width:1120px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.logo svg{width:28px;height:28px}
+.logo b{font-family:var(--serif);font-weight:900;font-size:22px}
+.back{margin-inline-start:auto;color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+.back:hover{color:var(--text)}
+.head-cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;font-size:15px;padding:8px 15px;border-radius:999px}
+.head-cta:hover{background:var(--accent)}
+.head-cta svg{width:17px;height:17px}
+
+.intro{padding:44px 0 34px;border-bottom:1px solid var(--line);background:var(--paper-2)}
+.kw{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:14px}
+.kw::before{content:"מדריך";color:var(--muted);font-weight:500}
+.kw::after{content:"";width:40px;height:1px;background:currentColor;opacity:.5}
+h1{font-family:var(--serif);font-size:clamp(32px,6vw,50px);line-height:1.1;font-weight:900;letter-spacing:-.5px;margin-bottom:14px}
+.intro p{color:#3C3E45;font-size:19px;max-width:34em}
+.checked{display:block;margin-top:14px;font-size:14px;color:var(--muted)}
+
+main.wrap{padding-top:36px;padding-bottom:8px}
+main>:first-child{margin-top:0}
+main h2{font-family:var(--serif);font-size:clamp(24px,4.5vw,32px);line-height:1.2;font-weight:700;margin:48px 0 12px;scroll-margin-top:76px}
+main h3{font-family:var(--serif);font-size:21px;font-weight:700;margin:28px 0 8px}
+main p{margin-bottom:14px}
+main ul,main ol{margin:0 0 16px;padding-inline-start:24px}
+main li{margin-bottom:8px}
+main li::marker{color:var(--accent);font-weight:700}
+main code{font-family:var(--mono);font-size:.86em;background:var(--paper-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;white-space:nowrap}
+main strong{font-weight:700}
+
+.block{position:relative;background:var(--ink);border-radius:14px;margin:12px 0 20px;overflow:hidden}
+.block-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 8px 14px;background:var(--ink-2);color:var(--on-ink-muted);font-size:13px;font-weight:500;border-bottom:1px solid var(--ink-line)}
+.block pre{margin:0;padding:16px 18px;color:var(--on-ink);font-family:var(--mono);font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;text-align:start}
+.block pre.cmd{direction:ltr;text-align:left;color:var(--accent-light);white-space:pre;overflow-x:auto;overflow-wrap:normal}
+.block pre.prompt{font-family:var(--f);font-size:16px}
+.copy{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:var(--accent);color:#fff;font-family:var(--f);font-size:15px;font-weight:700;cursor:pointer}
+.copy:hover{background:var(--accent-dark)}
+.copy.done{background:#E1F0E6;color:#1F6B42}
+.copy svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.warn{background:#FAF0DC;border-inline-start:4px solid #C98A12;border-radius:12px;padding:14px 16px;margin:16px 0 20px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0 20px}
+
+.table-wrap{overflow-x:auto;margin:12px 0 20px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--paper-2);font-weight:700}
+tr:last-child td{border-bottom:0}
+
+details.full{margin-top:48px;border-top:1px dashed var(--line);padding-top:12px}
+details.full>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1.5px solid var(--text);border-radius:14px;padding:16px 18px;font-family:var(--serif);font-weight:700;font-size:21px}
+details.full>summary::-webkit-details-marker{display:none}
+details.full>summary::after{content:"+";font-family:var(--f);font-size:26px;color:var(--accent)}
+details.full[open]>summary::after{content:"−"}
+
+.sources{font-size:15px}
+.sources a{overflow-wrap:anywhere}
+
+.cta{position:relative;background:var(--ink);color:var(--on-ink);border-radius:20px;padding:30px 26px;margin:52px 0 32px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.cta::before{content:"";position:absolute;inset:9px;border:1.5px dashed var(--ink-line);border-radius:14px;pointer-events:none}
+.cta>svg{width:60px;height:60px}
+.cta h2{margin:0 0 6px;font-size:26px;color:#fff}
+.cta p{color:var(--on-ink-muted);margin:0 0 16px;font-size:16px}
+.cta .btns{position:relative;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
+.btn-primary,.btn-wa{background:var(--accent);color:#fff}
+.btn-primary:hover,.btn-wa:hover{background:var(--accent-dark)}
+.btn-ghost{border:1.5px solid var(--ink-line);color:var(--on-ink)}
+.btn-ghost:hover{border-color:var(--on-ink)}
+
+footer{text-align:center;color:var(--muted);font-size:14px;padding:12px 0 40px}
+footer a{color:inherit}
+
+.needs{background:var(--card);border:1.5px solid var(--text);border-radius:16px;padding:20px 22px 8px;margin:0 0 30px}
+.needs h2{margin:0 0 10px!important;font-size:22px}
+.needs ul{margin-bottom:10px}
+.needs .warnline{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:15px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.btn svg{width:20px;height:20px;margin-inline-end:8px}
+.todo-tag{display:block;width:100%;font-size:12px;color:var(--accent-light);margin-top:-4px}
+[hidden]{display:none!important}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;font-weight:700;z-index:40;text-decoration:none}
+.skip:focus{top:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:15px;width:max-content;max-width:calc(100vw - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:480px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .back{display:none}
+  .head-cta{margin-inline-start:auto}
+  .intro{padding:32px 0 28px}
+  .cta{grid-template-columns:1fr;text-align:start;padding:28px 20px}
+  .cta>svg{width:50px;height:50px}
+  .cta .btn{width:100%}
+  li>.block{margin-inline-start:-24px}
+  li>h3{margin-inline-start:-24px}
+  .block pre{font-size:14px;padding:14px}
+  .block pre.prompt{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+.note{font-size:14px;color:var(--muted)}
+main code{unicode-bidi:isolate;direction:ltr}
+.block pre.prompt{unicode-bidi:isolate;direction:rtl}
+h1 bdi,main p bdi,main li bdi{white-space:nowrap}
+</style>
+</head>
+<body>
+
+
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#boti-head"/></svg><b>בוטיק</b></a>
+    <a class="back" href="../index.html">מה אני עושה ←</a>
+    <a class="head-cta" data-contact="whatsapp" href="../index.html#call"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg>כתבו לי</a>
+  </div>
+</header>
+
+
+<div class="intro">
+  <div class="wrap">
+    <span class="kw">מצפן</span>
+    <h1>נותנים לקלוד מפה של הפרויקט</h1>
+    <p>ביקשתם לשנות כפתור אחד, וקלוד פתח המון קבצים? <bdi>Graphify</bdi> בונה מפה של הפרויקט, וקלוד יכול לשאול אותה איפה לחפש.</p>
+    <span class="checked">קראתי חלק מהתיעוד ומהקוד של גרסה <bdi>0.9.123</bdi>, ב-30.11.2026.</span>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+  <h2 id="tool">מה <bdi>Graphify</bdi> עושה?</h2>
+  <p><bdi>Graphify</bdi> הוא כלי בקוד פתוח, עם יותר מ-150 אלף כוכבים ב-<bdi>GitHub</bdi> (נכון ל-30.11.2026). המאגר הרשמי: <a class="ltr" href="https://github.com/Graphify-Labs/graphify" target="_blank" rel="noopener"><bdi>github.com/Graphify-Labs/graphify</bdi></a></p>
+  <ul>
+    <li><strong>ממפה את הקוד:</strong> קבצים, פונקציות, ואיך הם מתחברים.</li>
+    <li><strong>יכול למפות גם מסמכים ותמונות:</strong> בעזרת מודל. <a href="#privacy">כאן כתוב לאיזה מודל</a> הסקיל שולח אותם.</li>
+    <li><strong>מפה בדפדפן:</strong> לפי ה-<bdi>README</bdi>, יש קובץ בשם <code>graph.html</code>. פותחים אותו בדפדפן, לוחצים על נקודות, מסננים ומחפשים. במפה עם יותר מ-5,000 נקודות, אפשר לקבל תצוגה של קבוצות במקום כל הנקודות.</li>
+    <li><strong>שאלות מתוך קלוד:</strong> קלוד יכול לשאול את המפה איפה לחפש. גם כשיש מפה, הוא עדיין יכול לקרוא קבצים.</li>
+  </ul>
+  <h3>למי זה מתאים?</h3>
+  <p>כך כתוב בהוראות ש-<bdi>Graphify</bdi> נותן למודל. לא מדדתי את זה.</p>
+  <ul>
+    <li><strong>מתאים</strong> כשיש הרבה שאלות על אותו פרויקט, כשהפרויקט גדול או לא מוכר, או כשצריך להבין קשרים שחיפוש טקסט לא מראה.</li>
+    <li><strong>פחות מתאים</strong> לשאלה אחת, כמו "איפה הפונקציה הזאת מוגדרת?", בפרויקט בגודל רגיל. לפי ההוראות, שם חיפוש רגיל מהיר יותר.</li>
+  </ul>
+
+  <h2 id="guide">המדריך</h2>
+  <p>הפקודות לפי התיעוד הרשמי של <bdi>Graphify</bdi> ושל <bdi>uv</bdi>, נקרא ב-30.11.2026. קיבוע הגרסה הוא בחירה שלנו.</p>
+  <h3>מה צריך לפני שמתחילים</h3>
+  <ul>
+    <li><strong>קלוד קוד:</strong> אם עוד אין לכם, מתחילים מ<a href="hatkana.html">מדריך ההתקנה</a>. ב<a href="matkon.html">מדריך הסקילים</a> מוסבר מה זה סקיל.</li>
+    <li><strong><bdi>Python</bdi>:</strong> גרסה 3.11.5 עד 3.14.</li>
+    <li><strong><bdi>uv</bdi>:</strong> כלי להתקנת תוכנות <bdi>Python</bdi>. מתקינים אותו בשלב 1.</li>
+  </ul>
+  <p class="note">המקור: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/README.md" target="_blank" rel="noopener">README של <bdi>Graphify</bdi></a></p>
+
+  <h3>1. מתקינים <bdi>uv</bdi></h3>
+  <p>אם <bdi>uv</bdi> כבר מותקן, עוברים לשלב 2. במק ובלינוקס בוחרים אחת משתי הפקודות. ב-<bdi>Windows</bdi> פועלים לפי <a href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener">דף ההתקנה של <bdi>uv</bdi></a>.</p>
+  <div class="block"><div class="block-head"><span>בטרמינל · מק ולינוקס</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">curl -LsSf https://astral.sh/uv/install.sh | sh</pre></div>
+  <p class="note">המקור: <a href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener">התיעוד של <bdi>uv</bdi></a></p>
+  <p>או, אם יש לכם <bdi>Homebrew</bdi>:</p>
+  <div class="block"><div class="block-head"><span>בטרמינל · <bdi>Homebrew</bdi></span><button class="copy" type="button">העתקה</button></div><pre class="cmd">brew install uv</pre></div>
+  <p class="note">המקור: <a href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener">התיעוד של <bdi>uv</bdi></a></p>
+  <p>אם הפקודה <code>uv</code> לא נמצאת, פותחים טרמינל חדש. זו תוספת שלנו.</p>
+
+  <h3>2. מתקינים את <bdi>Graphify</bdi></h3>
+  <ul>
+    <li><strong>שם החבילה:</strong> <code>graphifyy</code>, עם שתי <bdi>y</bdi> בסוף. לפי ה-<bdi>README</bdi>, חבילות אחרות ב-<bdi>PyPI</bdi> ששמן מתחיל ב-<code>graphify</code> לא קשורות לפרויקט. יחד עם החבילה יורדים גם רכיבים נוספים שהיא צריכה.</li>
+    <li><strong>הגרסה:</strong> הפקודה מתקינה את <bdi>0.9.123</bdi>. קראתי חלק מהתיעוד ומהקוד של הגרסה הזאת. לא מתקינים גרסה לפני <bdi>0.9.115</bdi>. בגרסאות ישנות יותר היו שתי פרצות שמאגר זדוני יכול היה לנצל. אחת, במיפוי של קוד <bdi>Fortran</bdi>, אפשרה לקרוא קבצים אחרים מהמחשב ותוקנה ב-<bdi>0.9.70</bdi>. השנייה, בווינדוס, יכלה בתנאים מסוימים לגרום למחשב לשלוח פרטי אימות לשרת של התוקף, ותוקנה ב-<bdi>0.9.115</bdi>. <a href="https://github.com/Graphify-Labs/graphify/security/advisories" target="_blank" rel="noopener">עמוד האבטחה של <bdi>Graphify</bdi></a>.</li>
+  </ul>
+  <div class="block"><div class="block-head"><span>בטרמינל</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">uv tool install graphifyy==0.9.123</pre></div>
+  <p class="note">המקור: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/README.md" target="_blank" rel="noopener">README של <bdi>Graphify</bdi></a>. הצורה של מספר הגרסה: <a href="https://docs.astral.sh/uv/concepts/tools/" target="_blank" rel="noopener">התיעוד של <bdi>uv</bdi></a></p>
+
+  <h3>3. רואים מה הותקן</h3>
+  <p>הפקודה מציגה את הכלים שהותקנו עם <bdi>uv</bdi>.</p>
+  <div class="block"><div class="block-head"><span>בטרמינל</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">uv tool list</pre></div>
+  <p class="note">המקור: <a href="https://docs.astral.sh/uv/reference/cli/" target="_blank" rel="noopener">התיעוד של <bdi>uv</bdi></a></p>
+  <p><strong>רק אם הפקודה <code>graphify</code> לא נמצאת:</strong> מריצים את הפקודה הבאה ופותחים טרמינל חדש. <bdi>uv</bdi> מנסה להוסיף את תיקיית הכלים ל-<bdi>PATH</bdi>, בקובצי ההגדרות של הטרמינל. <bdi>PATH</bdi> היא רשימת התיקיות שבהן הטרמינל מחפש פקודות.</p>
+  <div class="block"><div class="block-head"><span>בטרמינל · רק אם צריך</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">uv tool update-shell</pre></div>
+  <p class="note">המקור: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/README.md" target="_blank" rel="noopener">README של <bdi>Graphify</bdi></a> ו<a href="https://docs.astral.sh/uv/reference/cli/" target="_blank" rel="noopener">התיעוד של <bdi>uv</bdi></a>. פתיחת טרמינל חדש היא תוספת שלנו.</p>
+
+  <h3>4. מוסיפים את הסקיל לקלוד קוד</h3>
+  <p>הפקודה מוסיפה, <strong>לכל הפרויקטים</strong>, סקיל ב-<code>~/.claude/skills/graphify/</code> ורישום קצר ב-<code>~/.claude/CLAUDE.md</code>. אם מוגדר <code>CLAUDE_CONFIG_DIR</code>, הם נכתבים בתיקייה שלו. הרישום הזה לא אומר לקלוד לשאול את המפה לפני כל חיפוש.</p>
+  <div class="block"><div class="block-head"><span>בטרמינל</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">graphify install</pre></div>
+  <p class="note">המקור: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/README.md" target="_blank" rel="noopener">README של <bdi>Graphify</bdi></a>. מה משתנה במחשב: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/install.py" target="_blank" rel="noopener">קוד ההתקנה</a></p>
+
+  <h3>5. בונים מפה</h3>
+  <p>לפני הפקודה, בודקים מה יש בתיקייה:</p>
+  <ul>
+    <li><strong>בוחרים תיקייה שמתאים להעביר ממנה תוכן למודל.</strong> אם יש בה מסמכים, <bdi>PDF</bdi> או תמונות שלא רוצים להעביר, לא מריצים עליה את הפקודה. הכלי מסנן קבצים רגישים לפי שמות של קבצים ותיקיות, למשל <code>.env</code>, וכברירת מחדל מתחשב גם ב-<code>.gitignore</code> וב-<code>.graphifyignore</code>. הסינון לפי שמות לא מזהה כל קובץ עם פרטים של לקוחות.</li>
+    <li><strong>קוד וקובצי אתר:</strong> חילוץ מבנה הקוד נעשה במחשב. גם קובצי <bdi>HTML</bdi>, טקסט ו-<bdi>Markdown</bdi> נחשבים כאן מסמכים, והתוכן שלהם יכול להגיע למודל. שמות מהקוד ותשובות מהמפה יכולים להגיע לקלוד.</li>
+    <li><strong>מסמכים, <bdi>PDF</bdi> ותמונות:</strong> מעובדים בעזרת מודל: קלוד, או <bdi>Gemini</bdi> אם מוגדר <code>GEMINI_API_KEY</code> או <code>GOOGLE_API_KEY</code>. זה משתמש במכסה, או ב-<bdi>API</bdi> אם הוגדר <bdi>Gemini</bdi>. בתיקייה רגילה, הוראות הסקיל לא מבקשות לשאול אתכם לפני כן. כשיש יותר מ-500 קבצים או 2 מיליון מילים, הן בדרך כלל מבקשות לבחור תת-תיקייה.</li>
+    <li><strong><bdi>PDF</bdi>, וורד ואקסל:</strong> לפי ה-<bdi>README</bdi>, חילוץ מ-<bdi>PDF</bdi> הוא בתוספת <code>pdf</code>, והתמיכה ב-<code>.docx</code> וב-<code>.xlsx</code> היא בתוספת <code>office</code>. שתיהן לא כלולות בפקודת ההתקנה כאן. קובץ <bdi>PDF</bdi> יכול להגיע למודל, אבל ייתכן שלא כל קובץ מהסוגים האלה ימופה.</li>
+    <li><strong>וידאו ואודיו:</strong> אם וידאו או אודיו מתומללים, גם הטקסט שלהם יכול להגיע למודל. לפי ה-<bdi>README</bdi>, התמלול דורש את התוספת <code>video</code>, והיא לא כלולה בפקודת ההתקנה כאן.</li>
+    <li><strong>אם הסקיל לא מוצא את החבילה:</strong> הוא יכול לבקש להתקין גרסה אחרת, בלי לקבוע מספר. בלי <bdi>uv</bdi>, הוא מנסה <bdi>pip</bdi>. אם זה נכשל, הוא מנסה שוב עם <code>--break-system-packages</code>, שעוקף את ההגנה על ההתקנה של <bdi>Python</bdi> במחשב. אם קלוד מציג פקודת התקנה, בודקים אותה לפני שמאשרים.</li>
+  </ul>
+  <p>פותחים את קלוד קוד בתוך תיקיית הפרויקט. הנקודה בפקודה היא התיקייה הנוכחית. המפה נשמרת בפרויקט, בתיקייה <code>graphify-out/</code>, ויש בה שמות מהקוד.</p>
+  <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">/graphify .</pre></div>
+  <p class="note">המקור: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/README.md" target="_blank" rel="noopener">README של <bdi>Graphify</bdi></a>. מה קורה בבנייה: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/skill.md" target="_blank" rel="noopener">הסקיל של <bdi>Graphify</bdi></a>. סוגי הקבצים והסינון: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/detect.py" target="_blank" rel="noopener">הקוד שבודק את הקבצים</a>. התמלול: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/skills/claude/references/transcribe.md" target="_blank" rel="noopener">הוראות התמלול</a></p>
+  <p>בפרויקט עם יותר מ-5,000 מילים, הסקיל מבקש מקלוד להציג מספר של הכלי. המספר משווה את תשובות המפה להערכה של כל הטקסט בפרויקט, ולא לעבודה רגילה של קלוד קוד.</p>
+  <p class="note">המקור: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/skills/claude/references/exports.md" target="_blank" rel="noopener">הוראות הסקיל</a> ו<a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/benchmark.py" target="_blank" rel="noopener">קוד החישוב</a></p>
+
+  <h3>6. פותחים את המפה</h3>
+  <p>פותחים בדפדפן את הקובץ <code>graphify-out/graph.html</code>. אפשר ללחוץ על נקודות, לסנן ולחפש. הדף טוען סקריפט מהאינטרנט.</p>
+  <p class="note">המקור: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/README.md" target="_blank" rel="noopener">README של <bdi>Graphify</bdi></a>. הסקריפט: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/exporters/html.py" target="_blank" rel="noopener">הקוד שיוצר את הדף</a></p>
+
+  <h3>7. שואלים את המפה</h3>
+  <p>השאלה כאן היא דוגמה שלנו. מחליפים את מה שבין המירכאות בשאלה על הפרויקט שלכם. החיפוש במפה משווה מילים ולא מתרגם. בסקיל, קלוד מתבקש לבחור מילים מתאימות מתוך המפה. המפה יכולה לפספס קבצים, פונקציות או קשרים.</p>
+  <p>הסקיל מבקש לשמור את השאלות והתשובות בתיקיית <code>graphify-out/</code>. בעדכון הבא גם הן יכולות להגיע למודל.</p>
+  <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">/graphify query "where is the save button handled?"</pre></div>
+  <p class="note">המקור: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/README.md" target="_blank" rel="noopener">README של <bdi>Graphify</bdi></a>. החיפוש ושמירת השאלות: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/skills/claude/references/query.md" target="_blank" rel="noopener">הוראות השאלות</a></p>
+
+  <h3>8. מעדכנים את המפה אחרי שינוי</h3>
+  <p>גם עדכון יכול לעבד מסמכים ותמונות שהשתנו, ואת השאלות והתשובות שנשמרו. אם וידאו או אודיו מתומללים, גם הטקסט שלהם יכול להגיע למודל. לכן לפני העדכון עושים שוב את הבדיקה מתחילת שלב 5: אם יש בתיקייה מסמכים, <bdi>PDF</bdi> או תמונות שלא רוצים להעביר, לא מריצים עליה את הפקודה.</p>
+  <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">/graphify . --update</pre></div>
+  <p class="note">המקור: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/skill.md" target="_blank" rel="noopener">הסקיל של <bdi>Graphify</bdi></a>. מה קורה בעדכון: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/skills/claude/references/update.md" target="_blank" rel="noopener">הוראות העדכון</a></p>
+
+  <h3>9. רוצים להסיר? מתחילים מהסקיל</h3>
+  <p>שומרים על הסדר: קודם הסקיל, ורק אחר כך החבילה בשלב 10. מריצים את הפקודה מתוך תיקיית הפרויקט. היא מסירה את הסקיל ואת הרישום הכללי שהכלי כתב, ומנקה הוראות והוקים של <bdi>Graphify</bdi> בתיקייה שבה מריצים אותה. הוקים הם פקודות שקלוד קוד מריץ באופן אוטומטי. אם הוגדר <code>CLAUDE_CONFIG_DIR</code> בהתקנה, צריך אותה הגדרה גם בהסרה.</p>
+  <div class="block"><div class="block-head"><span>בטרמינל</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">graphify claude uninstall</pre></div>
+  <p class="note">המקור: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/README.md" target="_blank" rel="noopener">README של <bdi>Graphify</bdi></a>. מה מוסר: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/install.py" target="_blank" rel="noopener">קוד ההתקנה וההסרה</a></p>
+
+  <h3>10. ואז מסירים את החבילה</h3>
+  <div class="block"><div class="block-head"><span>בטרמינל</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">uv tool uninstall graphifyy</pre></div>
+  <p class="note">המקור: <a href="https://docs.astral.sh/uv/reference/cli/" target="_blank" rel="noopener">התיעוד של <bdi>uv</bdi></a></p>
+  <p>התיקייה <code>graphify-out/</code> נשארת בכל פרויקט שבו נבנתה מפה. לפני שמוחקים אותה ידנית, בודקים שזו התיקייה הנכונה ושאין בה משהו שרוצים לשמור. היא יכולה לכלול גם את השאלות והתשובות. ייתכן שיישארו גם קבצים אחרים.</p>
+
+  <h2 id="privacy">מה נשאר במחשב, ומה נשלח למודל?</h2>
+  <p>לפי התיעוד, הסקיל והקוד של <bdi>Graphify</bdi> בגרסה <bdi>0.9.123</bdi>.</p>
+  <ul>
+    <li><strong>קוד וקובצי אתר:</strong> חילוץ מבנה הקוד נעשה במחשב. גם קובצי <bdi>HTML</bdi>, טקסט ו-<bdi>Markdown</bdi> נחשבים כאן מסמכים, והתוכן שלהם יכול להגיע למודל. שמות מהקוד ותשובות מהמפה יכולים להגיע לקלוד. בסקיל, קלוד מתבקש לקרוא שמות מהמפה ולתת שם לכל קבוצה, גם בפרויקט של קוד בלבד.</li>
+    <li><strong>מסמכים, <bdi>PDF</bdi> ותמונות:</strong> הסקיל מעביר אותם למודל כדי להבין את התוכן. אם במחשב מוגדר מפתח <code>GEMINI_API_KEY</code> או <code>GOOGLE_API_KEY</code>, הוא משתמש ב-<bdi>Gemini</bdi>. בקלוד קוד, בלי מפתח כזה, הסקיל משתמש בסוכני משנה של קלוד.</li>
+    <li><strong>וידאו ואודיו:</strong> ב-<bdi>README</bdi> כתוב שהתמלול נעשה במחשב. לפי הוראות הסקיל, התמלול מצטרף אחר כך למסמכים, ולכן גם הטקסט שלו יכול להגיע למודל.</li>
+    <li><strong>שאלות דרך הסקיל:</strong> קלוד מתבקש לקרוא רשימת מילים מהשמות שבמפה, ולבחור מתוכה מילים לחיפוש. לכן לא רק התשובה יכולה להגיע אליו.</li>
+    <li><strong>שמירת שאלות ותשובות:</strong> הסקיל מבקש לשמור אותן ב-<code>graphify-out/</code>. בעדכון הבא גם הן יכולות להגיע למודל.</li>
+    <li><strong>יומן שאלות:</strong> זה יומן נפרד מהשמירה הזאת. בקוד של הגרסה הזאת הוא כבוי כברירת מחדל, אף שב-<bdi>README</bdi> כתוב שהוא פועל.</li>
+    <li><strong>סטטיסטיקת שימוש:</strong> ב-<bdi>README</bdi> כתוב שהכלי לא אוסף אותה. הוא יכול להציג בטרמינל קישור לשירות <bdi>Graphify Cloud</bdi>.</li>
+    <li><strong>המפה בדפדפן:</strong> כשפותחים את <code>graph.html</code>, הוא טוען סקריפט מאתר אחר. גם דפי <bdi>HTML</bdi> אחרים שהכלי יוצר יכולים לטעון סקריפטים כאלה. לא בדקתי את כל הפניות של הכלי לרשת.</li>
+  </ul>
+
+  <h2 id="ask">תוספת: איך מבקשים, בלי להתקין כלום</h2>
+  <p>כדי להבין מה ביקשתם, קלוד קוד מחפש קבצים רלוונטיים וקורא כמה מהם. ככל שהוא מעבד יותר טקסט וקוד, הוא משתמש ביותר טוקנים. בקשה כללית גורמת לו לסרוק חלק רחב מהפרויקט, ובבקשה ממוקדת הוא צריך לקרוא פחות קבצים.</p>
+  <h3>בקשה כללית מול בקשה ממוקדת</h3>
+  <ul>
+    <li><strong>כללית:</strong> "תשפר את האתר".</li>
+    <li><strong>ממוקדת:</strong> כותבים באיזה קובץ, מה לשנות ובמה לא לגעת.</li>
+  </ul>
+  <h3>יודעים באיזה קובץ?</h3>
+  <p>מחליפים את מה שבסוגריים המרובעים.</p>
+  <div class="block"><div class="block-head"><span>בקשה ממוקדת</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">בקובץ [שם הקובץ], תשנה את [מה לשנות] כך ש[התוצאה הרצויה].
+אל תיגע בשאר.</pre></div>
+  <h3>לא יודעים באיזה קובץ?</h3>
+  <p>מבקשים מקלוד למצוא את הקבצים, להציג אותם ולחכות. עוברים על הרשימה, ורק אז מאשרים.</p>
+  <div class="block"><div class="block-head"><span>קודם למצוא, ואז לשנות</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">אני רוצה לשנות: [מה לשנות].
+לפני שאתה משנה משהו, תמצא באילו קבצים זה נמצא.
+תראה לי את רשימת הקבצים, ולכל קובץ כתוב בשורה אחת למה הוא קשור.
+אל תשנה שום קובץ עד שאני מאשר.</pre></div>
+  <p>שני הפרומפטים האלה הם ניסוח שלי. לא הרצתי אותם, ולא מדדתי את השימוש בטוקנים איתם.</p>
+
+  <h2 id="untested">מה לא קראתי ולא מדדתי</h2>
+  <ul>
+    <li>לא קראתי את כל הקוד של הכלי. לא קראתי את הקוד של הרכיבים שמותקנים איתו, ולא חיפשתי בהם פרצות ידועות.</li>
+    <li>אני לא יודע אילו שמות מהקוד קלוד קורא בפועל.</li>
+    <li>לא מדדתי את השימוש בטוקנים או את הדיוק של המפה.</li>
+  </ul>
+
+  <h2 id="sources">מקורות</h2>
+  <ul class="sources">
+    <li>איך קלוד קוד עובד: <a class="ltr" href="https://code.claude.com/docs/en/how-claude-code-works" target="_blank" rel="noopener">code.claude.com/docs/en/how-claude-code-works</a></li>
+    <li>טוקנים ובקשות ממוקדות: <a class="ltr" href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener">code.claude.com/docs/en/costs</a></li>
+    <li><bdi>Graphify</bdi>, כולל מסמכים ותמונות, המפה בדפדפן, שם החבילה, הדרישות וסטטיסטיקת השימוש: <a class="ltr" href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/README.md" target="_blank" rel="noopener">github.com/…/README.md</a></li>
+    <li>איך <bdi>Graphify</bdi> מחלץ פונקציות וקשרים: <a class="ltr" href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/docs/how-it-works.md" target="_blank" rel="noopener">github.com/…/how-it-works.md</a></li>
+    <li>הסקיל: למי מתאים, התקנה, מסמכים, תיקיות גדולות ושמות הקבוצות: <a class="ltr" href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/skill.md" target="_blank" rel="noopener">github.com/…/skill.md</a></li>
+    <li>סוגי הקבצים, הסינון ושמירת השאלות: <a class="ltr" href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/detect.py" target="_blank" rel="noopener">github.com/…/detect.py</a></li>
+    <li>יומן השאלות בקוד: <a class="ltr" href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/querylog.py" target="_blank" rel="noopener">github.com/…/querylog.py</a></li>
+    <li>איך קלוד משתמש במפה ובקבצים: <a class="ltr" href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/always_on/claude-md.md" target="_blank" rel="noopener">github.com/…/claude-md.md</a></li>
+    <li>הדרישות: <a class="ltr" href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/pyproject.toml" target="_blank" rel="noopener">github.com/…/pyproject.toml</a></li>
+    <li>מה ההתקנה משנה: <a class="ltr" href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/install.py" target="_blank" rel="noopener">github.com/…/install.py</a></li>
+    <li>איך הסקיל שואל את המפה ושומר שאלות ותשובות: <a class="ltr" href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/skills/claude/references/query.md" target="_blank" rel="noopener">github.com/…/query.md</a></li>
+    <li>סקריפט חיצוני בדף המפה: <a class="ltr" href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/exporters/html.py" target="_blank" rel="noopener">github.com/…/html.py</a></li>
+    <li>התקנה של <bdi>uv</bdi>: <a class="ltr" href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener">docs.astral.sh/…/installation</a></li>
+    <li>התקנת גרסה מסוימת עם <bdi>uv</bdi>: <a class="ltr" href="https://docs.astral.sh/uv/concepts/tools/" target="_blank" rel="noopener">docs.astral.sh/…/tools</a></li>
+    <li>הפקודות של <bdi>uv</bdi>: <a class="ltr" href="https://docs.astral.sh/uv/reference/cli/" target="_blank" rel="noopener">docs.astral.sh/…/cli</a></li>
+    <li>איך הסקיל מטפל בתמלול: <a class="ltr" href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/skills/claude/references/transcribe.md" target="_blank" rel="noopener">github.com/…/transcribe.md</a></li>
+    <li>מתי הסקיל מציג את המספר: <a class="ltr" href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/skills/claude/references/exports.md" target="_blank" rel="noopener">github.com/…/exports.md</a></li>
+    <li>איך המספר מחושב: <a class="ltr" href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/benchmark.py" target="_blank" rel="noopener">github.com/…/benchmark.py</a></li>
+    <li>מה הסקיל עושה בעדכון: <a class="ltr" href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/skills/claude/references/update.md" target="_blank" rel="noopener">github.com/…/update.md</a></li>
+    <li>שתי הפרצות שתוקנו: <a class="ltr" href="https://github.com/Graphify-Labs/graphify/security/advisories" target="_blank" rel="noopener">github.com/…/security/advisories</a></li>
+  </ul>
+
+  <aside class="cta">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#boti-head"/></svg>
+    <div>
+      <h2>רוצה כזה לעסק שלך?</h2>
+      <p>אני מטמיע AI בעסקים ובארגונים: לומד איך העסק עובד, ממליץ מה כדאי להכניס, ובונה סוכנים כשצריך. בשיחת היכרות של 20 דקות, בחינם, נבדוק איפה AI יכול לחסוך לך זמן.</p>
+      <div class="btns">
+        <a class="btn btn-wa" data-contact="whatsapp" href="../index.html#call"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg>כתבו לי ל-WhatsApp</a>
+        <a class="btn btn-ghost" href="../index.html">מה אני עושה</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/botik.agent/" target="_blank" rel="noopener">לעקוב באינסטגרם</a>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer>בוטיק · כל יום כלי AI אחד · <a href="../index.html">מי אני</a></footer>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="boti-head">
+      <line x1="32" y1="6" x2="32" y2="14" stroke="#5CF2FF" stroke-width="2.5"/>
+      <circle cx="32" cy="6" r="4.5" fill="#FFD23F"/>
+      <rect x="6" y="14" width="52" height="42" rx="16" fill="#FF6A3D"/>
+      <rect x="12" y="21" width="40" height="28" rx="10" fill="#17122B"/>
+      <path d="M20 34 q4-6 8 0 M36 34 q4-6 8 0" stroke="#5CF2FF" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M27 40 h10 q-5 6 -10 0z" fill="#5CF2FF"/>
+    </g>
+    <g id="wa-icon" fill="currentColor">
+      <path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.2-.2-.2-.5-.3z"/>
+    </g>
+  </defs>
+</svg>
+
+<script>
+var CONTACT = { wa: "NzE3Mjk3NDQ1Mjc5", message: "אהלן, הגעתי דרך דף הנחיתה של בוטיק. הפנייה שלי: " };
+(function(){
+  document.querySelectorAll('[data-contact="whatsapp"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      window.location.href = 'https://wa.me/' + atob(CONTACT.wa).split('').reverse().join('') + '?text=' + encodeURIComponent(CONTACT.message);
+    });
+  });
+})();
+(function(){
+  var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  var toast=document.querySelector('.toast'), t;
+  function say(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(t);t=setTimeout(function(){toast.classList.remove('show')},1800)}
+  function fallback(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,text.length);
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function selectPre(pre){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+  function copy(btn){
+    var pre=btn.closest('.block').querySelector('pre'), text=pre.textContent.replace(/\n$/,'');
+    function done(){btn.classList.add('done');btn.innerHTML=ICON+'הועתק';say('הועתק. עכשיו מדביקים');setTimeout(function(){btn.classList.remove('done');btn.innerHTML=ICON+'העתקה'},2000)}
+    function fail(){selectPre(pre);say('סימנתי את הטקסט. לוחצים עליו ארוכות ובוחרים "העתק"')}
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done,function(){fallback(text)?done():fail()});
+    }else{fallback(text)?done():fail()}
+  }
+  document.querySelectorAll('.block').forEach(function(b){
+    var btn=b.querySelector('.copy');btn.innerHTML=ICON+'העתקה';
+    btn.addEventListener('click',function(){copy(btn)});
+  });
+  function openHash(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+  openHash();window.addEventListener('hashchange',openHash);
+})();
+</script>
+</body>
+</html>
