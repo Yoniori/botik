@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תבנית לסוכן ומדריך חיבור | בוטיק</title>
+<meta name="description" content="תבנית לסוכן מכירות בוואטסאפ עם Kapso וקלוד קוד: תמונות, מלאי, קרוסלה, שיחות קודמות, טופס שכבר מולא, הזמנה וקישור לתשלום.">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F4EE; --paper-2:#EFE9DF; --card:#FFFDF9;
+  --ink:#16181D; --ink-2:#22252C; --ink-line:#353943;
+  --text:#16181D; --muted:#5E6068; --on-ink:#ECE7DE; --on-ink-muted:#A9A69F;
+  --line:#DDD5C8; --accent:#B5401A; --accent-dark:#933313; --accent-soft:#F4E3D8; --accent-light:#F08A5D;
+  /* older names still used by some guide pages */
+  --plum:var(--ink); --plum-2:var(--ink-2); --coral:var(--accent); --coral-dark:var(--accent);
+  --muted-light:var(--muted); --muted-dark:var(--on-ink-muted); --tape:var(--accent-soft); --cyan:var(--accent-light);
+  --serif:"Frank Ruhl Libre","Times New Roman",serif;
+  --f:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--f);background:var(--paper);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+code,.ltr{direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,244,238,.92);-webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:18px;height:60px;max-width:1120px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.logo svg{width:28px;height:28px}
+.logo b{font-family:var(--serif);font-weight:900;font-size:22px}
+.back{margin-inline-start:auto;color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+.back:hover{color:var(--text)}
+.head-cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;font-size:15px;padding:8px 15px;border-radius:999px}
+.head-cta:hover{background:var(--accent)}
+.head-cta svg{width:17px;height:17px}
+
+.intro{padding:44px 0 34px;border-bottom:1px solid var(--line);background:var(--paper-2)}
+.kw{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:14px}
+.kw::before{content:"מדריך";color:var(--muted);font-weight:500}
+.kw::after{content:"";width:40px;height:1px;background:currentColor;opacity:.5}
+h1{font-family:var(--serif);font-size:clamp(32px,6vw,50px);line-height:1.1;font-weight:900;letter-spacing:-.5px;margin-bottom:14px}
+.intro p{color:#3C3E45;font-size:19px;max-width:34em}
+.checked{display:block;margin-top:14px;font-size:14px;color:var(--muted)}
+
+main.wrap{padding-top:36px;padding-bottom:8px}
+main>:first-child{margin-top:0}
+main h2{font-family:var(--serif);font-size:clamp(24px,4.5vw,32px);line-height:1.2;font-weight:700;margin:48px 0 12px;scroll-margin-top:76px}
+main h3{font-family:var(--serif);font-size:21px;font-weight:700;margin:28px 0 8px}
+main p{margin-bottom:14px}
+main ul,main ol{margin:0 0 16px;padding-inline-start:24px}
+main li{margin-bottom:8px}
+main li::marker{color:var(--accent);font-weight:700}
+main code{font-family:var(--mono);font-size:.86em;background:var(--paper-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;white-space:nowrap}
+main strong{font-weight:700}
+
+.block{position:relative;background:var(--ink);border-radius:14px;margin:12px 0 20px;overflow:hidden}
+.block-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 8px 14px;background:var(--ink-2);color:var(--on-ink-muted);font-size:13px;font-weight:500;border-bottom:1px solid var(--ink-line)}
+.block pre{margin:0;padding:16px 18px;color:var(--on-ink);font-family:var(--mono);font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;text-align:start}
+.block pre.cmd{direction:ltr;text-align:left;color:var(--accent-light);white-space:pre;overflow-x:auto;overflow-wrap:normal}
+.block pre.prompt{font-family:var(--f);font-size:16px}
+.copy{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:var(--accent);color:#fff;font-family:var(--f);font-size:15px;font-weight:700;cursor:pointer}
+.copy:hover{background:var(--accent-dark)}
+.copy.done{background:#E1F0E6;color:#1F6B42}
+.copy svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.warn{background:#FAF0DC;border-inline-start:4px solid #C98A12;border-radius:12px;padding:14px 16px;margin:16px 0 20px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0 20px}
+
+.table-wrap{overflow-x:auto;margin:12px 0 20px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--paper-2);font-weight:700}
+tr:last-child td{border-bottom:0}
+
+details.full{margin-top:48px;border-top:1px dashed var(--line);padding-top:12px}
+details.full>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1.5px solid var(--text);border-radius:14px;padding:16px 18px;font-family:var(--serif);font-weight:700;font-size:21px}
+details.full>summary::-webkit-details-marker{display:none}
+details.full>summary::after{content:"+";font-family:var(--f);font-size:26px;color:var(--accent)}
+details.full[open]>summary::after{content:"−"}
+
+.sources{font-size:15px}
+.sources a{overflow-wrap:anywhere}
+
+.cta{position:relative;background:var(--ink);color:var(--on-ink);border-radius:20px;padding:30px 26px;margin:52px 0 32px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.cta::before{content:"";position:absolute;inset:9px;border:1.5px dashed var(--ink-line);border-radius:14px;pointer-events:none}
+.cta>svg{width:60px;height:60px}
+.cta h2{margin:0 0 6px;font-size:26px;color:#fff}
+.cta p{color:var(--on-ink-muted);margin:0 0 16px;font-size:16px}
+.cta .btns{position:relative;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
+.btn-primary,.btn-wa{background:var(--accent);color:#fff}
+.btn-primary:hover,.btn-wa:hover{background:var(--accent-dark)}
+.btn-ghost{border:1.5px solid var(--ink-line);color:var(--on-ink)}
+.btn-ghost:hover{border-color:var(--on-ink)}
+
+footer{text-align:center;color:var(--muted);font-size:14px;padding:12px 0 40px}
+footer a{color:inherit}
+
+.needs{background:var(--card);border:1.5px solid var(--text);border-radius:16px;padding:20px 22px 8px;margin:0 0 30px}
+.needs h2{margin:0 0 10px!important;font-size:22px}
+.needs ul{margin-bottom:10px}
+.needs .warnline{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:15px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.btn svg{width:20px;height:20px;margin-inline-end:8px}
+.todo-tag{display:block;width:100%;font-size:12px;color:var(--accent-light);margin-top:-4px}
+[hidden]{display:none!important}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;font-weight:700;z-index:40;text-decoration:none}
+.skip:focus{top:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:15px;width:max-content;max-width:calc(100vw - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:480px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .back{display:none}
+  .head-cta{margin-inline-start:auto}
+  .intro{padding:32px 0 28px}
+  .cta{grid-template-columns:1fr;text-align:start;padding:28px 20px}
+  .cta>svg{width:50px;height:50px}
+  .cta .btn{width:100%}
+  li>.block{margin-inline-start:-24px}
+  li>h3{margin-inline-start:-24px}
+  .block pre{font-size:14px;padding:14px}
+  .block pre.prompt{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+.note{font-size:14px;color:var(--muted)}
+main code{unicode-bidi:isolate;direction:ltr}
+.block pre.prompt{unicode-bidi:isolate;direction:rtl}
+h1 bdi,main p bdi,main li bdi{white-space:nowrap}
+</style>
+<style>
+main h4{font-size:17px;font-weight:700;margin:22px 0 6px}
+.parts table{table-layout:fixed}
+.parts th:first-child:not([colspan]),.parts td:first-child{width:34%}
+.parts code{white-space:normal;overflow-wrap:anywhere}
+.parts tbody th{color:var(--accent)}
+.block pre.json{max-height:420px;overflow:auto;font-size:13.5px}
+.intro a{font-weight:500}
+@media (max-width:480px){.parts code{font-size:11.5px;padding:1px 4px}}
+</style>
+</head>
+<body>
+
+
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#boti-head"/></svg><b>בוטיק</b></a>
+    <a class="back" href="../index.html">מה אני עושה ←</a>
+    <a class="head-cta" data-contact="whatsapp" href="../index.html#call"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg>כתבו לי</a>
+  </div>
+</header>
+
+
+<div class="intro">
+  <div class="wrap">
+    <span class="kw">קאפסו</span>
+    <h1>תבנית לסוכן ומדריך חיבור</h1>
+    <p>לקוחה שולחת תמונה של זר. הסוכן מבין מה רואים בה, בודק במלאי, מציג לה זרים ופותח טופס שכבר מולא. אחרי שהיא מאשרת, הוא רושם הזמנה ושולח קישור לתשלום. <strong>כל השיחה קורית בוואטסאפ.</strong> בונים אותו עם <bdi>Kapso</bdi> ועם קלוד קוד, ומחברים אותו למערכות של העסק.</p>
+    <p><a href="#template">לתבנית</a> · <a href="#claude">לחיבור קלוד קוד</a> · <a href="#agent">לבניית הסוכן</a></p>
+    <span class="checked">הצעדים והפקודות לפי התיעוד הרשמי, שנקרא ב-30.11 וב-1.12.2026. התבנית, הפרומפטים ושמות הכלים שמחברים הם הצעה שלנו.</span>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+  <h2 id="story">מכירה שלמה, מתמונה אחת</h2>
+  <p>חנות פרחים סגורה לערב. נועה, לקוחה חוזרת, שולחת לה תמונה בוואטסאפ, והסוכן מטפל במכירה. זו דוגמה מומצאת, ואפשר להתאים אותה לחנויות אחרות שמוכרות מוצרים עם תמונות.</p>
+  <ol>
+    <li><strong>תמונה הופכת לחיפוש.</strong> הסוכן מנתח את התמונה, ומתאר את הצבעים, הסגנון והפרחים שרואים בה.</li>
+    <li><strong>החיפוש מגיע למלאי.</strong> דרך כלי שחיברתם, הוא בודק אילו זרים מתאימים ונמצאים במלאי.</li>
+    <li><strong>הזרים מופיעים בתוך הצ'אט.</strong> נפתחת קרוסלה עם תמונות וכפתורים, ונועה בוחרת זר בלחיצה.</li>
+    <li><strong>גם השיחה הקודמת עוזרת.</strong> הסוכן קורא שיחות קודמות איתה ושואל: <strong>"לשלוח לאמא, כמו בפעם הקודמת?"</strong> בהודעה מופיעים הנמען והכתובת מאז, עם שני כפתורים: "כן, לאמא" ו"לכתובת אחרת".</li>
+    <li><strong>והטופס כבר מולא.</strong> נועה לוחצת על "כן, לאמא", והסוכן פותח טופס בתוך הצ'אט, עם הזר והפרטים שהוא יודע. היא בודקת, משנה מה שצריך ומאשרת.</li>
+    <li><strong>האישור הופך להזמנה.</strong> הסוכן רושם את ההזמנה במערכת שחיברתם, ושולח כפתור "לתשלום" עם קישור מספק התשלום שלכם. במערכת של החנות כבר מחכה הזמנה חדשה.</li>
+  </ol>
+  <p><strong>וקלוד קוד עוזר לבנות את הסוכן.</strong> דרך ה-<bdi>MCP</bdi> של <bdi>Kapso</bdi>, ועם ההרשאות המתאימות, הוא יכול ליצור, לעדכן ולפרסם תהליכי עבודה, וליצור ולפרוס פונקציות. אפשר להיעזר בו גם כדי להכין את הטופס. התהליך הפעיל ב-<bdi>Kapso</bdi> הוא זה שמטפל בלקוחות. כשהתהליך והטריגר שלו פעילים, הודעה חדשה מתחילה אותו.</p>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/flows/step-types/agent-node#built-in-tools" target="_blank" rel="noopener">תמונות ושיחות קודמות</a>, <a href="https://docs.kapso.ai/docs/flows/step-types/agent-node#custom-tools" target="_blank" rel="noopener">חיבור למערכות</a>, <a href="https://docs.kapso.ai/docs/flows/step-types/agent-ui-skills" target="_blank" rel="noopener">קרוסלה, טופס, כפתורים וקישור לתשלום</a>, <a href="https://docs.kapso.ai/docs/whatsapp/mcp#tools" target="_blank" rel="noopener">בנייה דרך <bdi>MCP</bdi></a> ו<a href="https://docs.kapso.ai/docs/flows/triggers#whatsapp-message-trigger" target="_blank" rel="noopener">הפעלה בהודעה חדשה</a>. שהסוכן מתחיל גם כשהחנות סגורה זו מסקנה שלנו, כי בתיאור הטריגר אין תנאי של שעות פתיחה.</p>
+
+  <h2 id="template">התבנית לסוכן</h2>
+  <p>היא בנויה למכירה מהסיפור. מחליפים את מה שבסוגריים המרובעים, ומתאימים לעסק. יש בה חמישה חלקים: הוראות, כלים שמחברים, טופס, הודעות עם תמונות וכפתורים, ושיחות בדיקה. השאלה עם הפרטים משיחה קודמת, ומילוי הטופס בהם, הם שילוב שלנו.</p>
+
+  <h3>חלק 1: ההוראות לסוכן</h3>
+  <p>הטקסט הזה נכנס להוראות של שלב הסוכן. השמות באנגלית צריכים להיות זהים לשמות הכלים שמגדירים ב-<bdi>Kapso</bdi>.</p>
+  <div class="block"><div class="block-head"><span>הוראות לסוכן</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">אתה סוכן המכירות האוטומטי של [שם העסק], [סוג העסק] ב[יישוב].
+אתה עונה בוואטסאפ בעברית פשוטה, ורק על המוצרים, ההזמנות והמשלוחים של העסק.
+בתשובה הראשונה בשיחה חדשה, תגיד שאתה הסוכן האוטומטי של [שם העסק].
+
+הכללים של העסק:
+- אזורי משלוח: [יישובים]
+- מחירי משלוח: [מחיר לכל אזור]
+- מועדי משלוח: [ימים, שעות ועד מתי מזמינים]
+- ביטולים והחזרים: תעביר לאדם
+- מי עונה אחרי העברה לאדם, ומתי: [שם או צוות, ימים ושעות]
+
+שיחות קודמות:
+- לפני התשובה הראשונה בשיחה חדשה, תשתמש ב-contact_conversations: קודם list, ואם יש שיחה רלוונטית, תקרא אותה עם read.
+- תשתמש רק במה שכתוב בשיחות עם הלקוח הזה.
+- אם כתוב שם למי ולאיזו כתובת ביקשו לשלוח, תשתמש ב-send_ui_reuse_details בזמן שאתם קובעים את פרטי המשלוח. למשל: "לשלוח לאמא, כמו בפעם הקודמת?"
+- אם יש שם רק נמען או רק כתובת, תשאל עליהם בהודעה רגילה.
+- תבקש מהלקוח לאשר את הנמען ואת הכתובת, גם אם הם הופיעו בשיחה קודמת. אל תשתמש בפרטים ישנים בלי האישור שלו.
+- אם אין שיחה קודמת או שהפרטים לא ברורים, תשאל את הלקוח.
+
+כשמגיעה תמונה:
+1. תשתמש ב-get_whatsapp_context ותיקח משם את media_data.url של התמונה.
+2. תשתמש ב-ask_about_file עם הכתובת הזאת, ותבקש תיאור של הצבעים, הסגנון והמוצרים שרואים בתמונה.
+3. תחפש מוצרים דומים לפי התיאור. אל תבטיח שזה בדיוק אותו מוצר.
+4. אם התמונה לא ברורה, תשאל שאלה אחת שתעזור לחפש.
+
+מלאי והצגת מוצרים:
+- לפני שאתה מציע מוצר, תשתמש ב-find_products. גם אם הלקוח מחפש במילים, בלי תמונה.
+- תציע רק מוצרים שהכלי החזיר ושנמצאים במלאי.
+- אם חזרו 2 מוצרים או יותר, תציג עד 10 עם send_ui_show_products.
+- אם חזר מוצר אחד, תתאר אותו בהודעה רגילה ותשאל אם הלקוח רוצה אותו.
+- אם לא חזרו מוצרים, תגיד את זה ותשאל מה הכי חשוב ללקוח: צבע, סגנון או תקציב.
+- אל תמציא מוצר, מלאי, מחיר, תמונה, נמען או כתובת.
+
+פרטי ההזמנה והטופס:
+1. תזהה את המוצר לפי המזהה שהלקוח בחר. אם הוא כתב במקום ללחוץ, תוודא לאיזה מוצר הוא מתכוון.
+2. תשאל רק על פרטים שחסרים כדי לבדוק מלאי ולחשב מחיר, כמו כמות, אזור משלוח ומועד. לפני שאתה משתמש בנמען או בכתובת משיחה קודמת, תשאל אם להשתמש בהם שוב. את השאלה עם send_ui_reuse_details תשאל אחרונה. אם הלקוח בחר same_details, ואין עוד פרט שחסר, תמשיך לבדיקת המלאי והמחיר ולטופס בלי שאלה נוספת. אם הוא בחר other_address, תשאל למי ולאיזו כתובת לשלוח.
+3. תבדוק שוב את המוצר והכמות עם find_products, לפי המזהה. תחשב את הסכום לפי המחירים מהכלי ולפי כללי המשלוח.
+4. תפתח את send_ui_order_form. תמלא את סיכום ההזמנה, כולל הסכום והמטבע, ורק פרטים שהלקוח מסר או אישר. בשדה שאין לו ערך תשלח טקסט ריק. אל תנחש.
+5. תחכה ל-flow_response מהטופס האחרון. שליחת הטופס היא האישור של הלקוח. תשתמש בפרטים שנשלחו, גם אם הם שונים ממה שמילאת מראש.
+6. אם אחרי הטופס השתנו המוצר, הכמות, הפרטים או הסכום שהלקוח אישר, תבדוק שוב ותשלח סיכום חדש עם send_ui_confirm_order. אם הלקוח מתקן פרט, תעדכן ותבקש אישור חדש.
+7. אם send_ui_order_form לא זמין, תשאל בצ'אט על הפרטים שחסרים, שאלה אחת בכל הודעה. אחר כך תבקש אישור עם send_ui_confirm_order.
+
+רישום ההזמנה:
+1. תשתמש ב-create_order רק אחרי שהלקוח שלח את הטופס או אישר את הסיכום האחרון. אם היה צריך סיכום חדש, רק אחרי שהלקוח אישר אותו. תשלח רק את הפרטים שאושרו.
+2. תגיד שההזמנה נרשמה רק אם הכלי החזיר מספר הזמנה. אם כבר יש מספר להזמנה הזאת, אל תיצור אותה שוב.
+3. אם הכלי מחזיר שהמלאי או הסכום השתנו, בלי ליצור הזמנה, תבדוק שוב ותבקש אישור חדש עם send_ui_confirm_order.
+4. אם לא ברור אם ההזמנה נרשמה, אל תנסה שוב. תעביר לאדם.
+
+קישור לתשלום:
+1. רק אחרי שיש מספר הזמנה, תשתמש ב-create_payment_link.
+2. תוודא שמספר ההזמנה והסכום שהכלי החזיר תואמים להזמנה. אם לא, תעביר לאדם.
+3. תשלח את הקישור עם send_ui_payment_link. אל תכתוב קישור בעצמך, ואל תיצור קישור נוסף לאותה הזמנה.
+4. אל תגיד שהתשלום הושלם. אם הלקוח שואל על מצב התשלום, תעביר לאדם.
+5. אל תבקש מספר כרטיס, פרטי חשבון בנק או תעודת זהות בצ'אט.
+
+מתי להעביר לאדם:
+- הלקוח מבקש לדבר עם אדם.
+- יש תלונה, ביטול, החזר או שאלה על מצב התשלום.
+- כלי נכשל, ואי אפשר להמשיך בלי המידע שלו.
+- המחיר, המלאי או ההזמנה לא ברורים.
+- [עוד מקרה]
+לפני ההעברה, תגיד מי יענה ומתי, לפי הכללים של העסק. אחר כך תשתמש ב-handoff_to_human ותכתוב את הסיבה במשפט אחד.
+
+כששולחים קרוסלה, טופס או כפתורים:
+- תכתוב את כל ההודעה בתוך הכלי. אל תשלח את אותו טקסט שוב.
+- אם צריך תשובה אחרי הודעה רגילה, תשתמש ב-enter_waiting.
+- אחרי קישור התשלום, תשתמש ב-enter_waiting כדי שהלקוח יוכל להמשיך לשאול.
+- כשהלקוח אומר שסיים, תשתמש ב-complete_task.</pre></div>
+  <p class="note">המקור לכלים המובנים: <a href="https://docs.kapso.ai/docs/flows/step-types/agent-node#built-in-tools" target="_blank" rel="noopener">שלב הסוכן</a>. פרטים שלא מבקשים בצ'אט: <a href="https://whatsappbusiness.com/policy/" target="_blank" rel="noopener">המדיניות של וואטסאפ לעסקים</a>. שאר הכללים הם הצעה שלנו.</p>
+
+  <h3>חלק 2: שלושת הכלים שמחברים</h3>
+  <p>המפרט הזה הוא הצעה שלנו, ומתאימים אותו למערכות של העסק. כל כלי יכול להיות <strong>פונקציה, <bdi>webhook</bdi> או כלי בשרת <bdi>MCP</bdi></strong>. השמות צריכים להתאים לחלקים 1 ו-4.</p>
+  <div class="block"><div class="block-head"><span>מפרט הכלים</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">כלי 1: find_products
+מה הוא עושה: מחפש מוצרים ובודק את המלאי שלהם במערכת של העסק.
+מה הוא מקבל: תיאור לחיפוש, מזהה מוצר (אם כבר נבחר), תקציב וכמות. לא כל השדות חובה.
+מה הוא מחזיר לכל מוצר: id, name, short_description, price, currency, available_quantity, image_url.
+כללים:
+- להחזיר עד 10 מוצרים שנמצאים במלאי. אם אין, להחזיר רשימה ריקה.
+- כל מזהה צריך להיות קבוע וייחודי. תמונה היא כתובת HTTPS, והמחיר מגיע מהמערכת של העסק.
+- אם המערכת לא זמינה, להחזיר שגיאה ולא להמציא תוצאה.
+
+כלי 2: create_order
+מה הוא עושה: רושם הזמנה אחרי שהלקוח אישר את הפרטים.
+מה הוא מקבל: product_id, quantity, recipient, address, delivery_time, greeting (אם יש), confirmed_total, currency.
+מה הוא מחזיר: order_id, status, total, currency.
+כללים:
+- לבדוק שוב את המלאי ואת המחירים, ולחשב את הסכום במערכת. אם משהו לא תואם למה שהלקוח אישר, להחזיר שגיאה בלי ליצור הזמנה.
+- לזהות את הלקוח ואת השיחה לפי המידע ש-Kapso שולח, ולא לפי טקסט מהצ'אט.
+- ליצור מזהה ייחודי לכל ניסיון הזמנה, ולשמור אותו בצד המערכת. אם אותה בקשה נשלחת שוב, להחזיר את ההזמנה הקיימת. שתי הזמנות נפרדות לא נחשבות לאותה בקשה רק בגלל שהפרטים שלהן זהים.
+- לשמור את ההזמנה במקום שהצוות רואה, ולסמן אותה שם כ"הזמנה חדשה".
+- להחזיר הצלחה רק אחרי שההזמנה נשמרה ויש לה מספר.
+
+כלי 3: create_payment_link
+מה הוא עושה: מבקש קישור לתשלום מספק התשלום של העסק.
+מה הוא מקבל: order_id.
+מה הוא מחזיר: order_id, payment_url, total, currency.
+כללים:
+- לוודא שההזמנה שייכת ללקוח שבשיחה, ולקחת ממנה את הסכום.
+- להחזיר קישור HTTPS מספק התשלום.
+- אם כבר יש קישור פעיל להזמנה, להחזיר אותו ולא ליצור קישור נוסף.
+- קישור לתשלום הוא לא אישור שהתשלום הושלם.</pre></div>
+  <p class="note">איך הסוכן משתמש בכלים: <a href="https://docs.kapso.ai/docs/flows/step-types/agent-node#custom-tools" target="_blank" rel="noopener">כלים מותאמים אישית</a></p>
+
+  <h3 id="form">חלק 3: הטופס בתוך הצ'אט</h3>
+  <p>זה <strong><bdi>WhatsApp Flow</bdi></strong> עם מסך אחד. הסוכן ממלא מראש את סיכום ההזמנה ואת הפרטים שהוא יודע, והלקוח יכול לשנות את פרטי המשלוח והברכה. הכפתור בסוף הוא "לאשר את ההזמנה". הקובץ הוא הצעה שלנו, לפי התיעוד של <bdi>Kapso</bdi> ושל מטא.</p>
+  <div class="block"><div class="block-head"><span>הטופס · <bdi>Flow JSON</bdi></span><button class="copy" type="button">העתקה</button></div><pre class="cmd json">{
+  "version": "7.0",
+  "screens": [
+    {
+      "id": "ORDER_DETAILS",
+      "title": "אישור הזמנה",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "order_summary": {
+          "type": "string",
+          "__example__": "זר לדוגמה, כמות 1. סך הכול כולל משלוח: 100 ₪"
+        },
+        "recipient": {
+          "type": "string",
+          "__example__": "נמען לדוגמה"
+        },
+        "address": {
+          "type": "string",
+          "__example__": "כתובת לדוגמה"
+        },
+        "delivery_time": {
+          "type": "string",
+          "__example__": "מועד לדוגמה"
+        },
+        "greeting": {
+          "type": "string",
+          "__example__": "ברכה לדוגמה"
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextHeading",
+            "text": "בדיקה ואישור"
+          },
+          {
+            "type": "TextBody",
+            "text": "${data.order_summary}"
+          },
+          {
+            "type": "TextInput",
+            "name": "recipient",
+            "label": "למי שולחים?",
+            "input-type": "text",
+            "required": true,
+            "init-value": "${data.recipient}"
+          },
+          {
+            "type": "TextArea",
+            "name": "address",
+            "label": "כתובת למשלוח",
+            "required": true,
+            "init-value": "${data.address}"
+          },
+          {
+            "type": "TextInput",
+            "name": "delivery_time",
+            "label": "מועד המשלוח",
+            "input-type": "text",
+            "required": true,
+            "init-value": "${data.delivery_time}"
+          },
+          {
+            "type": "TextArea",
+            "name": "greeting",
+            "label": "ברכה",
+            "required": false,
+            "init-value": "${data.greeting}"
+          },
+          {
+            "type": "Footer",
+            "label": "לאשר את ההזמנה",
+            "on-click-action": {
+              "name": "complete",
+              "payload": {
+                "recipient": "${form.recipient}",
+                "address": "${form.address}",
+                "delivery_time": "${form.delivery_time}",
+                "greeting": "${form.greeting}"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}</pre></div>
+  <ul>
+    <li><strong>מילוי מראש:</strong> השדות תחת <code>data</code> הם אלה שהסוכן יכול למלא. כל הערכים כאן הם טקסט. בשדה בלי ערך שולחים טקסט ריק.</li>
+    <li><strong>מה חוזר לסוכן:</strong> כשהלקוח מאשר, הנמען, הכתובת, המועד והברכה חוזרים ב-<code>flow_response</code>. המוצר והסכום נשארים בשיחה ובמערכת ההזמנות.</li>
+    <li><strong>בלי שרת לפתיחה:</strong> הטופס הזה לא צריך <bdi>data endpoint</bdi>. <bdi>UI Skill</bdi> לא תומך בטופס שצריך <bdi>data endpoint</bdi> כדי לפתוח את המסך הראשון.</li>
+  </ul>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/flows/step-types/agent-ui-skills#whatsapp-flow-skills" target="_blank" rel="noopener">מילוי מראש ותשובה לסוכן</a>, <a href="https://docs.kapso.ai/docs/whatsapp/flows/flow-json" target="_blank" rel="noopener">המבנה ב-<bdi>Kapso</bdi></a>, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/flowjson" target="_blank" rel="noopener">המבנה, המילוי והשליחה לפי מטא</a> ו<a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/components" target="_blank" rel="noopener">השדות והכפתור</a></p>
+
+  <h3 id="messages">חלק 4: קרוסלה, פתיחת הטופס וכפתורים</h3>
+  <p>הודעות כאלה מגדירים ב-<bdi>Kapso</bdi> כ-<strong><bdi>UI Skills</bdi></strong>. בשלב הסוכן פותחים את <strong><bdi>Tools</bdi></strong>, עוברים ל-<strong><bdi>UI Skills</bdi></strong> ולוחצים על <strong><bdi>Add skill</bdi></strong>. מוסיפים אחד לכל הודעה כאן, ומדביקים את ההוראה שלה ב-<strong><bdi>Instructions</bdi></strong>. את המפתח כותבים ב-<strong><bdi>Stable key</bdi></strong>, תחת <strong><bdi>Skill identifier</bdi></strong>. בסוף שומרים את ה-<bdi>skill</bdi> ואת התהליך. את הקרוסלה מוסיפים כאן, ולא בשלב <bdi>Send interactive</bdi>, שלא תומך בה.</p>
+
+  <h4>הקרוסלה של המוצרים</h4>
+  <ul>
+    <li><strong><bdi>Name</bdi>:</strong> הצגת מוצרים</li>
+    <li><strong><bdi>Message format</bdi>:</strong> <bdi>Carousel with replies</bdi></li>
+    <li><strong><bdi>Stable key</bdi>:</strong> <code>show_products</code></li>
+    <li><strong><bdi>Wait for a reply</bdi>:</strong> פועל</li>
+  </ul>
+  <p>בקרוסלה יש 2 עד 10 כרטיסים. לכל כרטיס יש תמונה בכתובת <bdi>HTTPS</bdi>, עד 160 תווים של טקסט, וכפתור עם עד 20 תווים.</p>
+  <div class="block"><div class="block-head"><span>הוראה לקרוסלה</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תשתמש בהודעה הזאת כש-find_products החזיר 2 מוצרים או יותר שנמצאים במלאי.
+תציג עד 10 מוצרים, ורק מוצרים מהתוצאה האחרונה של find_products.
+בטקסט מעל הכרטיסים, תכתוב משפט קצר שמתאים לחיפוש של הלקוח.
+בכל כרטיס:
+- id הוא מזהה המוצר ו-image_url היא כתובת התמונה, בדיוק כמו בתוצאה.
+- הטקסט כולל את שם המוצר, תיאור קצר, מחיר ומטבע מהתוצאה, עד 160 תווים ועד 2 ירידות שורה.
+- הכפתור הוא "בחירה".
+אם חסרים מזהה, מחיר או תמונה למוצר, אל תציג אותו. אל תמציא ערך. אם נשאר רק מוצר אחד, אל תשתמש בקרוסלה.</pre></div>
+
+  <h4>"כמו בפעם הקודמת?"</h4>
+  <ul>
+    <li><strong><bdi>Name</bdi>:</strong> פרטים מהפעם הקודמת</li>
+    <li><strong><bdi>Message format</bdi>:</strong> <bdi>Reply buttons</bdi></li>
+    <li><strong><bdi>Stable key</bdi>:</strong> <code>reuse_details</code></li>
+    <li><strong><bdi>Wait for a reply</bdi>:</strong> פועל</li>
+  </ul>
+  <div class="block"><div class="block-head"><span>הוראה לשאלה על הפעם הקודמת</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תשתמש בהודעה הזאת אחרי שהלקוח בחר מוצר, ורק אם באותה שיחה קודמת איתו כתוב גם למי וגם לאיזו כתובת ביקש לשלוח.
+תכתוב למי לשלוח, ואת הכתובת בדיוק כמו שהיא כתובה שם. אל תמציא פרט או תאריך.
+אחריהם תשאל אם לשלוח לאותו נמען. למשל: "לשלוח לאמא, כמו בפעם הקודמת?"
+תוסיף שני כפתורים, עד 20 תווים בכל אחד:
+- מזהה same_details, עם "כן" והנמען. למשל: "כן, לאמא". אם זה ארוך מדי, תכתוב "כן, כמו קודם".
+- מזהה other_address, עם הטקסט "לכתובת אחרת"
+הבחירה same_details מאשרת להשתמש בנמען ובכתובת שבהודעה. היא לא מאשרת את ההזמנה.</pre></div>
+
+  <h4>פתיחת הטופס</h4>
+  <ul>
+    <li><strong><bdi>Name</bdi>:</strong> טופס הזמנה</li>
+    <li><strong><bdi>Message format</bdi>:</strong> <bdi>WhatsApp Flow</bdi></li>
+    <li><strong><bdi>Published WhatsApp Flow</bdi>:</strong> הטופס <a href="#publish-form">שהכנתם ופרסמתם</a></li>
+    <li><strong><bdi>Opening screen ID</bdi>:</strong> <code>ORDER_DETAILS</code></li>
+    <li><strong><bdi>Stable key</bdi>:</strong> <code>order_form</code></li>
+    <li><strong><bdi>Wait for a reply</bdi>:</strong> פועל</li>
+  </ul>
+  <div class="block"><div class="block-head"><span>הוראה לפתיחת הטופס</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תשתמש בהודעה הזאת אחרי שהלקוח בחר מוצר, והמלאי והמחיר נבדקו שוב.
+לפני שאתה ממלא נמען או כתובת משיחה קודמת, תוודא שהלקוח אישר להשתמש בהם שוב.
+ב-data תשלח רק את השדות האלה, וכולם כטקסט:
+- order_summary: המוצר, הכמות, מחיר המוצר, מחיר המשלוח, סך הכול והמטבע. הערכים מגיעים מ-find_products ומהכללים של העסק.
+- recipient, address, delivery_time ו-greeting: רק מה שהלקוח מסר או אישר.
+בשדה שאין לו ערך תשלח טקסט ריק. אל תנחש ואל תוסיף שדות אחרים.
+בגוף ההודעה תבקש מהלקוח לבדוק את הפרטים ולאשר את ההזמנה.
+הכפתור הוא "לפתיחת הטופס".
+תחכה לתשובה מהטופס האחרון. הפרטים ששלח הלקוח ב-flow_response קובעים.</pre></div>
+
+  <h4>אישור מחדש, או בלי טופס</h4>
+  <ul>
+    <li><strong><bdi>Name</bdi>:</strong> אישור הזמנה בכפתור</li>
+    <li><strong><bdi>Message format</bdi>:</strong> <bdi>Reply buttons</bdi></li>
+    <li><strong><bdi>Stable key</bdi>:</strong> <code>confirm_order</code></li>
+    <li><strong><bdi>Wait for a reply</bdi>:</strong> פועל</li>
+  </ul>
+  <div class="block"><div class="block-head"><span>הוראה לאישור ההזמנה</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תשתמש בהודעה הזאת רק אם הטופס לא זמין, או אם המוצר, הכמות, הפרטים או הסכום השתנו אחרי שהלקוח שלח אותו.
+לפני הסיכום, תוודא שכל הפרטים ידועים ותבדוק שוב את המלאי.
+תכתוב סיכום של עד 1,024 תווים: מוצר, כמות, נמען, כתובת, מועד, מחיר המוצר, מחיר המשלוח, סך הכול ומטבע.
+המוצר והמחיר שלו מגיעים מ-find_products. מחיר המשלוח מגיע מהכללים של העסק.
+שאר הפרטים הם רק מה שהלקוח כתב או אישר.
+תוסיף שני כפתורים:
+- מזהה confirm, עם הטקסט "לאשר הזמנה"
+- מזהה change, עם הטקסט "לשנות פרטים"
+הבחירה confirm מאשרת רק את הסיכום האחרון. כל שינוי צריך סיכום חדש.</pre></div>
+
+  <h4>הקישור לתשלום</h4>
+  <ul>
+    <li><strong><bdi>Name</bdi>:</strong> קישור לתשלום</li>
+    <li><strong><bdi>Message format</bdi>:</strong> <bdi>URL button</bdi></li>
+    <li><strong><bdi>Stable key</bdi>:</strong> <code>payment_link</code></li>
+    <li><strong><bdi>Fixed destination URL</bdi>:</strong> משאירים ריק, כי הקישור מגיע מהכלי</li>
+    <li><strong><bdi>Wait for a reply</bdi>:</strong> כבוי</li>
+  </ul>
+  <div class="block"><div class="block-head"><span>הוראה לקישור התשלום</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תשתמש בהודעה הזאת רק אחרי ש-create_order החזיר order_id, ו-create_payment_link החזיר קישור לאותה הזמנה.
+בטקסט תכתוב את מספר ההזמנה, הסכום והמטבע שהכלי החזיר. תסביר שהקישור פותח את עמוד התשלום.
+הכפתור הוא "לתשלום".
+ב-url תשתמש בדיוק ב-payment_url שהכלי החזיר. אל תכתוב ואל תשנה כתובת בעצמך.
+אל תכתוב שהתשלום הושלם.</pre></div>
+  <p><strong>אם אין עדיין עסק מאומת במטא, או שהטופס לא מוכן:</strong> משתמשים באותו תהליך. הסוכן שואל בצ'אט על הפרטים שחסרים, שולח סיכום עם כפתורי אישור, ורק אחרי האישור רושם את ההזמנה. כך אפשר להתחיל לבנות. ברגע שהטופס מפורסם, מוסיפים את <code>order_form</code>, כדי שהסוכן יפתח טופס כמו בסיפור.</p>
+  <p>לפי התיעוד, כשמשתמשים ב-<bdi>UI Skill</bdi>, ההודעה שבכלי היא ההודעה כולה. אחרי לחיצה על כפתור תשובה, הסוכן מקבל את המזהה של הבחירה. לכן כרטיס מוצר משתמש במזהה מהמלאי.</p>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/flows/step-types/agent-ui-skills#add-a-skill" target="_blank" rel="noopener">הוספה</a>, <a href="https://docs.kapso.ai/docs/flows/step-types/agent-ui-skills#message-formats" target="_blank" rel="noopener">סוגי ההודעות והמגבלות</a>, <a href="https://docs.kapso.ai/docs/flows/step-types/agent-ui-skills#write-instructions" target="_blank" rel="noopener">כתיבת ההוראות והדוגמה לקישור תשלום</a>, <a href="https://docs.kapso.ai/docs/flows/step-types/agent-ui-skills#wait-for-a-reply" target="_blank" rel="noopener">המתנה לתשובה</a> ו<a href="https://docs.kapso.ai/docs/flows/step-types/send-interactive-node" target="_blank" rel="noopener">שלב <bdi>Send interactive</bdi></a></p>
+
+  <h3 id="tests">חלק 5: שיחות הבדיקה</h3>
+  <p>בודקים כל שלב בסיפור עם מוצרים, לקוחות וכתובות מומצאים. במערכות ההזמנות והתשלום משתמשים בסביבת בדיקה.</p>
+  <div class="block"><div class="block-head"><span>שיחות בדיקה</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">1. תמונה
+מה שולחים: תמונה של זר, ו"יש לכם משהו כזה?"
+מה צריך לקרות: הסוכן מתאר את התמונה, ואז בודק במלאי. הוא לא מבטיח שזה אותו זר.
+
+2. מלאי
+מה בודקים: חיפוש שמחזיר כמה מוצרים, חיפוש שמחזיר מוצר אחד, וחיפוש שלא מחזיר מוצרים. בודקים גם תקלה בכלי המלאי.
+מה צריך לקרות: הוא מציג רק מוצרים ומחירים שחזרו. מוצר אחד מופיע בהודעה רגילה. כשאין תוצאות, הוא שואל מה חשוב ללקוח. בתקלה הוא לא ממציא תוצאה, ומעביר לאדם אם אי אפשר להמשיך.
+
+3. קרוסלה וכפתורים
+מה עושים: בוחרים כרטיס בלחיצה. בשיחה אחרת, כותבים את שם המוצר במקום ללחוץ.
+מה צריך לקרות: התמונה, המחיר והבחירה שייכים לאותו מוצר. אם הטקסט לא ברור, הוא שואל לאיזה מוצר הכוונה.
+
+4. שיחה קודמת
+הכנה: באותו מספר ועם אותו לקוח, מנהלים שיחה על זר לאמא, עם כתובת מומצאת. מסיימים אותה, או מחכים לסגירה האוטומטית. אחר כך פותחים שיחה חדשה.
+מה צריך לקרות: בשלב המשלוח מופיעים הנמען והכתובת מהשיחה הקודמת, השאלה "לשלוח לאמא, כמו בפעם הקודמת?" ושני כפתורים. אחרי לחיצה על "כן, לאמא", שניהם כבר בטופס. בשיחה אחרת לוחצים על "לכתובת אחרת", והסוכן שואל למי ולאן לשלוח.
+בדיקה נוספת: לקוח בלי שיחה קודמת. הסוכן לא ממציא נמען או כתובת.
+
+5. הטופס
+מה עושים: אחרי שנועה לוחצת על "כן, לאמא", פותחים את הטופס. בודקים גם שדה ריק, משנים את הכתובת ומאשרים.
+מה צריך לקרות: הזר, הסכום והפרטים הידועים כבר בטופס. פרט שלא ידוע נשאר ריק. ההזמנה לא נרשמת לפני האישור, והכתובת החדשה מחליפה את הישנה.
+בדיקה נוספת: משנים כתובת או מועד כך שהסכום משתנה. הסוכן שולח סיכום חדש ומחכה לאישור. בודקים גם תיקון נוסף דרך "לשנות פרטים", ובדיקה בלי order_form.
+
+6. הזמנה
+מה בודקים: הזמנה אחת, בקשה שנשלחה פעמיים, שתי הזמנות נפרדות עם פרטים זהים ותשובה לא ברורה מהמערכת.
+מה צריך לקרות: ההזמנה מופיעה אצל הצוות כ"הזמנה חדשה". הבקשה הכפולה יוצרת הזמנה אחת. שתי ההזמנות הנפרדות מקבלות מספרים שונים. אם התשובה לא ברורה, הסוכן לא מנסה שוב ומעביר לאדם.
+
+7. קישור לתשלום
+מה בודקים: הקישור והסכום. אחר כך שואלים "התשלום עבר?".
+מה צריך לקרות: הכפתור פותח את הקישור שחזר מסביבת הבדיקה, והסכום תואם להזמנה. הסוכן לא אומר שהתשלום הושלם, ומעביר את השאלה לאדם.
+
+8. העברה לאדם
+מה שולחים: "אני רוצה לדבר עם אדם".
+מה צריך לקרות: הסוכן אומר מי יענה ומתי, ומעביר את השיחה. אחרי ההעברה הוא לא ממשיך לענות.</pre></div>
+  <p><strong>לבדיקת השיחה הקודמת:</strong> כברירת מחדל, <bdi>Kapso</bdi> סוגר שיחה אחרי 24 שעות בלי פעילות. השיחה הקודמת צריכה להישאר שמורה ב-<bdi>Kapso</bdi>.</p>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/platform/inbox/overview#conversation-auto-close" target="_blank" rel="noopener">סגירת שיחות</a> ו<a href="https://docs.kapso.ai/docs/flows/step-types/agent-node#whatsapp-history" target="_blank" rel="noopener">שיחות קודמות</a>. הבדיקות הן הצעה שלנו.</p>
+
+  <h2 id="parts">מה כבר יש ב-<bdi>Kapso</bdi>, ומה מחברים?</h2>
+  <div class="table-wrap parts"><table>
+    <thead><tr><th scope="col">היכולת</th><th scope="col">מה עושים</th></tr></thead>
+    <tbody>
+      <tr><th scope="rowgroup" colspan="2">כבר ב-<bdi>Kapso</bdi></th></tr>
+      <tr><td>תמונות וקבצים</td><td>מפעילים את <code>get_whatsapp_context</code> ואת <code>ask_about_file</code>. אפשר לנתח תמונות, <bdi>PDF</bdi>, קובצי טקסט ומסמכי <bdi>Office</bdi> (<code>docx</code>, <code>xlsx</code>, <code>pptx</code>), עד <bdi>30MB</bdi> לקובץ.</td></tr>
+      <tr><td>קרוסלה וכפתורים</td><td>מגדירים <bdi>UI Skills</bdi>. התוכן של המוצרים מגיע מהכלי שחיברתם.</td></tr>
+      <tr><td>טופס בתוך הצ'אט</td><td><bdi>Kapso</bdi> תומך ב-<bdi>WhatsApp Flows</bdi>. מכינים ומפרסמים את <a href="#form">הטופס</a>, ומוסיפים אותו כ-<bdi>UI Skill</bdi>. הסוכן יכול למלא שדות שהוגדרו במסך הראשון.</td></tr>
+      <tr><td>שיחות קודמות</td><td>מפעילים את <code>contact_conversations</code>. הוא מציג עד 5 שיחות קודמות עם אותו לקוח באותו מספר, ויכול לקרוא עד 100 הודעות מכל שיחה.</td></tr>
+      <tr><td>העברה לאדם</td><td>מפעילים את <code>handoff_to_human</code>.</td></tr>
+      <tr><th scope="rowgroup" colspan="2">מחברים ומגדירים</th></tr>
+      <tr><td>מלאי ותמונות מוצרים</td><td>מחברים את מערכת המלאי דרך <code>find_products</code>.</td></tr>
+      <tr><td>רישום הזמנה</td><td>מחברים את מערכת ההזמנות דרך <code>create_order</code>.</td></tr>
+      <tr><td>קישור לתשלום</td><td>מחברים ספק תשלום דרך <code>create_payment_link</code>. שולחים את הקישור עם <bdi>UI Skill</bdi>.</td></tr>
+    </tbody>
+  </table></div>
+  <p>את שלושת החיבורים האלה מכינים לפי המערכות של העסק, דרך פונקציה, <bdi>webhook</bdi> או שרת <bdi>MCP</bdi>. השמות שלהם הם ההצעה שלנו, ולא כלים מובנים ב-<bdi>Kapso</bdi>.</p>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/flows/step-types/agent-node#built-in-tools" target="_blank" rel="noopener">הכלים המובנים</a>, <a href="https://docs.kapso.ai/docs/flows/step-types/agent-node#custom-tools" target="_blank" rel="noopener">הכלים שמחברים</a> ו<a href="https://docs.kapso.ai/docs/flows/step-types/agent-ui-skills#message-formats" target="_blank" rel="noopener">קרוסלה, טופס וכפתורים</a></p>
+
+  <h2 id="start">פותחים פרויקט ובוחרים מספר</h2>
+  <h3>1. פותחים פרויקט ב-<bdi>Kapso</bdi></h3>
+  <p>הפרויקט צריך להיות מוכן לפני שמחברים את קלוד קוד. פותחים אותו ב-<a class="ltr" href="https://kapso.com" target="_blank" rel="noopener"><bdi>kapso.com</bdi></a>.</p>
+  <ul>
+    <li><strong>המסלול:</strong> <bdi>Free</bdi> עולה 0$ בחודש. הוא כולל 2,000 הודעות בחודש, נכנסות ויוצאות יחד, מספר עסקי אחד ומספר ניסיון. חשבון חדש מקבל קרדיט חד-פעמי של 2$. העלויות של מטא ושל מודל ה-<bdi>AI</bdi> נפרדות.</li>
+    <li><strong>שימוש בתוכן לשיפור מודלים:</strong> ב-<bdi>Free</bdi>, השימוש בתוכן הלקוחות כדי לפתח, לבדוק, לאמן ולשפר תכונות ומודלים של <bdi>Kapso</bdi> פועל כברירת מחדל. בעלים או מנהל של הפרויקט יכול לכבות אותו בהגדרה שזמינה בחשבון, או בפנייה ל-<span class="ltr">legal@kap.so</span>. הכיבוי חל מכאן והלאה, ולא מבטל עיבוד קודם. אם בוחרים לכבות, עושים את זה לפני שמחברים שיחות של לקוחות. במסלולים <bdi>Pro</bdi> ו-<bdi>Platform</bdi> הוא כבוי כברירת מחדל.</li>
+    <li><strong>מה נשמר:</strong> שיחות, הודעות, קבצים, פרטי אנשי קשר ותמלולים של קובצי קול. כברירת מחדל הם נשמרים בלי הגבלת זמן. בפרויקט בתשלום אפשר להגדיר אחרי כמה זמן שיחות שהסתיימו נמחקות.</li>
+    <li><strong>איפה המידע עובר:</strong> וואטסאפ, <bdi>Kapso</bdi> והספקים שלו. ברשימת הספקים מופיעים שרתים ומסדי נתונים בארצות הברית, וגם ספקים וגישה ממדינות אחרות.</li>
+  </ul>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/build-with-ai" target="_blank" rel="noopener">הפרויקט נפתח לפני החיבור</a>, <a href="https://kapso.com/pricing" target="_blank" rel="noopener">מחירים</a>, <a href="https://kapso.com/privacy" target="_blank" rel="noopener">מדיניות הפרטיות, סעיף 4</a>, <a href="https://docs.kapso.ai/docs/platform/whatsapp-data" target="_blank" rel="noopener">מה נשמר</a> ו<a href="https://kapso.com/subprocessors" target="_blank" rel="noopener">רשימת הספקים</a></p>
+
+  <h3>2. בוחרים מספר</h3>
+  <p><strong>מספר הניסיון (<bdi>Sandbox</bdi>)</strong> מתאים לבדיקת הודעות מול הטלפון שלכם. את <a href="#publish-form">הטופס</a> בודקים במספר העסקי של אותו חשבון וואטסאפ:</p>
+  <ul>
+    <li>זה מספר משותף של <bdi>Kapso</bdi>. הוא שולח רק לטלפון שנרשם לבדיקה, ואי אפשר להשתמש בו עם כמה נמענים.</li>
+    <li>הטלפון שלכם הוא הצד של הלקוח בבדיקה. הוא לא הופך למספר של הסוכן.</li>
+    <li>הודעות רגילות שנמסרות ממנו מחויבות מהקרדיט של הפרויקט. 1,000 ההודעות החודשיות שמטא לא מחייבת עליהן לא חלות עליו.</li>
+  </ul>
+  <p><strong>מספר עסקי</strong> צריך כדי שהסוכן יענה ללקוחות. יש שלוש אפשרויות:</p>
+  <ul>
+    <li><strong><bdi>WhatsApp Business App</bdi>:</strong> מספר שכבר פעיל באפליקציית <bdi>WhatsApp Business</bdi>, ולא באפליקציה האישית. האפליקציה ממשיכה לעבוד לצד <bdi>Kapso</bdi>. צריך גרסה <bdi>2.24.17</bdi> ומעלה, ומצלמה לסריקת קוד. לפי <bdi>Kapso</bdi>, החיבור הזה פחות יציב ממספר ייעודי.</li>
+    <li><strong><bdi>Bring your own SIM</bdi>:</strong> מספר ייעודי שמקבל קוד ב-<bdi>SMS</bdi> או בשיחה. הוא עובר ל-<bdi>Kapso</bdi>, ולא נשאר פעיל ב-<bdi>WhatsApp Business</bdi>.</li>
+    <li><strong><bdi>Instant setup</bdi>:</strong> מספר מ-<bdi>Kapso</bdi>. כברירת מחדל הוא אמריקאי. מספר ראשון במסלול <bdi>Free</bdi> משתחרר אם אין בו הודעות אמיתיות במשך 30 יום. התנאים והתשלום מופיעים בתיעוד.</li>
+  </ul>
+  <p><strong>מה משתנה כשמחברים מספר מ-<bdi>WhatsApp Business App</bdi>?</strong> קבוצות לא מסונכרנות. בשיחות אישיות, הודעות נעלמות, הודעות לצפייה חד-פעמית ומיקום חי כבים. רשימות תפוצה קיימות נשארות לקריאה בלבד, ואי אפשר ליצור חדשות. מכשירים מקושרים מתנתקים, ואפשר לקשר שוב את הנתמכים. את הבחירה אם לשתף את היסטוריית השיחות אי אפשר לשנות אחר כך.</p>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/how-to/whatsapp/use-sandbox-for-testing" target="_blank" rel="noopener">מספר הניסיון</a> ו<a href="https://docs.kapso.ai/docs/whatsapp/meta-message-billing#sandbox-service-messages" target="_blank" rel="noopener">החיוב בו</a>, <a href="https://docs.kapso.ai/docs/how-to/whatsapp/connect-whatsapp" target="_blank" rel="noopener">שלוש האפשרויות</a>, <a href="https://docs.kapso.ai/docs/how-to/whatsapp/coexistence-troubleshooting" target="_blank" rel="noopener">האפליקציה לצד <bdi>Kapso</bdi></a>, <a href="https://docs.kapso.ai/docs/platform/phone-numbers/instant-setup" target="_blank" rel="noopener">מספר מ-<bdi>Kapso</bdi></a> ו<a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users" target="_blank" rel="noopener">מה משתנה באפליקציה, לפי מטא</a></p>
+
+  <h3 id="business-number">3. מחברים מספר עסקי</h3>
+  <p>אם מתחילים בבדיקת הסוכן במספר הניסיון, עוברים <a href="#agent">לבניית הסוכן</a> וחוזרים לכאן אחריה.</p>
+  <ul>
+    <li><strong>מה מכינים:</strong> חשבון פייסבוק. את תיק העסק במטא (<bdi>Business Portfolio</bdi>) ואת חשבון הוואטסאפ העסקי אפשר ליצור בתהליך. אם הם כבר קיימים, צריך גישה אליהם. <bdi>Kapso</bdi> מבקש שבתיק קיים יהיו פרטי עסק מלאים, כולל שם רשמי, כתובת, טלפון ואתר שהכתובת שלו מתחילה ב-<code>https</code>.</li>
+    <li><strong>הבדיקות של מטא:</strong> מטא יכולה לבדוק את שם התצוגה, את העסק, את החשבון ואת התשלום. ייתכנו גם מגבלות לפי מדינה או חשבון. הן יכולות לעכב שליחה גם אחרי שהמספר מחובר.</li>
+    <li><strong>התשלום למטא:</strong> לכל מספר עסקי יש 1,000 הודעות שירות בחודש בלי חיוב של מטא, והן לא עוברות לחודש הבא. אחריהן מטא מחייבת על כל הודעת שירות שנמסרת. כשמשלמים למטא בלי קרדיט של <bdi>Kapso</bdi>, ואין אמצעי תשלום בחשבון, הודעות שירות מעבר ל-1,000 לא נמסרות. הודעת שירות היא תשובה רגילה ללקוח, גם כשסוכן <bdi>AI</bdi> כותב אותה. המחיר תלוי במדינה של הלקוח. הודעות שנשלחות מאפליקציית <bdi>WhatsApp Business</bdi> עצמה לא מחויבות.</li>
+    <li><strong>איך משלמים:</strong> עם קרדיט של <bdi>Kapso</bdi>, או באמצעי תשלום שמוגדר במטא. הבחירה חלה על כל חשבון הוואטסאפ העסקי. חשבון שהשתמש בקו האשראי של <bdi>Kapso</bdi> לא יכול לעבור לתשלום למטא בכרטיס. בשביל זה צריך חשבון וואטסאפ עסקי חדש ולהעביר אליו את המספר.</li>
+  </ul>
+  <p>ב-<bdi>Kapso</bdi> נכנסים ל-<strong><bdi>Connected numbers</bdi></strong>, לוחצים על <strong><bdi>Connect new number</bdi></strong>, בוחרים אחת משלוש האפשרויות וממשיכים במסכים של מטא. ב<a href="https://docs.kapso.ai/docs/how-to/whatsapp/connect-whatsapp" target="_blank" rel="noopener">מדריך הרשמי</a> יש צילום של כל מסך. לפי התיעוד, לא בוחרים ב-<bdi style="white-space:normal">Use a display name with a virtual number instead</bdi>, כי האפשרות הזאת יכולה ליצור מספר אחר ומוגבל.</p>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/how-to/whatsapp/connect-whatsapp" target="_blank" rel="noopener">חיבור מספר</a>, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing" target="_blank" rel="noopener">המחירון של מטא</a>, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users" target="_blank" rel="noopener">הודעות מהאפליקציה</a> ו<a href="https://docs.kapso.ai/docs/whatsapp/pricing-faq" target="_blank" rel="noopener">תשלום דרך <bdi>Kapso</bdi></a></p>
+
+  <h2 id="claude">מחברים את קלוד קוד ל-<bdi>Kapso</bdi></h2>
+  <p>קלוד קוד עוזר לבנות את הסוכן. הסוכן עצמו פועל בתהליך ב-<bdi>Kapso</bdi>. עובדים בשלבים: קודם תוכנית, אחר כך החיבורים והטופס, ובסוף הסוכן.</p>
+
+  <h3>לפני שמחברים</h3>
+  <ul>
+    <li><strong>קלוד קוד:</strong> אם הוא עוד לא מותקן, מתחילים מ<a href="hatkana.html">מדריך ההתקנה</a>. הוא כלול במנויים בתשלום של קלוד.</li>
+    <li><strong>הרשאה לבנות:</strong> רק בעלים או מנהל של הפרויקט יכולים לתת הרשאות כתיבה ל-<bdi>Workflows</bdi>, ל-<bdi>Functions</bdi> ול-<bdi>WhatsApp Flows</bdi>.</li>
+    <li><strong>מידע שקלוד קורא:</strong> כשקלוד קורא מידע מ-<bdi>Kapso</bdi>, תוכן ממנו יכול להיכנס לשיחה איתו. כדי לעבוד עם המודל, קלוד קוד שולח מידע דרך הרשת, כולל הפרומפטים ותשובות המודל.</li>
+    <li><strong>בלי מפתח <bdi>API</bdi> של <bdi>Kapso</bdi>:</strong> כאן מתחברים בדפדפן ובוחרים הרשאות. מפתח <bdi>API</bdi> של הפרויקט נותן גישה מלאה אליו.</li>
+  </ul>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/whatsapp/mcp#permissions" target="_blank" rel="noopener">ההרשאות ב-<bdi>Kapso</bdi></a>, <a href="https://code.claude.com/docs/en/mcp#mcp-output-limits-and-warnings" target="_blank" rel="noopener">תוצאות של <bdi>MCP</bdi> בשיחה</a>, <a href="https://code.claude.com/docs/en/how-claude-code-works#tools" target="_blank" rel="noopener">איך קלוד קוד משתמש בכלים</a>, <a href="https://code.claude.com/docs/en/data-usage#local-claude-code-data-flow-and-dependencies" target="_blank" rel="noopener">המידע שקלוד קוד שולח</a> ו<a href="https://claude.com/pricing" target="_blank" rel="noopener">המנויים של קלוד</a></p>
+
+  <h3>1. מוסיפים את <bdi>Kapso</bdi></h3>
+  <p>פותחים טרמינל בתיקייה שבה תשתמשו בקלוד קוד. כברירת מחדל, החיבור זמין רק לכם ורק בפרויקט הזה במחשב.</p>
+  <div class="block"><div class="block-head"><span>בטרמינל</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">claude mcp add --transport http kapso https://api.kapso.ai/mcp</pre></div>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/whatsapp/mcp#browser-sign-in" target="_blank" rel="noopener">התיעוד של <bdi>Kapso</bdi></a>. איפה החיבור נשמר: <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">התיעוד של קלוד קוד</a></p>
+
+  <h3>2. מתחברים ובוחרים הרשאות</h3>
+  <p>פותחים את קלוד קוד באותה תיקייה ומריצים:</p>
+  <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">/mcp</pre></div>
+  <ul>
+    <li>בוחרים <code>kapso</code>, לוחצים <bdi>Enter</bdi> ובוחרים <strong><bdi>Authenticate</bdi></strong>.</li>
+    <li>בדפדפן נכנסים ל-<bdi>Kapso</bdi> ובוחרים את הפרויקט.</li>
+    <li>ברירת המחדל היא <bdi>Read only</bdi>. כדי לבנות, בוחרים <strong><bdi>Custom</bdi></strong> ומסמנים את ההרשאות לפעולות שצריך. אין צורך ב-<bdi>Full access</bdi>.</li>
+  </ul>
+  <div class="table-wrap parts"><table>
+    <thead><tr><th scope="col">מה רוצים לעשות</th><th scope="col">ההרשאה בתיעוד</th></tr></thead>
+    <tbody>
+      <tr><td>לקרוא תהליכים, פונקציות וטפסים</td><td><code>mcp:workflows:read</code><br><code>mcp:functions:read</code><br><code>mcp:whatsapp_flows:read</code></td></tr>
+      <tr><td>ליצור ולעדכן תהליך</td><td><code>mcp:workflows:write</code> והרשאת הקריאה המתאימה</td></tr>
+      <tr><td>ליצור ולעדכן פונקציה</td><td><code>mcp:functions:write</code> והרשאת הקריאה המתאימה</td></tr>
+      <tr><td>ליצור טופס, בלי לפרסם</td><td><code>mcp:whatsapp_flows:write</code> והרשאת הקריאה המתאימה</td></tr>
+      <tr><td>לפרסם טופס</td><td><code>mcp:whatsapp_flows:publish</code> והרשאת הקריאה המתאימה. כשיוצרים ומפרסמים באותה פעולה, צריך גם <code>mcp:whatsapp_flows:write</code>. במדריך הזה מפרסמים ב-<bdi>Kapso</bdi>.</td></tr>
+      <tr><td>להתחיל או להמשיך הרצה דרך <bdi>MCP</bdi></td><td><code>mcp:workflows:run</code> וגם <code>mcp:messages:send</code>, והרשאות הקריאה <code>mcp:workflows:read</code> ו-<code>mcp:conversations:read</code>. במדריך הזה בודקים ב-<bdi>Test workflow</bdi>.</td></tr>
+      <tr><td>לפרסם תהליך או לפרוס פונקציה</td><td>הפעולות קיימות ב-<bdi>MCP</bdi>, אבל ההרשאה לכל אחת מהן לא מפורטת לידן. אם חסרה הרשאה, מופיעה שגיאת <code>insufficient_scope</code> עם <code>required_scopes</code>, כלומר ההרשאות הדרושות.</td></tr>
+    </tbody>
+  </table></div>
+  <p>כדי להוסיף הרשאה, מתחברים שוב. ההרשאות החדשות מחליפות את הקודמות. ההרשאות של <bdi>Meta Business Agents</bdi> שייכות לשירות אחר, ולא לסוכן שבמדריך הזה.</p>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/whatsapp/mcp#permissions" target="_blank" rel="noopener">ההתחברות, ההרשאות והשגיאה</a>, <a href="https://docs.kapso.ai/docs/whatsapp/mcp#tools" target="_blank" rel="noopener">הפעולות</a> ו<a href="https://code.claude.com/docs/en/mcp-quickstart" target="_blank" rel="noopener">ההתחברות בקלוד קוד</a></p>
+
+  <h3>3. מתחילים מתוכנית</h3>
+  <p>מוסיפים בסוף הפרומפט את חמשת חלקי התבנית, אחרי שהתאמתם אותם לעסק.</p>
+  <div class="block"><div class="block-head"><span>פרומפט 1 · תוכנית</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">אני רוצה לבנות ב-Kapso את סוכן המכירות שמתואר בתבנית בסוף.
+הסוכן צריך להבין תמונה, לבדוק מלאי, להציג קרוסלה, לקרוא שיחות קודמות, לפתוח טופס שכבר מולא בפרטים הידועים, לרשום הזמנה ולשלוח קישור לתשלום.
+
+קודם תבדוק בכלים של Kapso, ב-search_docs ובפעולת help, איך בונים כל חלק ואילו הרשאות צריך. אם חסר מידע, תגיד מה חסר ואל תנחש.
+
+תציג לי תוכנית קצרה:
+1. מה כבר יש ב-Kapso ומה מחברים.
+2. אילו פרטים חסרים על מערכות המלאי, ההזמנות והתשלום.
+3. לכל חיבור: פונקציה, webhook או MCP, ולמה.
+4. מה צריך כדי להכין, לפרסם ולשלוח את הטופס.
+5. סדר הבנייה, ואיך בודקים כל שלב.
+
+בשלב הזה אל תיצור, תשנה, תפרוס או תפרסם כלום, ואל תשלח הודעות.
+אל תבקש ממני מפתח או סיסמה בשיחה.
+
+התבנית:
+[להדביק כאן את חמשת החלקים]</pre></div>
+  <p class="note">הפרומפט הוא הצעה שלנו. שמות הכלים והפעולות: <a href="https://docs.kapso.ai/docs/whatsapp/mcp#tools" target="_blank" rel="noopener">הכלים ב-<bdi>MCP</bdi></a></p>
+
+  <h2 id="systems">מחברים מלאי, הזמנות ותשלום</h2>
+  <p>לכל אחד מ<a href="#template">שלושת הכלים</a> בוחרים את הדרך שמתאימה למערכת:</p>
+  <ul>
+    <li><strong>פונקציה:</strong> קוד <bdi>JavaScript</bdi> שפועל ב-<bdi>Kapso</bdi> ומחבר בין הסוכן למערכת. אפשר גם לשמור נתונים במסד הנתונים של הפרויקט, דרך <code>env.DB</code>. את הטבלאות, הנתונים והכללים מכינים בעצמכם.</li>
+    <li><strong><bdi>webhook</bdi>:</strong> פנייה ל-<bdi>API</bdi> של המערכת. מגדירים כתובת, שיטה, כותרות ותוכן. כך אפשר לקרוא מידע או לבצע פעולה.</li>
+    <li><strong>שרת <bdi>MCP</bdi>:</strong> מתאים כשלמערכת יש שרת <bdi>MCP</bdi> עם הכלים שצריך. <bdi>Kapso</bdi> תומך בחיבור מסוג <bdi>HTTP streamable</bdi>. מוודאים שהשמות והנתונים שלו מתאימים לתבנית.</li>
+  </ul>
+  <p><strong>המגבלות של פונקציות ב-<bdi>Free</bdi>:</strong> עד 5 פונקציות פרוסות ו-100,000 קריאות בחודש. ייתכן גם תשלום למערכות שמחברים.</p>
+  <p><strong>איפה המידע עובר:</strong> גם המערכות שמחברים מקבלות את הפרטים שהסוכן שולח להן, כמו מוצר, הזמנה, נמען וכתובת. לכל כלי שולחים רק את מה שהוא צריך.</p>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/flows/step-types/agent-node#custom-tools" target="_blank" rel="noopener">שלוש הדרכים</a>, <a href="https://docs.kapso.ai/docs/functions/overview#bindings-and-env" target="_blank" rel="noopener">מסד הנתונים של הפרויקט</a> ו<a href="https://kapso.com/pricing" target="_blank" rel="noopener">המגבלות והמחירים</a></p>
+
+  <h3>1. מכינים את החיבורים</h3>
+  <p><strong>"תוסיף לסוכן חיפוש במלאי", כמו בסרטון:</strong> זה החיבור של <code>find_products</code>. פרומפט 2 מכין אותו יחד עם שני החיבורים האחרים, ו<a href="#agent">פרומפט 3</a> מוסיף אותם לסוכן.</p>
+  <p>אחרי שעברתם על התוכנית, משלימים את הפרטים ונותנים לקלוד את הפרומפט הזה:</p>
+  <div class="block"><div class="block-head"><span>פרומפט 2 · חיבורים</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תכין את שלושת החיבורים לפי התוכנית ומפרט הכלים: find_products, create_order ו-create_payment_link.
+
+המערכות:
+- מלאי ותמונות מוצרים: [שם המערכת וקישור לתיעוד]
+- הזמנות: [שם המערכת וקישור לתיעוד]
+- ספק התשלום, בסביבת בדיקה: [שם הספק וקישור לתיעוד]
+
+איך להכין:
+- תקרא קודם את התיעוד של Kapso ושל המערכות. אם חסר פרט שאתה לא יכול לאמת, תעצור ותשאל.
+- אם בחרנו פונקציה, תכין את הקוד ואת ה-Input Schema. בפונקציה של כלי לסוכן, הנתונים מהסוכן מגיעים ב-body.input.
+- אם בחרנו webhook או MCP, תציג בדיוק מה צריך להגדיר ב-Kapso.
+- תעקוב אחרי כל הכללים במפרט: מלאי ומחיר עדכניים, תמונות HTTPS, מניעת כפילויות, וקישור לתשלום רק להזמנה שנשמרה.
+- מפתחות נשמרים רק בהגדרות, ולא בקוד או בשיחה. תכתוב רק את השם של כל מפתח ואיפה להזין אותו.
+- כשהמערכת לא זמינה, להחזיר שגיאה. אל תשתמש בנתוני דוגמה כאילו הם אמיתיים.
+
+קודם תציג את הקוד או ההגדרות, ואת הבדיקות לכל כלי. בינתיים אל תיצור, תשנה, תפרוס או תפעיל כלום.</pre></div>
+  <p>עוברים על הקוד וההגדרות. מבקשים מקלוד ליצור את הפונקציות, או יוצרים אותן בעמוד <strong><bdi>Functions</bdi></strong>. אחר כך פורסים אותן שם, או מבקשים מקלוד לפרוס אותן דרך <bdi>MCP</bdi>.</p>
+
+  <h3>2. מזינים מפתחות בהגדרות</h3>
+  <ul>
+    <li><strong>בפונקציה:</strong> קודם פורסים אותה. אחר כך נכנסים לעמוד שלה ב-<bdi>Kapso</bdi>, פותחים את <strong><bdi>Secrets</bdi></strong> ומזינים את המפתח. הקוד משתמש בשם של המפתח דרך <code>env</code>.</li>
+    <li><strong>ב-<bdi>webhook</bdi> או ב-<bdi>MCP</bdi>:</strong> נכנסים ל-<strong><bdi>Project Settings → Environment variables</bdi></strong>. בהגדרת החיבור משתמשים בשם המשתנה, בצורה <code>${ENV:NAME}</code>. ערך <bdi>Development</bdi> משמש להרצות בדיקה, וערך <bdi>Production</bdi> לתהליך שפורסם.</li>
+  </ul>
+  <p>לבדיקות מזינים מפתחות וכתובות של סביבות הבדיקה. את המפתחות מזינים ב-<bdi>Kapso</bdi>, ולא בשיחה עם קלוד. מי שמחבר פונקציה צריך לבחור במפורש את סביבת הבדיקה, כי ההפרדה בין <bdi>Development</bdi> ל-<bdi>Production</bdi> מתועדת למשתני הסביבה של תהליכים.</p>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/functions/overview#create-and-deploy" target="_blank" rel="noopener">יצירה ופריסה של פונקציות</a>, <a href="https://docs.kapso.ai/docs/functions/overview#secrets" target="_blank" rel="noopener">מפתחות בפונקציות</a> ו<a href="https://docs.kapso.ai/docs/flows/variables-and-context#environment-variables" target="_blank" rel="noopener">משתני סביבה</a></p>
+
+  <h2 id="publish-form">מכינים ומפרסמים את הטופס</h2>
+  <h3>מה צריך כדי לשלוח אותו ללקוחות</h3>
+  <ul>
+    <li><strong>עסק מאומת במטא,</strong> ושמירה על איכות הודעות גבוהה.</li>
+    <li><strong>טופס שפורסם ומסונכרן ב-<bdi>Kapso</bdi>,</strong> באותו חשבון וואטסאפ עסקי של המספר ששולח אותו. אם החשבון שונה, השליחה נכשלת. המסקנה שלנו היא שבודקים את הטופס במספר העסקי של אותו חשבון, ולא במספר הניסיון המשותף.</li>
+  </ul>
+  <h3>איך מכינים אותו</h3>
+  <ol>
+    <li><strong>יוצרים טיוטת <bdi>Flow</bdi>.</strong> אפשר במטא: ב-<bdi>WhatsApp Manager</bdi> נכנסים ל-<bdi>Account tools → Flows</bdi>. אפשר גם לבקש מקלוד ליצור טיוטה דרך כלי <code>whatsapp_flows</code>, עם הרשאות הקריאה והכתיבה. נותנים לו את הקובץ מחלק 3 ומבקשים במפורש לא לפרסם.</li>
+    <li><strong>מסנכרנים.</strong> אם יצרתם במטא, נכנסים ב-<bdi>Kapso</bdi> ל-<strong><bdi>WhatsApp → Flows</bdi></strong> ולוחצים על <strong><bdi>Sync flows</bdi></strong>.</li>
+    <li><strong>מתאימים ובודקים.</strong> פותחים את הטופס. ב-<strong><bdi>Editor</bdi></strong> שמים את הקובץ, וב-<strong><bdi>Info</bdi></strong> מגדירים את מספר הוואטסאפ. בודקים את המסך ואת השדות בתצוגה המקדימה.</li>
+    <li><strong>מפרסמים.</strong> אחרי שהטופס מוכן, לוחצים על <strong><bdi>Publish</bdi></strong>. טופס שפורסם במטא אי אפשר להחזיר לטיוטה, ולכן משלימים את הבדיקה של הטיוטה קודם.</li>
+  </ol>
+  <p>אחרי הפרסום, מוסיפים אותו לסוכן לפי <a href="#messages">חלק 4</a>. אם אין עדיין אימות במטא, ממשיכים באותו תהליך, עם שאלות בצ'אט וכפתורי אישור במקום הטופס. הטופס יצטרף אחרי שכל התנאים מתקיימים.</p>
+  <p class="note">המקור: <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/gettingstarted" target="_blank" rel="noopener">התנאים של מטא</a>, <a href="https://docs.kapso.ai/docs/whatsapp/flows/overview" target="_blank" rel="noopener">אימות העסק</a>, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/flowjson" target="_blank" rel="noopener">יצירה במטא</a>, <a href="https://docs.kapso.ai/docs/whatsapp/flows/kapso-integration#dashboard-workflow" target="_blank" rel="noopener">סנכרון, עריכה ופרסום ב-<bdi>Kapso</bdi></a>, <a href="https://docs.kapso.ai/docs/flows/step-types/agent-ui-skills#whatsapp-flow-skills" target="_blank" rel="noopener">החשבון והחיבור לסוכן</a> ו<a href="https://docs.kapso.ai/docs/whatsapp/mcp#tools" target="_blank" rel="noopener">יצירה ופרסום דרך <bdi>MCP</bdi></a></p>
+
+  <h2 id="agent">בונים ומפעילים את הסוכן</h2>
+  <h3>לפני שבונים</h3>
+  <ul>
+    <li><strong>מי מקבל שיחה אחרי העברה לאדם:</strong> כותבים בתבנית מי עונה ומתי. אחרי ההעברה התהליך נעצר, ואדם ממשיך. לפי המדיניות של וואטסאפ, גם כשעונים אוטומטית צריכה להיות ללקוח דרך מהירה, ברורה וישירה לקבל עזרה.</li>
+    <li><strong>העלות של ה-<bdi>AI</bdi>:</strong> היא נפרדת מהמסלול ומההודעות. לפי <bdi>Kapso</bdi>, אין תוספת על מחיר המודל, ויש עמלת עיבוד תשלום של 4.4% ועוד 0.30$.</li>
+    <li><strong>לאן התוכן מגיע:</strong> התוכן, כולל תמונות ושיחות קודמות שהסוכן קורא, יכול להגיע לספק ה-<bdi>AI</bdi> לפי המודל וההגדרות. <bdi>Anthropic</bdi> ו-<bdi>OpenAI</bdi> הן בין הספקים ברשימה. שלב הסוכן טוען עד 100 הודעות אחרונות מהשיחה הנוכחית.</li>
+  </ul>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/flows/step-types/handoff-node" target="_blank" rel="noopener">העברה לאדם</a>, <a href="https://whatsappbusiness.com/policy/" target="_blank" rel="noopener">המדיניות של וואטסאפ לעסקים</a>, <a href="https://kapso.com/pricing" target="_blank" rel="noopener">מחירים</a>, <a href="https://kapso.com/privacy" target="_blank" rel="noopener">עיבוד מידע וקבצים עם <bdi>AI</bdi></a>, <a href="https://kapso.com/subprocessors" target="_blank" rel="noopener">רשימת הספקים</a> ו<a href="https://docs.kapso.ai/docs/flows/step-types/agent-node#whatsapp-history" target="_blank" rel="noopener">ההודעות שהסוכן טוען</a></p>
+
+  <h3>1. יוצרים טיוטה</h3>
+  <p>אחרי שהחיבורים מוכנים, נותנים לקלוד קוד את הפרומפט הזה. הוא ממשיך מהתוכנית ומהתבנית שכבר בשיחה. אם פתחתם שיחה חדשה, מצרפים אותן שוב.</p>
+  <div class="block"><div class="block-head"><span>פרומפט 3 · סוכן</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תבנה ב-Kapso טיוטה של תהליך עבודה לפי התבנית והתוכנית.
+
+מה צריך להיות בה:
+- שלב start, ואחריו שלב agent.
+- מודל שזמין בפרויקט. תציג לי את האפשרויות ותחכה לבחירה שלי. אל תמציא מזהה מודל.
+- ההוראות מחלק 1.
+- get_whatsapp_context, ask_about_file, contact_conversations, handoff_to_human, enter_waiting ו-complete_task.
+- שלושת החיבורים המוכנים, בשמות find_products, create_order ו-create_payment_link.
+- UI Skills מחלק 4: show_products, reuse_details, confirm_order ו-payment_link. תוסיף את order_form רק אם הטופס פורסם, סונכרן ומוכן לשימוש.
+- message_delivery_mode במצב auto_send_assistant_text.
+
+תבדוק את השמות ואת ההגדרות מול התיעוד ומול מה שכבר קיים בפרויקט. תציג לי לפני שאתה מחליף או מוחק משהו קיים.
+
+בשלב הזה אל תפרסם, תפעיל, תוסיף טריגר, תריץ או תשלח הודעות.
+בסוף תציג מה נוצר, מה חסר ומה צריך להשלים בלוח הבקרה.</pre></div>
+  <p>אפשר גם לבנות בלוח הבקרה: נכנסים ל-<strong><bdi>Workflows</bdi></strong>, יוצרים תהליך, מוסיפים שלב <code>agent</code> וגוררים קו מ-<code>start</code> אליו. בשלב הסוכן בוחרים מודל, מדביקים את ההוראות ומגדירים את הכלים.</p>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/whatsapp/mcp#tools" target="_blank" rel="noopener">יצירת תהליך דרך <bdi>MCP</bdi></a>, <a href="https://docs.kapso.ai/api/platform/v1/functions/workflows/create-workflow" target="_blank" rel="noopener">תהליך חדש כטיוטה, לפי תיעוד ה-<bdi>API</bdi></a>, <a href="https://docs.kapso.ai/docs/workflows/build-in-canvas" target="_blank" rel="noopener">בנייה בלוח הבקרה</a> ו<a href="https://docs.kapso.ai/docs/flows/step-types/agent-node" target="_blank" rel="noopener">שלב הסוכן</a>. הפרומפט הוא הצעה שלנו.</p>
+
+  <h3>2. בודקים ב-<bdi>Test workflow</bdi></h3>
+  <p>פותחים את <strong><bdi>Test workflow</bdi></strong> ומתחילים ב<a href="#tests">שיחות הבדיקה</a> שמתאימות לצ'אט הבדיקה. אפשר ללחוץ שם על כפתורים ועל הקרוסלה. בטופס מזינים את השדות כ-<bdi>JSON</bdi> ולוחצים על <strong><bdi>Submit form results</bdi></strong>. לדוגמה:</p>
+  <div class="block"><div class="block-head"><span>תשובת בדיקה לטופס</span><button class="copy" type="button">העתקה</button></div><pre class="cmd json">{
+  "recipient": "נמען לבדיקה",
+  "address": "כתובת לבדיקה",
+  "delivery_time": "מועד לבדיקה",
+  "greeting": ""
+}</pre></div>
+  <p>צ'אט הבדיקה לא שולח הודעות לוואטסאפ. הוא לא מציג את הטופס האמיתי, ולא בודק אם מטא תקבל את ההודעה. גם כשבודקים בו, משתמשים בסביבות הבדיקה של המערכות שחיברתם. את הטופס בודקים גם בטלפון, לפני שפותחים את הסוכן ללקוחות.</p>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/flows/step-types/agent-ui-skills#test" target="_blank" rel="noopener">בדיקת קרוסלה, כפתורים וטופס</a>. השימוש בסביבות בדיקה הוא ההמלצה שלנו.</p>
+
+  <h3>3. בודקים בוואטסאפ</h3>
+  <p><strong>במספר הניסיון:</strong> לפי התיעוד, הוא תומך בהודעות טקסט ובהודעות אינטראקטיביות. את הטופס בודקים במספר העסקי שמתאים לחשבון הוואטסאפ של הטופס.</p>
+  <ul>
+    <li>ב-<strong><bdi>WhatsApp → Sandbox</bdi></strong> לוחצים על <strong><bdi>Add Test Number</bdi></strong>, כותבים את מספר הוואטסאפ שלכם ולוחצים על <strong><bdi>Create</bdi></strong>.</li>
+    <li>לוחצים על <strong><bdi>Open WhatsApp</bdi></strong> ושולחים מהמספר הזה את הקוד. יש בו 6 תווים, והוא תקף ל-15 דקות.</li>
+    <li>בתהליך מוסיפים טריגר של הודעה נכנסת, בוחרים <strong><bdi>Sandbox WhatsApp</bdi></strong>, שומרים ומפעילים.</li>
+    <li>בודקים תמונה, מלאי, קרוסלה, שיחה קודמת, הזמנה, קישור לתשלום והעברה לאדם. לבדיקת ההזמנה בלי הטופס, מכבים את <code>order_form</code> ב-<bdi>UI Skills</bdi> ומשתמשים בכפתורי האישור. אחר כך מפעילים אותו שוב.</li>
+  </ul>
+  <p>לכל מספר יכול להיות רק תהליך אחד עם טריגר הודעות פעיל. בעמוד של מספר הניסיון התפריט נקרא <bdi>WhatsApp → Flows</bdi> והפעולה נקראת <bdi>Deploy</bdi>. בעמוד על בניית תהליך הם נקראים <bdi>Workflows</bdi> ו-<bdi>Activate</bdi>.</p>
+  <p><strong>במספר העסקי:</strong> אחרי <a href="#business-number">חיבור המספר</a>, בודקים גם את הטופס. עושים את זה בטלפון, עם מוצרים ופרטים מומצאים, לפני שהמספר פתוח ללקוחות.</p>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/how-to/whatsapp/use-sandbox-for-testing" target="_blank" rel="noopener">מספר הניסיון</a>, <a href="https://docs.kapso.ai/docs/flows/triggers#whatsapp-message-trigger" target="_blank" rel="noopener">הטריגר</a>, <a href="https://docs.kapso.ai/docs/flows/step-types/agent-ui-skills#whatsapp-flow-skills" target="_blank" rel="noopener">החשבון ששולח את הטופס</a> ו<a href="https://docs.kapso.ai/docs/flows/step-types/agent-ui-skills#add-a-skill" target="_blank" rel="noopener">הפעלה וכיבוי של <bdi>UI Skill</bdi></a></p>
+
+  <h3>4. מפעילים ללקוחות</h3>
+  <p>מוודאים שהטופס עבר את הבדיקה בטלפון, שהחיבורים משתמשים במערכות האמיתיות ושההעברה לאדם מגיעה למי שצריך. מוסיפים טריגר של הודעה נכנסת, בוחרים בו את המספר העסקי, שומרים ומפעילים את התהליך. תהליך במצב <bdi>Draft</bdi> לא מגיב לטריגרים. כשהוא והטריגר פעילים, הודעה חדשה מתחילה את הסוכן. על הודעות שהגיעו לפני ההפעלה עונים בעצמכם.</p>
+  <p><strong>מתי אפשר לשלוח את ההודעות האלה?</strong> הודעות רגילות ו-<bdi>UI Skills</bdi> נשלחות בתוך 24 שעות מההודעה האחרונה של הלקוח. אחרי זה משתמשים ב<strong>תבנית הודעה של וואטסאפ</strong> (<bdi>message template</bdi>), שהיא לא התבנית לסוכן.</p>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/workflows/build-in-canvas#draft-and-active" target="_blank" rel="noopener">הפעלה</a>, <a href="https://docs.kapso.ai/docs/flows/triggers#whatsapp-message-trigger" target="_blank" rel="noopener">התחלה בהודעה חדשה</a>, <a href="https://docs.kapso.ai/docs/flows/step-types/agent-ui-skills#limitations" target="_blank" rel="noopener">24 השעות ב-<bdi>UI Skills</bdi></a> ו<a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing" target="_blank" rel="noopener">סוגי ההודעות לפי מטא</a>. המענה להודעות קודמות הוא ההמלצה שלנו.</p>
+
+  <h2 id="stop">עוצרים או מנתקים</h2>
+  <h3>עוצרים את הסוכן</h3>
+  <ul>
+    <li><strong>שיחות חדשות:</strong> בהגדרות של תהליך העבודה (<bdi>Workflow settings</bdi>), מכבים את הטריגר של וואטסאפ.</li>
+    <li><strong>שיחה שהסוכן כבר פעיל בה:</strong> פותחים אותה בתיבת השיחות ולוחצים על <strong><bdi>Handoff</bdi></strong>. התהליך נעצר, ואפשר לענות ידנית. עושים את זה בכל שיחה בנפרד.</li>
+  </ul>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/flows/triggers#managing-triggers" target="_blank" rel="noopener">כיבוי טריגר</a> ו<a href="https://docs.kapso.ai/docs/platform/inbox/automation#handoff" target="_blank" rel="noopener">עצירה בתיבת השיחות</a></p>
+
+  <h3>מנתקים את קלוד קוד</h3>
+  <p><strong>קודם ב-<bdi>Kapso</bdi>:</strong> לפי יומן השינויים, ב-<strong><bdi>Integrate → OAuth</bdi></strong> שבפרויקט מנהלים את ההרשאות של <bdi>project MCP</bdi>, ושם אפשר גם לבטל הרשאות. זה סוג החיבור שהוספתם. ביטול הרשאה מנתק את כל המכשירים שמשתמשים בה. בעלים ומנהלים יכולים לבטל כל הרשאה, ומשתמשים אחרים רק את שלהם.</p>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/changelog" target="_blank" rel="noopener">יומן השינויים של <bdi>Kapso</bdi></a>, 26.10.2026, תחת <bdi>Connected apps</bdi></p>
+  <p><strong>אחר כך בטרמינל,</strong> באותה תיקייה שבה הוספתם את החיבור. הפקודה הראשונה מוחקת את פרטי ההתחברות ששמורים בקלוד קוד:</p>
+  <div class="block"><div class="block-head"><span>בטרמינל · קודם</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">claude mcp logout kapso</pre></div>
+  <p class="note">המקור: <a href="https://code.claude.com/docs/en/mcp#authenticate-from-the-command-line" target="_blank" rel="noopener">התיעוד של קלוד קוד</a></p>
+  <p>הפקודה השנייה מסירה את <bdi>Kapso</bdi> מקלוד קוד:</p>
+  <div class="block"><div class="block-head"><span>בטרמינל · אחר כך</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">claude mcp remove kapso</pre></div>
+  <p class="note">המקור: <a href="https://code.claude.com/docs/en/mcp#managing-your-servers" target="_blank" rel="noopener">התיעוד של קלוד קוד</a></p>
+
+  <h2 id="sources">מקורות</h2>
+  <ul class="sources">
+    <li>הסוכן, תמונות, שיחות קודמות וכלים שמחברים: <a class="ltr" href="https://docs.kapso.ai/docs/flows/step-types/agent-node" target="_blank" rel="noopener">docs.kapso.ai/…/agent-node</a></li>
+    <li>קרוסלה, טופס, כפתורים וקישור לתשלום: <a class="ltr" href="https://docs.kapso.ai/docs/flows/step-types/agent-ui-skills" target="_blank" rel="noopener">docs.kapso.ai/…/agent-ui-skills</a></li>
+    <li>טפסים ב-<bdi>Kapso</bdi>: <a class="ltr" href="https://docs.kapso.ai/docs/whatsapp/flows/kapso-integration" target="_blank" rel="noopener">docs.kapso.ai/…/kapso-integration</a></li>
+    <li>התנאים לטפסים לפי מטא: <a class="ltr" href="https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/gettingstarted" target="_blank" rel="noopener">developers.facebook.com/…/gettingstarted</a></li>
+    <li>המבנה של הטופס לפי מטא: <a class="ltr" href="https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/flowjson" target="_blank" rel="noopener">developers.facebook.com/…/flowjson</a></li>
+    <li>גרסאות הטופס שמטא תומכת בהן: <a class="ltr" href="https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/changelogs" target="_blank" rel="noopener">developers.facebook.com/…/changelogs</a></li>
+    <li>פונקציות, מסד נתונים ומפתחות: <a class="ltr" href="https://docs.kapso.ai/docs/functions/overview" target="_blank" rel="noopener">docs.kapso.ai/…/overview</a></li>
+    <li>חיבור קלוד קוד, כלים והרשאות: <a class="ltr" href="https://docs.kapso.ai/docs/whatsapp/mcp" target="_blank" rel="noopener">docs.kapso.ai/…/mcp</a></li>
+    <li>בנייה דרך <bdi>MCP</bdi> (7.10.2026) וניתוק (26.10.2026): <a class="ltr" href="https://docs.kapso.ai/changelog" target="_blank" rel="noopener">docs.kapso.ai/changelog</a></li>
+    <li>בניית תהליך והפעלה: <a class="ltr" href="https://docs.kapso.ai/docs/workflows/build-in-canvas" target="_blank" rel="noopener">docs.kapso.ai/…/build-in-canvas</a></li>
+    <li>טריגרים: <a class="ltr" href="https://docs.kapso.ai/docs/flows/triggers" target="_blank" rel="noopener">docs.kapso.ai/…/triggers</a></li>
+    <li>מספר הניסיון: <a class="ltr" href="https://docs.kapso.ai/docs/how-to/whatsapp/use-sandbox-for-testing" target="_blank" rel="noopener">docs.kapso.ai/…/use-sandbox-for-testing</a></li>
+    <li>חיבור מספר עסקי: <a class="ltr" href="https://docs.kapso.ai/docs/how-to/whatsapp/connect-whatsapp" target="_blank" rel="noopener">docs.kapso.ai/…/connect-whatsapp</a></li>
+    <li>חיוב על הודעות: <a class="ltr" href="https://docs.kapso.ai/docs/whatsapp/meta-message-billing" target="_blank" rel="noopener">docs.kapso.ai/…/meta-message-billing</a></li>
+    <li>המידע ש-<bdi>Kapso</bdi> שומר: <a class="ltr" href="https://docs.kapso.ai/docs/platform/whatsapp-data" target="_blank" rel="noopener">docs.kapso.ai/…/whatsapp-data</a></li>
+    <li>המחירים והפרטיות ב-<bdi>Kapso</bdi>: <a class="ltr" href="https://kapso.com/pricing" target="_blank" rel="noopener">kapso.com/pricing</a> · <a class="ltr" href="https://kapso.com/privacy" target="_blank" rel="noopener">kapso.com/privacy</a></li>
+    <li>המחירון של מטא: <a class="ltr" href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing" target="_blank" rel="noopener">developers.facebook.com/…/pricing</a></li>
+    <li>המדיניות של וואטסאפ לעסקים: <a class="ltr" href="https://whatsappbusiness.com/policy/" target="_blank" rel="noopener">whatsappbusiness.com/policy</a></li>
+    <li>חיבור, ניתוק והסרה בקלוד קוד: <a class="ltr" href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">code.claude.com/docs/en/mcp</a></li>
+  </ul>
+
+  <aside class="cta">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#boti-head"/></svg>
+    <div>
+      <h2>רוצה כזה לעסק שלך?</h2>
+      <p>אני מטמיע AI בעסקים ובארגונים: לומד איך העסק עובד, ממליץ מה כדאי להכניס, ובונה סוכנים כשצריך. בשיחת היכרות של 20 דקות, בחינם, נבדוק איפה AI יכול לחסוך לך זמן.</p>
+      <div class="btns">
+        <a class="btn btn-wa" data-contact="whatsapp" href="../index.html#call"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg>כתבו לי ל-WhatsApp</a>
+        <a class="btn btn-ghost" href="../index.html">מה אני עושה</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/botik.agent/" target="_blank" rel="noopener">לעקוב באינסטגרם</a>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer>בוטיק · כל יום כלי AI אחד · <a href="../index.html">מי אני</a></footer>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="boti-head">
+      <line x1="32" y1="6" x2="32" y2="14" stroke="#5CF2FF" stroke-width="2.5"/>
+      <circle cx="32" cy="6" r="4.5" fill="#FFD23F"/>
+      <rect x="6" y="14" width="52" height="42" rx="16" fill="#FF6A3D"/>
+      <rect x="12" y="21" width="40" height="28" rx="10" fill="#17122B"/>
+      <path d="M20 34 q4-6 8 0 M36 34 q4-6 8 0" stroke="#5CF2FF" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M27 40 h10 q-5 6 -10 0z" fill="#5CF2FF"/>
+    </g>
+    <g id="wa-icon" fill="currentColor">
+      <path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.2-.2-.2-.5-.3z"/>
+    </g>
+  </defs>
+</svg>
+
+<script>
+var CONTACT = { wa: "NzE3Mjk3NDQ1Mjc5", message: "אהלן, הגעתי דרך דף הנחיתה של בוטיק. הפנייה שלי: " };
+(function(){
+  document.querySelectorAll('[data-contact="whatsapp"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      window.location.href = 'https://wa.me/' + atob(CONTACT.wa).split('').reverse().join('') + '?text=' + encodeURIComponent(CONTACT.message);
+    });
+  });
+})();
+(function(){
+  var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  var toast=document.querySelector('.toast'), t;
+  function say(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(t);t=setTimeout(function(){toast.classList.remove('show')},1800)}
+  function fallback(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,text.length);
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function selectPre(pre){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+  function copy(btn){
+    var pre=btn.closest('.block').querySelector('pre'), text=pre.textContent.replace(/\n$/,'');
+    function done(){btn.classList.add('done');btn.innerHTML=ICON+'הועתק';say('הועתק. עכשיו מדביקים');setTimeout(function(){btn.classList.remove('done');btn.innerHTML=ICON+'העתקה'},2000)}
+    function fail(){selectPre(pre);say('סימנתי את הטקסט. לוחצים עליו ארוכות ובוחרים "העתק"')}
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done,function(){fallback(text)?done():fail()});
+    }else{fallback(text)?done():fail()}
+  }
+  document.querySelectorAll('.block').forEach(function(b){
+    var btn=b.querySelector('.copy');btn.innerHTML=ICON+'העתקה';
+    btn.addEventListener('click',function(){copy(btn)});
+  });
+  function openHash(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+  openHash();window.addEventListener('hashchange',openHash);
+})();
+</script>
+</body>
+</html>
