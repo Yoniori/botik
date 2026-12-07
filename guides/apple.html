@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בודקים את האפליקציה לפני שמגישים לאפל ולגוגל | בוטיק</title>
+<meta name="description" content="סורק שבודק את האפליקציה מול סיבות דחייה של App Store ו-Google Play: בדיקה בשתי פקודות, שומר בקלוד קוד שעוצר הגשה מסוכנת, פרומפט לתיקון, וצ'קליסט למה שסריקה לא רואה.">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F4EE; --paper-2:#EFE9DF; --card:#FFFDF9;
+  --ink:#16181D; --ink-2:#22252C; --ink-line:#353943;
+  --text:#16181D; --muted:#5E6068; --on-ink:#ECE7DE; --on-ink-muted:#A9A69F;
+  --line:#DDD5C8; --accent:#B5401A; --accent-dark:#933313; --accent-soft:#F4E3D8; --accent-light:#F08A5D;
+  /* older names still used by some guide pages */
+  --plum:var(--ink); --plum-2:var(--ink-2); --coral:var(--accent); --coral-dark:var(--accent);
+  --muted-light:var(--muted); --muted-dark:var(--on-ink-muted); --tape:var(--accent-soft); --cyan:var(--accent-light);
+  --serif:"Frank Ruhl Libre","Times New Roman",serif;
+  --f:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--f);background:var(--paper);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+code,.ltr{direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,244,238,.92);-webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:18px;height:60px;max-width:1120px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.logo svg{width:28px;height:28px}
+.logo b{font-family:var(--serif);font-weight:900;font-size:22px}
+.back{margin-inline-start:auto;color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+.back:hover{color:var(--text)}
+.head-cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;font-size:15px;padding:8px 15px;border-radius:999px}
+.head-cta:hover{background:var(--accent)}
+.head-cta svg{width:17px;height:17px}
+
+.intro{padding:44px 0 34px;border-bottom:1px solid var(--line);background:var(--paper-2)}
+.kw{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:14px}
+.kw::before{content:"מדריך";color:var(--muted);font-weight:500}
+.kw::after{content:"";width:40px;height:1px;background:currentColor;opacity:.5}
+h1{font-family:var(--serif);font-size:clamp(32px,6vw,50px);line-height:1.1;font-weight:900;letter-spacing:-.5px;margin-bottom:14px}
+.intro p{color:#3C3E45;font-size:19px;max-width:34em}
+.checked{display:block;margin-top:14px;font-size:14px;color:var(--muted)}
+
+main.wrap{padding-top:36px;padding-bottom:8px}
+main>:first-child{margin-top:0}
+main h2{font-family:var(--serif);font-size:clamp(24px,4.5vw,32px);line-height:1.2;font-weight:700;margin:48px 0 12px;scroll-margin-top:76px}
+main h3{font-family:var(--serif);font-size:21px;font-weight:700;margin:28px 0 8px}
+main p{margin-bottom:14px}
+main ul,main ol{margin:0 0 16px;padding-inline-start:24px}
+main li{margin-bottom:8px}
+main li::marker{color:var(--accent);font-weight:700}
+main code{font-family:var(--mono);font-size:.86em;background:var(--paper-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;white-space:nowrap}
+main strong{font-weight:700}
+
+.block{position:relative;background:var(--ink);border-radius:14px;margin:12px 0 20px;overflow:hidden}
+.block-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 8px 14px;background:var(--ink-2);color:var(--on-ink-muted);font-size:13px;font-weight:500;border-bottom:1px solid var(--ink-line)}
+.block pre{margin:0;padding:16px 18px;color:var(--on-ink);font-family:var(--mono);font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;text-align:start}
+.block pre.cmd{direction:ltr;text-align:left;color:var(--accent-light);white-space:pre;overflow-x:auto;overflow-wrap:normal}
+.block pre.prompt{font-family:var(--f);font-size:16px}
+.copy{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:var(--accent);color:#fff;font-family:var(--f);font-size:15px;font-weight:700;cursor:pointer}
+.copy:hover{background:var(--accent-dark)}
+.copy.done{background:#E1F0E6;color:#1F6B42}
+.copy svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.warn{background:#FAF0DC;border-inline-start:4px solid #C98A12;border-radius:12px;padding:14px 16px;margin:16px 0 20px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0 20px}
+
+.table-wrap{overflow-x:auto;margin:12px 0 20px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--paper-2);font-weight:700}
+tr:last-child td{border-bottom:0}
+
+details.full{margin-top:48px;border-top:1px dashed var(--line);padding-top:12px}
+details.full>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1.5px solid var(--text);border-radius:14px;padding:16px 18px;font-family:var(--serif);font-weight:700;font-size:21px}
+details.full>summary::-webkit-details-marker{display:none}
+details.full>summary::after{content:"+";font-family:var(--f);font-size:26px;color:var(--accent)}
+details.full[open]>summary::after{content:"−"}
+
+.sources{font-size:15px}
+.sources a{overflow-wrap:anywhere}
+
+.cta{position:relative;background:var(--ink);color:var(--on-ink);border-radius:20px;padding:30px 26px;margin:52px 0 32px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.cta::before{content:"";position:absolute;inset:9px;border:1.5px dashed var(--ink-line);border-radius:14px;pointer-events:none}
+.cta>svg{width:60px;height:60px}
+.cta h2{margin:0 0 6px;font-size:26px;color:#fff}
+.cta p{color:var(--on-ink-muted);margin:0 0 16px;font-size:16px}
+.cta .btns{position:relative;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
+.btn-primary,.btn-wa{background:var(--accent);color:#fff}
+.btn-primary:hover,.btn-wa:hover{background:var(--accent-dark)}
+.btn-ghost{border:1.5px solid var(--ink-line);color:var(--on-ink)}
+.btn-ghost:hover{border-color:var(--on-ink)}
+
+footer{text-align:center;color:var(--muted);font-size:14px;padding:12px 0 40px}
+footer a{color:inherit}
+
+.needs{background:var(--card);border:1.5px solid var(--text);border-radius:16px;padding:20px 22px 8px;margin:0 0 30px}
+.needs h2{margin:0 0 10px!important;font-size:22px}
+.needs ul{margin-bottom:10px}
+.needs .warnline{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:15px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.btn svg{width:20px;height:20px;margin-inline-end:8px}
+.todo-tag{display:block;width:100%;font-size:12px;color:var(--accent-light);margin-top:-4px}
+[hidden]{display:none!important}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;font-weight:700;z-index:40;text-decoration:none}
+.skip:focus{top:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:15px;width:max-content;max-width:calc(100vw - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:480px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .back{display:none}
+  .head-cta{margin-inline-start:auto}
+  .intro{padding:32px 0 28px}
+  .cta{grid-template-columns:1fr;text-align:start;padding:28px 20px}
+  .cta>svg{width:50px;height:50px}
+  .cta .btn{width:100%}
+  li>.block{margin-inline-start:-24px}
+  li>h3{margin-inline-start:-24px}
+  .block pre{font-size:14px;padding:14px}
+  .block pre.prompt{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+.note{font-size:14px;color:var(--muted)}
+main code{unicode-bidi:isolate;direction:ltr}
+.block pre.prompt{unicode-bidi:isolate;direction:rtl}
+h1 bdi,.intro bdi,main p bdi,main li bdi,td bdi{white-space:nowrap}
+.block pre bdi{unicode-bidi:isolate;white-space:pre-wrap}
+main bdi.long{white-space:normal}
+main bdi.q{display:block;font-weight:700;text-align:start;white-space:normal;color:var(--ink)}
+main bdi.q-in{white-space:normal}
+.qs li{margin-bottom:14px}
+</style>
+</head>
+<body>
+
+
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#boti-head"/></svg><b>בוטיק</b></a>
+    <a class="back" href="../index.html">מה אני עושה ←</a>
+    <a class="head-cta" data-contact="whatsapp" href="../index.html#call"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg>כתבו לי</a>
+  </div>
+</header>
+
+
+<div class="intro">
+  <div class="wrap">
+    <span class="kw">אפל</span>
+    <h1>בודקים את האפליקציה לפני שמגישים לאפל ולגוגל</h1>
+    <p>כלי בגיטהאב שסורק את התיקייה של האפליקציה מול סיבות דחייה של <bdi>App Store</bdi> ושל <bdi>Google Play</bdi>. כל ממצא מגיע עם הקובץ, השורה ואיך מתקנים. מתקינים אותו בקלוד קוד, ומאותו רגע, לפני כל הגשה שקלוד קוד מריץ, הוא סורק קודם ועוצר אותה כשיש סיכון קריטי.</p>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+  <h2 id="what">מה הוא עושה</h2>
+  <ul>
+    <li><strong>עוצר הגשה מסוכנת.</strong> קלוד קוד מריץ פקודת הגשה, השומר סורק קודם, ואם נמצא סיכון קריטי, הפקודה נחסמת ומופיעה רשימת תיקונים.</li>
+    <li><strong>מראה בדיוק איפה הבעיה.</strong> כל ממצא מופיע עם רמת חומרה, הקובץ והשורה, ומתחתיו שורת <bdi dir="ltr">fix</bdi> שאומרת מה לשנות.</li>
+    <li><strong>בודק סיבות דחייה של שתי החנויות.</strong> מדיניות פרטיות שלא מופיעה, חשבון שאי אפשר למחוק, הסבר חסר לשימוש במצלמה או במיקום, תשלום שעוקף את החנות, הרשאות רגישות באנדרואיד ועוד.</li>
+  </ul>
+  <p>הוא לא מנחש מה הבודק של אפל יחליט. הוא מוצא בקוד את מה שעלול לגרום לדחייה, ואומר איך לתקן לפני שמגישים.</p>
+  <p class="note">המקור: <a href="https://github.com/mjmirza/app-store-compliance" target="_blank" rel="noopener">המאגר של הכלי בגיטהאב</a></p>
+
+  <h2 id="once">בדיקה אחת, בשתי פקודות</h2>
+  <p>פותחים טרמינל (במק: <bdi>Terminal</bdi>, בווינדוס: <bdi>Git Bash</bdi>). צריך <bdi>git</bdi> ו-<bdi>bash</bdi>. השורה הראשונה מעתיקה את הכלי לתיקייה במחשב שלכם, והשנייה מריצה אותו על האפליקציה. הסורק רק קורא: הוא לא נוגע בקבצים של האפליקציה ולא משנה הגדרות במחשב.</p>
+  <div class="block"><div class="block-head"><span>מדביקים בטרמינל</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">git clone https://github.com/mjmirza/app-store-compliance ~/repositories/app-store-compliance
+bash ~/repositories/app-store-compliance/agent-os/hooks/app-store-compliance-guard.sh "/path/to/your/app"</pre></div>
+  <p>במקום <code>/path/to/your/app</code> שמים את התיקייה של האפליקציה, זו שיש בה את פרויקט ה-<bdi>Xcode</bdi> או את פרויקט האנדרואיד. לא בטוחים מה הנתיב? גוררים את התיקייה מה-<bdi>Finder</bdi> לתוך הטרמינל, והוא נכתב לבד. את המירכאות משאירים, כדי שתיקייה עם רווח בשם לא תישבר.</p>
+  <p class="note">המקור: <a href="https://github.com/mjmirza/app-store-compliance#start-here" target="_blank" rel="noopener">הוראות ההרצה במאגר</a></p>
+
+  <h2 id="verdict">מה אומרת השורה האחרונה</h2>
+  <p>קודם מופיעים הממצאים, הקריטיים למעלה. בסוף מופיעה שורה אחת שאומרת איפה אתם עומדים:</p>
+  <ul class="qs">
+    <li><strong><bdi dir="ltr">BLOCKED.</bdi></strong> יש לפחות בעיה אחת שעלולה להפיל את ההגשה. הבעיות האלה מסומנות <bdi dir="ltr">[CRITICAL]</bdi>, ולכל אחת יש שורת <bdi dir="ltr">fix</bdi> עם התיקון. מתקנים, מריצים שוב, ובודקים שהשורה האחרונה התחלפה.</li>
+    <li><strong><bdi dir="ltr">CLEAR.</bdi></strong> בקוד לא נמצא שום דבר קריטי. חלק ממה שהבודקים של אפל וגוגל בודקים לא נמצא בקוד בכלל, ולכן ממשיכים ל<a href="#checklist">מה שהסריקה לא רואה</a>.</li>
+    <li><strong><bdi dir="ltr">NOT CHECKED.</bdi></strong> הסריקה לא רצה באמת. למשל, הנתיב מצביע על תיקייה בלי פרויקט אייפון או אנדרואיד, או שאין לסורק מקום לכתוב את הקבצים הזמניים שלו. מכוונים לתיקייה הנכונה ומריצים שוב. ב-<bdi>Expo</bdi>, כדי שהסריקה תכסה גם את הקוד של אייפון ואנדרואיד, מריצים קודם <code>npx expo prebuild</code>.</li>
+  </ul>
+  <p class="note">המקור: <a href="https://github.com/mjmirza/app-store-compliance#start-here" target="_blank" rel="noopener">טבלת התוצאות במאגר</a></p>
+
+  <h2 id="guard">השומר בקלוד קוד</h2>
+  <p>כאן הכלי הופך לשומר: בכל פעם שקלוד קוד עומד להריץ פקודה שמגישה או בונה את האפליקציה, למשל <code>fastlane</code>, <code>eas submit</code>, <code>xcrun altool</code> או <code>gradle bundleRelease</code>, הוא סורק קודם. סיכון קריטי עוצר את הפקודה, וקלוד מקבל את רשימת התיקונים.</p>
+  <ol>
+    <li><strong>מתקינים.</strong> שתי פקודות בטרמינל. אם כבר הורדתם את הכלי לבדיקה האחת, מדלגים על השורה הראשונה.
+      <div class="block"><div class="block-head"><span>מדביקים בטרמינל</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">git clone https://github.com/mjmirza/app-store-compliance ~/repositories/app-store-compliance
+bash ~/repositories/app-store-compliance/scripts/install.sh</pre></div></li>
+    <li><strong>מחכים לשורה <bdi dir="ltr">Install verified.</bdi></strong> ההתקנה בודקת את עצמה: היא מנסה פקודת הגשה מדומה, והשורה מופיעה רק אם השומר עצר אותה.</li>
+    <li><strong>סוגרים ופותחים מחדש את קלוד קוד.</strong> השומר לא עובד? בודקים אותו:
+      <div class="block"><div class="block-head"><span>בדיקת ההתקנה</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">bash ~/repositories/app-store-compliance/scripts/install.sh doctor</pre></div></li>
+  </ol>
+  <p><strong>מה ההתקנה משנה אצלכם:</strong> היא מוסיפה <bdi>hook</bdi> לקובץ <code>~/.claude/settings.json</code>. מאותו רגע הוא רץ לפני כל פקודה שקלוד קוד מריץ בטרמינל, בכל פרויקט במחשב ולא רק באפליקציה, ויכול לחסום פקודה. הוא עוצר רק פקודות שמגישות או בונות אפליקציה, כמו <code>eas build</code>, <code>expo prebuild</code> או <code>gradle bundleRelease</code>, וגם אז רק כשהסריקה מוצאת סיכון קריטי. לפני השינוי נשמר עותק של הקובץ עם התאריך, ושאר ההגדרות נשארות. בנוסף נכנס סקיל לתיקייה <code>~/.claude/skills/</code>, ונוספת הפקודה <code>/app-store-audit</code>, שמריצה את הבדיקה מתוך קלוד קוד.</p>
+  <p><strong>להסרה:</strong> הפקודה הזאת מבטלת את מה שההתקנה הוסיפה. <bdi>hooks</bdi> אחרים שהגדרתם נשארים במקומם.</p>
+  <div class="block"><div class="block-head"><span>הסרה</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">bash ~/repositories/app-store-compliance/scripts/install.sh uninstall</pre></div>
+  <p><strong>לעדכון:</strong> מושכים את הגרסה החדשה ומריצים שוב את ההתקנה. אם בראש הסריקה מופיע <bdi dir="ltr">Rule pack STALE.</bdi>, החוקים ישנים, וזה הזמן לעדכן.</p>
+  <div class="block"><div class="block-head"><span>עדכון</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">git -C ~/repositories/app-store-compliance pull
+bash ~/repositories/app-store-compliance/scripts/install.sh</pre></div>
+  <p class="note">המקור: <a href="https://github.com/mjmirza/app-store-compliance#install-it-into-your-ai-coding-tool" target="_blank" rel="noopener">התקנה, הסרה ועדכון במאגר</a> ו<a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener"><bdi>hooks</bdi> בקלוד קוד, התיעוד הרשמי</a></p>
+
+  <h2 id="prompt">פרומפט לקלוד קוד</h2>
+  <p>אחרי שהורדתם את הכלי (השורה הראשונה בבדיקה האחת), פותחים את קלוד קוד בתיקייה של האפליקציה ומדביקים:</p>
+  <div class="block"><div class="block-head"><span>מדביקים בקלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תריץ את בדיקת ההגשה של <bdi dir="ltr">app-store-compliance</bdi> על האפליקציה בתיקייה הזאת. הסורק נמצא ב-<bdi dir="ltr">~/repositories/app-store-compliance/agent-os/hooks/app-store-compliance-guard.sh</bdi>.
+תסביר לי כל ממצא במשפט פשוט. את הממצאים הקריטיים תתקן לפי שורת ה-<bdi dir="ltr">fix</bdi> של כל אחד, ואחרי כל תיקון תריץ את הבדיקה שוב, עד שהשורה האחרונה היא <bdi dir="ltr">CLEAR</bdi>.
+בסוף תראה לי מה שינית, ותכין לי רשימה של מה שנשאר לבדוק בעצמי ב-<bdi dir="ltr">App Store Connect</bdi> וב-<bdi dir="ltr">Play Console</bdi>. את ההגשה עצמה אני עושה.</pre></div>
+  <p class="note">המקור: <a href="https://github.com/mjmirza/app-store-compliance#start-here" target="_blank" rel="noopener">מיקום הסורק ושורות התיקון במאגר</a></p>
+
+  <h2 id="checklist">מה הסריקה לא רואה</h2>
+  <p>הסריקה קוראת את הקוד. את מה שנמצא בחנות ובחשבון בודקים לבד:</p>
+  <ul>
+    <li><strong>מדיניות פרטיות באפל:</strong> קישור בשדה של <bdi>App Store Connect</bdi>, וגם בתוך האפליקציה, במקום שקל להגיע אליו.</li>
+    <li><strong>מדיניות פרטיות בגוגל:</strong> קישור בשדה של <bdi>Play Console</bdi>, וקישור או טקסט בתוך האפליקציה. הכתובת ציבורית, פעילה, נפתחת מכל מדינה, ולא קובץ <bdi>PDF</bdi>.</li>
+    <li><strong>מה כתוב במדיניות:</strong> אילו נתונים נאספים, איך ולמה. שכל צד שלישי, כמו אנליטיקה ופרסום, שומר עליהם באותה רמה. כמה זמן שומרים אותם ואיך מוחקים. ואיך מבטלים הסכמה.</li>
+    <li><strong>פרטי הפרטיות בחנות מדויקים</strong> (<bdi>App Privacy</bdi> באפל, <bdi>Data safety</bdi> בגוגל). בגוגל זה כולל גם את מה שהספריות באפליקציה אוספות.</li>
+    <li><strong>יש התחברות?</strong> נותנים לבודק חשבון הדגמה שעובד, והשרת פעיל בזמן הבדיקה.</li>
+    <li><strong>אפשר לפתוח חשבון?</strong> צריך גם אפשרות למחוק אותו מתוך האפליקציה.</li>
+    <li><strong>צילומי המסך</strong> מראים את האפליקציה בשימוש, לא רק מסך פתיחה או התחברות.</li>
+  </ul>
+  <p>הסריקה מחפשת בקוד הפניה למדיניות הפרטיות. אם הקישור נמצא רק בחנות, היא תדווח שהוא חסר, ואפל דורשת אותו גם בתוך האפליקציה.</p>
+  <p class="note">המקור: <a href="https://developer.apple.com/app-store/review/guidelines/#data-collection-and-storage" target="_blank" rel="noopener">ההנחיות של אפל, פרטיות ומחיקת חשבון</a>, <a href="https://developer.apple.com/app-store/review/guidelines/#app-completeness" target="_blank" rel="noopener">חשבון הדגמה</a>, <a href="https://developer.apple.com/app-store/review/guidelines/#accurate-metadata" target="_blank" rel="noopener">פרטים וצילומי מסך</a> ו<a href="https://support.google.com/googleplay/android-developer/answer/10144311" target="_blank" rel="noopener">מדיניות נתוני המשתמש של <bdi>Google Play</bdi></a></p>
+
+  <h2 id="sources">המקורות העיקריים</h2>
+  <ul class="sources">
+    <li>הכלי בגיטהאב: <a class="ltr" href="https://github.com/mjmirza/app-store-compliance" target="_blank" rel="noopener">github.com/mjmirza/app-store-compliance</a></li>
+    <li>ההנחיות של אפל לבדיקת אפליקציות: <a class="ltr" href="https://developer.apple.com/app-store/review/guidelines/" target="_blank" rel="noopener">developer.apple.com/app-store/review/guidelines</a></li>
+    <li>מדיניות נתוני המשתמש של <bdi>Google Play</bdi>: <a class="ltr" href="https://support.google.com/googleplay/android-developer/answer/10144311" target="_blank" rel="noopener">support.google.com/…/answer/10144311</a></li>
+    <li><bdi>hooks</bdi> בקלוד קוד: <a class="ltr" href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">code.claude.com/docs/en/hooks</a></li>
+  </ul>
+  <p class="note">שאר המקורות מופיעים ליד השלבים.</p>
+
+  <aside class="cta">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#boti-head"/></svg>
+    <div>
+      <h2>רוצה כזה לעסק שלך?</h2>
+      <p>אני מטמיע AI בעסקים ובארגונים: לומד איך העסק עובד, ממליץ מה כדאי להכניס, ובונה סוכנים כשצריך. בשיחת היכרות של 20 דקות, בחינם, נבדוק איפה AI יכול לחסוך לך זמן.</p>
+      <div class="btns">
+        <a class="btn btn-wa" data-contact="whatsapp" href="../index.html#call"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg>כתבו לי ל-WhatsApp</a>
+        <a class="btn btn-ghost" href="../index.html">מה אני עושה</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/botik.agent/" target="_blank" rel="noopener">לעקוב באינסטגרם</a>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer>בוטיק · כל יום כלי AI אחד · <a href="../index.html">מי אני</a></footer>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="boti-head">
+      <line x1="32" y1="6" x2="32" y2="14" stroke="#5CF2FF" stroke-width="2.5"/>
+      <circle cx="32" cy="6" r="4.5" fill="#FFD23F"/>
+      <rect x="6" y="14" width="52" height="42" rx="16" fill="#FF6A3D"/>
+      <rect x="12" y="21" width="40" height="28" rx="10" fill="#17122B"/>
+      <path d="M20 34 q4-6 8 0 M36 34 q4-6 8 0" stroke="#5CF2FF" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M27 40 h10 q-5 6 -10 0z" fill="#5CF2FF"/>
+    </g>
+    <g id="wa-icon" fill="currentColor">
+      <path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.2-.2-.2-.5-.3z"/>
+    </g>
+  </defs>
+</svg>
+
+<script>
+var CONTACT = { wa: "NzE3Mjk3NDQ1Mjc5", message: "אהלן, הגעתי דרך דף הנחיתה של בוטיק. הפנייה שלי: " };
+(function(){
+  document.querySelectorAll('[data-contact="whatsapp"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      window.location.href = 'https://wa.me/' + atob(CONTACT.wa).split('').reverse().join('') + '?text=' + encodeURIComponent(CONTACT.message);
+    });
+  });
+})();
+(function(){
+  var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  var toast=document.querySelector('.toast'), t;
+  function say(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(t);t=setTimeout(function(){toast.classList.remove('show')},1800)}
+  function fallback(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,text.length);
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function selectPre(pre){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+  function copy(btn){
+    var pre=btn.closest('.block').querySelector('pre'), text=pre.textContent.replace(/\n$/,'');
+    function done(){btn.classList.add('done');btn.innerHTML=ICON+'הועתק';say('הועתק. עכשיו מדביקים');setTimeout(function(){btn.classList.remove('done');btn.innerHTML=ICON+'העתקה'},2000)}
+    function fail(){selectPre(pre);say('סימנתי את הטקסט. לוחצים עליו ארוכות ובוחרים "העתק"')}
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done,function(){fallback(text)?done():fail()});
+    }else{fallback(text)?done():fail()}
+  }
+  document.querySelectorAll('.block').forEach(function(b){
+    var btn=b.querySelector('.copy');btn.innerHTML=ICON+'העתקה';
+    btn.addEventListener('click',function(){copy(btn)});
+  });
+  function openHash(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+  openHash();window.addEventListener('hashchange',openHash);
+})();
+</script>
+</body>
+</html>
