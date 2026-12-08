@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F7F4EE">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#F7F4EE; --paper-2:#EFE9DF; --card:#FFFDF9;
@@ -16,7 +16,7 @@
   --text:#16181D; --muted:#5E6068; --on-ink:#ECE7DE; --on-ink-muted:#A9A69F;
   --line:#DDD5C8; --accent:#B5401A; --accent-dark:#933313; --accent-soft:#F4E3D8; --accent-light:#F08A5D;
   --coral:#FF6A3D;
-  --serif:"Frank Ruhl Libre","Times New Roman",serif;
+  --serif:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   --sans:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -222,6 +222,19 @@ footer a{color:var(--on-ink)}
   .glist a{grid-template-columns:1fr auto}
   .glist .kw{grid-column:1/-1;justify-self:start}
 }
+/* clients strip: a quiet running row of logos */
+.clients{padding:8px 0 40px}
+.clients .label{text-align:center;font-size:14px;font-weight:700;letter-spacing:.04em;color:var(--muted);margin:0 0 18px}
+.marquee{overflow:hidden;direction:ltr;border-block:1px solid var(--line);padding:22px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee .track{display:flex;width:max-content;animation:clients-run 28s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee ul{display:flex;align-items:center;gap:72px;padding-inline-end:72px;margin:0;list-style:none}
+.marquee li{display:flex;align-items:center;gap:10px;flex:none}
+.marquee img{display:block;height:34px;width:auto}
+.marquee .negev img{height:40px}
+.marquee .negev span{font-family:var(--sans);font-weight:700;font-size:22px;letter-spacing:-.2px;color:var(--text)}
+@keyframes clients-run{to{transform:translateX(-50%)}}
+@media (max-width:640px){.marquee ul{gap:44px;padding-inline-end:44px}.marquee img{height:28px}.marquee .negev img{height:34px}.marquee .negev span{font-size:19px}.marquee .track{animation-duration:20s}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -269,6 +282,13 @@ footer a{color:var(--on-ink)}
       <a class="btn btn-primary" data-contact="whatsapp" href="#call"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg>לקבוע שיחה ב-WhatsApp</a>
       <svg class="boti" viewBox="0 0 64 64" aria-hidden="true"><use href="#boti-head"/></svg>
     </aside>
+  </div>
+</section>
+
+<section class="clients" aria-label="חברות שאני עובד איתן">
+  <div class="wrap">
+    <p class="label">חברות שאני עובד איתן</p>
+    <div class="marquee"><div class="track"><ul><li><img src="img/clients/oriiz.png" alt="ORIIZ" width="240" height="65" loading="lazy"></li><li class="negev"><img src="img/clients/negev2040.png" alt="" width="120" height="113" loading="lazy"><span>Negev2040</span></li><li><img src="img/clients/oriiz.png" alt="ORIIZ" width="240" height="65" loading="lazy"></li><li class="negev"><img src="img/clients/negev2040.png" alt="" width="120" height="113" loading="lazy"><span>Negev2040</span></li><li><img src="img/clients/oriiz.png" alt="ORIIZ" width="240" height="65" loading="lazy"></li><li class="negev"><img src="img/clients/negev2040.png" alt="" width="120" height="113" loading="lazy"><span>Negev2040</span></li></ul><ul aria-hidden="true"><li><img src="img/clients/oriiz.png" alt="" width="240" height="65" loading="lazy"></li><li class="negev"><img src="img/clients/negev2040.png" alt="" width="120" height="113" loading="lazy"><span>Negev2040</span></li><li><img src="img/clients/oriiz.png" alt="" width="240" height="65" loading="lazy"></li><li class="negev"><img src="img/clients/negev2040.png" alt="" width="120" height="113" loading="lazy"><span>Negev2040</span></li><li><img src="img/clients/oriiz.png" alt="" width="240" height="65" loading="lazy"></li><li class="negev"><img src="img/clients/negev2040.png" alt="" width="120" height="113" loading="lazy"><span>Negev2040</span></li></ul></div></div>
   </div>
 </section>
 

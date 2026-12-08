@@ -4,3 +4,6 @@
 !index.html
 !guides/
 !guides/*.html
+!img/
+!img/clients/
+!img/clients/*.png
