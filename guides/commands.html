@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כל פקודות הלוכסן של קלוד קוד, בעברית | בוטיק</title>
+<meta name="description" content="כל פקודות הלוכסן של קלוד קוד בעברית, לפי נושאים, עם משפט ודוגמה לכל פקודה, ואיך יוצרים פקודה משלכם בשם בעברית, עם פקודה מוכנה שחותכת שתיקות מסרטון.">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F4EE; --paper-2:#EFE9DF; --card:#FFFDF9;
+  --ink:#16181D; --ink-2:#22252C; --ink-line:#353943;
+  --text:#16181D; --muted:#5E6068; --on-ink:#ECE7DE; --on-ink-muted:#A9A69F;
+  --line:#DDD5C8; --accent:#B5401A; --accent-dark:#933313; --accent-soft:#F4E3D8; --accent-light:#F08A5D;
+  /* older names still used by some guide pages */
+  --plum:var(--ink); --plum-2:var(--ink-2); --coral:var(--accent); --coral-dark:var(--accent);
+  --muted-light:var(--muted); --muted-dark:var(--on-ink-muted); --tape:var(--accent-soft); --cyan:var(--accent-light);
+  --serif:"Frank Ruhl Libre","Times New Roman",serif;
+  --f:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--f);background:var(--paper);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+code,.ltr{direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+
+header.top{position:sticky;top:0;z-index:30;background:rgba(247,244,238,.92);-webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:18px;height:60px;max-width:1120px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.logo svg{width:28px;height:28px}
+.logo b{font-family:var(--serif);font-weight:900;font-size:22px}
+.back{margin-inline-start:auto;color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+.back:hover{color:var(--text)}
+.head-cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;font-size:15px;padding:8px 15px;border-radius:999px}
+.head-cta:hover{background:var(--accent)}
+.head-cta svg{width:17px;height:17px}
+
+.intro{padding:44px 0 34px;border-bottom:1px solid var(--line);background:var(--paper-2)}
+.kw{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:14px}
+.kw::before{content:"מדריך";color:var(--muted);font-weight:500}
+.kw::after{content:"";width:40px;height:1px;background:currentColor;opacity:.5}
+h1{font-family:var(--serif);font-size:clamp(32px,6vw,50px);line-height:1.1;font-weight:900;letter-spacing:-.5px;margin-bottom:14px}
+.intro p{color:#3C3E45;font-size:19px;max-width:34em}
+.checked{display:block;margin-top:14px;font-size:14px;color:var(--muted)}
+
+main.wrap{padding-top:36px;padding-bottom:8px}
+main>:first-child{margin-top:0}
+main h2{font-family:var(--serif);font-size:clamp(24px,4.5vw,32px);line-height:1.2;font-weight:700;margin:48px 0 12px;scroll-margin-top:76px}
+main h3{font-family:var(--serif);font-size:21px;font-weight:700;margin:28px 0 8px}
+main p{margin-bottom:14px}
+main ul,main ol{margin:0 0 16px;padding-inline-start:24px}
+main li{margin-bottom:8px}
+main li::marker{color:var(--accent);font-weight:700}
+main code{font-family:var(--mono);font-size:.86em;background:var(--paper-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;white-space:nowrap}
+main strong{font-weight:700}
+
+.block{position:relative;background:var(--ink);border-radius:14px;margin:12px 0 20px;overflow:hidden}
+.block-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 8px 14px;background:var(--ink-2);color:var(--on-ink-muted);font-size:13px;font-weight:500;border-bottom:1px solid var(--ink-line)}
+.block pre{margin:0;padding:16px 18px;color:var(--on-ink);font-family:var(--mono);font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;text-align:start}
+.block pre.cmd{direction:ltr;text-align:left;color:var(--accent-light);white-space:pre;overflow-x:auto;overflow-wrap:normal}
+.block pre.prompt{font-family:var(--f);font-size:16px}
+.copy{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:var(--accent);color:#fff;font-family:var(--f);font-size:15px;font-weight:700;cursor:pointer}
+.copy:hover{background:var(--accent-dark)}
+.copy.done{background:#E1F0E6;color:#1F6B42}
+.copy svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.warn{background:#FAF0DC;border-inline-start:4px solid #C98A12;border-radius:12px;padding:14px 16px;margin:16px 0 20px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0 20px}
+
+.table-wrap{overflow-x:auto;margin:12px 0 20px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--paper-2);font-weight:700}
+tr:last-child td{border-bottom:0}
+
+details.full{margin-top:48px;border-top:1px dashed var(--line);padding-top:12px}
+details.full>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1.5px solid var(--text);border-radius:14px;padding:16px 18px;font-family:var(--serif);font-weight:700;font-size:21px}
+details.full>summary::-webkit-details-marker{display:none}
+details.full>summary::after{content:"+";font-family:var(--f);font-size:26px;color:var(--accent)}
+details.full[open]>summary::after{content:"−"}
+
+.sources{font-size:15px}
+.sources a{overflow-wrap:anywhere}
+
+.cta{position:relative;background:var(--ink);color:var(--on-ink);border-radius:20px;padding:30px 26px;margin:52px 0 32px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.cta::before{content:"";position:absolute;inset:9px;border:1.5px dashed var(--ink-line);border-radius:14px;pointer-events:none}
+.cta>svg{width:60px;height:60px}
+.cta h2{margin:0 0 6px;font-size:26px;color:#fff}
+.cta p{color:var(--on-ink-muted);margin:0 0 16px;font-size:16px}
+.cta .btns{position:relative;display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
+.btn-primary,.btn-wa{background:var(--accent);color:#fff}
+.btn-primary:hover,.btn-wa:hover{background:var(--accent-dark)}
+.btn-ghost{border:1.5px solid var(--ink-line);color:var(--on-ink)}
+.btn-ghost:hover{border-color:var(--on-ink)}
+
+footer{text-align:center;color:var(--muted);font-size:14px;padding:12px 0 40px}
+footer a{color:inherit}
+
+.needs{background:var(--card);border:1.5px solid var(--text);border-radius:16px;padding:20px 22px 8px;margin:0 0 30px}
+.needs h2{margin:0 0 10px!important;font-size:22px}
+.needs ul{margin-bottom:10px}
+.needs .warnline{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:15px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.btn svg{width:20px;height:20px;margin-inline-end:8px}
+.todo-tag{display:block;width:100%;font-size:12px;color:var(--accent-light);margin-top:-4px}
+[hidden]{display:none!important}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;font-weight:700;z-index:40;text-decoration:none}
+.skip:focus{top:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:15px;width:max-content;max-width:calc(100vw - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:480px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .back{display:none}
+  .head-cta{margin-inline-start:auto}
+  .intro{padding:32px 0 28px}
+  .cta{grid-template-columns:1fr;text-align:start;padding:28px 20px}
+  .cta>svg{width:50px;height:50px}
+  .cta .btn{width:100%}
+  li>.block{margin-inline-start:-24px}
+  li>h3{margin-inline-start:-24px}
+  .block pre{font-size:14px;padding:14px}
+  .block pre.prompt{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+.note{font-size:14px;color:var(--muted)}
+main code{unicode-bidi:isolate;direction:ltr}
+.block pre.prompt{unicode-bidi:isolate;direction:rtl}
+h1 bdi,.intro bdi,main p bdi,main li bdi,td bdi{white-space:nowrap}
+.block pre bdi{unicode-bidi:isolate;white-space:pre-wrap}
+main bdi.long{white-space:normal}
+main bdi.q{display:block;font-weight:700;text-align:start;white-space:normal;color:var(--ink)}
+main bdi.q-in{white-space:normal}
+.qs li{margin-bottom:14px}
+.cmds li{margin-bottom:12px}
+.ex{display:block;font-size:15px;color:var(--muted);margin-top:2px}
+</style>
+</head>
+<body>
+
+
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#boti-head"/></svg><b>בוטיק</b></a>
+    <a class="back" href="../index.html">מה אני עושה ←</a>
+    <a class="head-cta" data-contact="whatsapp" href="../index.html#call"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg>כתבו לי</a>
+  </div>
+</header>
+
+
+<div class="intro">
+  <div class="wrap">
+    <span class="kw">רשימה</span>
+    <h1>כל פקודות הלוכסן של קלוד קוד, בעברית</h1>
+    <p>מקלידים לוכסן בקלוד קוד, ונפתח תפריט של פקודות. כאן כל הפקודות שבו, לפי נושאים, עם משפט אחד ודוגמה לכל פקודה. ובסוף: איך יוצרים פקודה משלכם בשם בעברית, עם פקודה מוכנה שחותכת שתיקות מסרטון.</p>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+  <h2 id="how">איך משתמשים</h2>
+  <ul>
+    <li>מקלידים <bdi dir="ltr">/</bdi> בתחילת ההודעה, ומתחילים לכתוב את השם. התפריט מסנן לבד, ו-<bdi>Enter</bdi> מפעיל את הפקודה המסומנת.</li>
+    <li>מה שכותבים אחרי שם הפקודה עובר אליה. למשל <bdi dir="ltr">/plan</bdi> ואחריו מה רוצים לתכנן.</li>
+    <li>לא כל פקודה מופיעה אצל כולם. זה תלוי במחשב, בתוכנית ובסביבה. מה שלא זמין לכם פשוט לא יופיע בתפריט.</li>
+    <li><strong>חלק מהפקודות עובדות רק בטרמינל.</strong> פקודה שפותחת חלון הגדרות בטרמינל ואין לה צורה עם טקסט, כמו <bdi dir="ltr">/permissions</bdi>, לא זמינה בלשונית <bdi>Code</bdi> של האפליקציה. <bdi dir="ltr">/config</bdi> שם פותחת את ההגדרות של האפליקציה. ויש גם הפך: <bdi dir="ltr">/motion</bdi> עובדת באפליקציה ובענן, ולא בטרמינל.</li>
+    <li>הרשימה משתנה עם הגרסאות. בכל רגע אפשר להקליד <bdi dir="ltr">/help</bdi> ולראות מה זמין אצלכם.</li>
+  </ul>
+  <p>מהסרטון: <a href="#c-claude-in-chrome"><bdi dir="ltr">/claude-in-chrome</bdi></a> · <a href="#c-schedule"><bdi dir="ltr">/schedule</bdi></a> · <a href="#c-goal"><bdi dir="ltr">/goal</bdi></a> · <a href="#c-deep-research"><bdi dir="ltr">/deep-research</bdi></a> · <a href="#c-remote-control"><bdi dir="ltr">/remote-control</bdi></a> · <a href="#hituch"><bdi dir="ltr">/חיתוך</bdi></a></p>
+  <p>הנושאים: <a href="#background">עבודה ברקע</a> · <a href="#create">מצגות ועיצוב</a> · <a href="#chat">השיחה</a> · <a href="#model">מודל ומהירות</a> · <a href="#review">בדיקת קוד</a> · <a href="#connect">חיבורים והרחבות</a> · <a href="#devices">מכשירים ותיקיות</a> · <a href="#settings">הגדרות</a> · <a href="#account">חשבון ושימוש</a> · <a href="#help">עזרה ותקלות</a> · <a href="#own">פקודה משלכם</a></p>
+  <p class="note">המקור: <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">רשימת הפקודות בתיעוד של קלוד קוד</a> ו<a href="https://code.claude.com/docs/en/desktop#what%E2%80%99s-not-available-in-desktop" target="_blank" rel="noopener">מה לא זמין באפליקציה</a></p>
+
+  <h2 id="background">עבודה שרצה לבד וברקע</h2>
+  <ul class="qs cmds">
+    <li id="c-schedule"><strong><bdi dir="ltr">/schedule</bdi></strong> יוצרת משימה קבועה שרצה בענן לפי לוח זמנים, גם כשהמחשב סגור. זמינה בתוכניות <bdi>Pro</bdi>, <bdi>Max</bdi>, <bdi>Ultra</bdi>, <bdi>Team</bdi> ו-<bdi>Enterprise</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/schedule</bdi> כל יום ראשון בתשע תסכם לי מה השתנה בפרויקט השבוע</span></li>
+    <li id="c-loop"><strong><bdi dir="ltr">/loop</bdi></strong> מריצה את אותה בקשה שוב ושוב, כל עוד השיחה פתוחה. <span class="ex">לדוגמה: <bdi dir="ltr">/loop 10m</bdi> תבדוק אם ההעלאה הסתיימה</span></li>
+    <li id="c-goal"><strong><bdi dir="ltr">/goal</bdi></strong> קובעת יעד, וקלוד ממשיך לעבוד עד שהיעד מתקיים. <span class="ex">לדוגמה: <bdi dir="ltr">/goal</bdi> כל הבדיקות עוברות</span></li>
+    <li id="c-deep-research"><strong><bdi dir="ltr">/deep-research</bdi></strong> מחקר עמוק: הרבה חיפושים ברשת, בדיקה של המקורות זה מול זה, ודוח עם הפניות. <span class="ex">לדוגמה: <bdi dir="ltr">/deep-research</bdi> מה המתחרים שלי גובים על משלוח</span></li>
+    <li><strong><bdi dir="ltr">/background</bdi></strong> מעבירה את כל השיחה לעבוד ברקע, ומשחררת את הטרמינל. <span class="ex">לדוגמה: <bdi dir="ltr">/background</bdi> תסיים את התיקון ותריץ את הבדיקות</span></li>
+    <li><strong><bdi dir="ltr">/fork</bdi></strong> מעתיקה את השיחה לסשן חדש שעובד ברקע, ואתם ממשיכים כאן. <span class="ex">לדוגמה: <bdi dir="ltr">/fork</bdi> תנסה גרסה כהה של הדף</span></li>
+    <li id="c-subtask"><strong><bdi dir="ltr">/subtask</bdi></strong> שולחת משימה צדדית לסוכן שעובד ברקע, והתשובה חוזרת לשיחה הזאת. <span class="ex">לדוגמה: <bdi dir="ltr">/subtask</bdi> תמצא איפה בקוד נשלח המייל ללקוח</span></li>
+    <li><strong><bdi dir="ltr">/tasks</bdi></strong> מראה את כל מה שרץ ברקע בשיחה הזאת. <span class="ex">לדוגמה: <bdi dir="ltr">/tasks</bdi></span></li>
+    <li><strong><bdi dir="ltr">/stop</bdi></strong> עוצרת סשן שרץ ברקע, ושומרת את מה שנעשה. <span class="ex">לדוגמה: <bdi dir="ltr">/stop</bdi></span></li>
+    <li><strong><bdi dir="ltr">/batch</bdi></strong> מפרקת שינוי גדול בקוד לחלקים, ומריצה כל חלק בנפרד במקביל. <span class="ex">לדוגמה: <bdi dir="ltr">/batch</bdi> תעביר את כל הקבצים בתיקייה <bdi dir="ltr">src</bdi> ל-<bdi>TypeScript</bdi></span></li>
+    <li><strong><bdi dir="ltr">/workflows</bdi></strong> מראה את ההתקדמות של תהליכים גדולים שרצים ברקע, ומאפשרת לעצור ולהמשיך אותם. <span class="ex">לדוגמה: <bdi dir="ltr">/workflows</bdi></span></li>
+    <li><strong><bdi dir="ltr">/autofix-pr</bdi></strong> פותחת סשן בענן ששומר על בקשת המיזוג בגיטהאב, ומתקן כשבדיקה נופלת או כשמגיעה הערה. <span class="ex">לדוגמה: <bdi dir="ltr">/autofix-pr</bdi> תתקן רק שגיאות עיצוב קוד</span></li>
+    <li><strong><bdi dir="ltr">/teleport</bdi></strong> מושכת סשן שרץ בענן אל הטרמינל שלכם. <span class="ex">לדוגמה: <bdi dir="ltr">/teleport</bdi></span></li>
+    <li><strong><bdi dir="ltr">/remote-env</bdi></strong> בוחרת את סביבת הענן שבה ירוצו סשנים שתפתחו מהטרמינל. <span class="ex">לדוגמה: <bdi dir="ltr">/remote-env</bdi></span></li>
+    <li><strong><bdi dir="ltr">/web-setup</bdi></strong> מחברת את חשבון הגיטהאב שלכם לסשנים בענן. <span class="ex">לדוגמה: <bdi dir="ltr">/web-setup</bdi></span></li>
+  </ul>
+  <p class="note">המקור: <a href="https://code.claude.com/docs/en/routines" target="_blank" rel="noopener">משימות קבועות בענן</a> ו<a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">רשימת הפקודות</a></p>
+
+  <h2 id="create">מצגות, עיצוב ותרשימים</h2>
+  <ul class="qs cmds">
+    <li id="c-slides"><strong><bdi dir="ltr">/slides</bdi></strong> יוצרת מצגת לפי תיאור. מופיעה רק בחשבון שבו תבנית המצגות זמינה. <span class="ex">לדוגמה: <bdi dir="ltr">/slides</bdi> מצגת של חמש שקופיות על השירות החדש שלנו</span></li>
+    <li><strong><bdi dir="ltr">/design</bdi></strong> משרטטת מסכים, דפי נחיתה או פוסטרים על לוח אחד, ואפשר לערוך אותם בדפדפן. עובדת רק בחשבון שבו תבנית העיצוב זמינה. <span class="ex">לדוגמה: <bdi dir="ltr">/design</bdi> דף נחיתה למספרה</span></li>
+    <li><strong><bdi dir="ltr">/whiteboard</bdi></strong> יוצרת לוח עם קופסאות וחיצים. <span class="ex">לדוגמה: <bdi dir="ltr">/whiteboard</bdi> הדרך של הזמנה מהאתר ועד המשלוח</span></li>
+    <li><strong><bdi dir="ltr">/motion</bdi></strong> יוצרת אנימציה לפי תיאור. רק בחשבון <bdi>Team</bdi> או <bdi>Enterprise</bdi>, באפליקציה או בענן. <span class="ex">לדוגמה: <bdi dir="ltr">/motion</bdi> הסבר קצר איך עובד המנוי שלנו</span></li>
+    <li><strong><bdi dir="ltr">/dataviz</bdi></strong> נותנת לקלוד כללים לגרפים ולדשבורדים ברורים, עם צבעים שגם עיוורי צבעים רואים. <span class="ex">לדוגמה: <bdi dir="ltr">/dataviz</bdi> גרף של המכירות לפי חודש</span></li>
+    <li><strong><bdi dir="ltr">/artifacts</bdi></strong> מראה את הדפים שיצרתם או ששיתפו אתכם, ומאפשרת לצרף אחד לשיחה או לפתוח אותו. <span class="ex">לדוגמה: <bdi dir="ltr">/artifacts</bdi></span></li>
+    <li><strong><bdi dir="ltr">/artifact-capabilities</bdi></strong> טוענת לקלוד את מה שדף שהוא מפרסם יכול לעשות, כמו לקרוא מהחיבורים שלכם. <span class="ex">לדוגמה: <bdi dir="ltr">/artifact-capabilities</bdi></span></li>
+    <li><strong><bdi dir="ltr">/artifact-diagramming</bdi></strong> טוענת לקלוד כללים לתרשימים ברורים בתוך דפים. <span class="ex">לדוגמה: <bdi dir="ltr">/artifact-diagramming</bdi></span></li>
+    <li><strong><bdi dir="ltr">/design-sync</bdi></strong> מעלה את מערכת העיצוב של הפרויקט, ברכיבי <bdi>React</bdi>, ל-<bdi>claude.ai</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/design-sync</bdi></span></li>
+    <li><strong><bdi dir="ltr">/design consent</bdi></strong> נותנת לקלוד גישה ל-<bdi>Claude Design</bdi>, ו-<bdi dir="ltr">/design revoke</bdi> מבטלת אותה. <span class="ex">לדוגמה: <bdi dir="ltr">/design consent</bdi></span></li>
+    <li><strong><bdi dir="ltr">/design-login</bdi></strong> מתחברת לאתר הנפרד של <bdi>Claude Design</bdi>, כשהפקודות של העיצוב מבקשות. האתר הנפרד נסגר עד 14 בדצמבר 2026. <span class="ex">לדוגמה: <bdi dir="ltr">/design-login</bdi></span></li>
+  </ul>
+  <p class="note">המקור: <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">רשימת הפקודות</a> ו<a href="https://code.claude.com/docs/en/artifacts" target="_blank" rel="noopener">הדפים שקלוד קוד יוצר</a></p>
+
+  <h2 id="chat">השיחה</h2>
+  <ul class="qs cmds">
+    <li id="c-rewind"><strong><bdi dir="ltr">/rewind</bdi></strong> מחזירה אחורה את השיחה, את הקבצים או את שניהם, לנקודה שבוחרים. שמות נוספים: <bdi dir="ltr">/undo</bdi>, <bdi dir="ltr">/checkpoint</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/rewind</bdi>, או <bdi>Esc</bdi> פעמיים כששורת הכתיבה ריקה</span></li>
+    <li><strong><bdi dir="ltr">/btw</bdi></strong> שאלה צדדית, בלי להכניס אותה לשיחה ובלי לבלבל את המשימה. <span class="ex">לדוגמה: <bdi dir="ltr">/btw</bdi> מה ההבדל בין שני הקבצים האלה?</span></li>
+    <li><strong><bdi dir="ltr">/plan</bdi></strong> עוברת למצב תכנון: קלוד מתכנן לפני שהוא משנה משהו. <span class="ex">לדוגמה: <bdi dir="ltr">/plan</bdi> להוסיף לאתר טופס הרשמה</span></li>
+    <li><strong><bdi dir="ltr">/branch</bdi></strong> מפצלת את השיחה מהנקודה הזאת, כדי לנסות כיוון אחר בלי לאבד את מה שיש. <span class="ex">לדוגמה: <bdi dir="ltr">/branch</bdi> גרסה-קצרה</span></li>
+    <li><strong><bdi dir="ltr">/resume</bdi></strong> חוזרת לשיחה קודמת, לפי שם או מתוך רשימה. גם <bdi dir="ltr">/continue</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/resume</bdi></span></li>
+    <li><strong><bdi dir="ltr">/clear</bdi></strong> פותחת שיחה חדשה ונקייה. אפשר לחזור לקודמת עם <bdi dir="ltr">/resume</bdi>. גם <bdi dir="ltr">/new</bdi>, <bdi dir="ltr">/reset</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/clear</bdi></span></li>
+    <li><strong><bdi dir="ltr">/compact</bdi></strong> מסכמת את השיחה עד עכשיו כדי לפנות מקום, וממשיכה. <span class="ex">לדוגמה: <bdi dir="ltr">/compact</bdi> תשמור את כל ההחלטות על העיצוב</span></li>
+    <li><strong><bdi dir="ltr">/context</bdi></strong> מראה מה ממלא את הזיכרון של השיחה, ומה אפשר לפנות. <span class="ex">לדוגמה: <bdi dir="ltr">/context</bdi></span></li>
+    <li><strong><bdi dir="ltr">/recap</bdi></strong> סיכום של שורה אחת: איפה השיחה עומדת. <span class="ex">לדוגמה: <bdi dir="ltr">/recap</bdi></span></li>
+    <li><strong><bdi dir="ltr">/rename</bdi></strong> נותנת שם לשיחה, כדי למצוא אותה אחר כך. <span class="ex">לדוגמה: <bdi dir="ltr">/rename</bdi> אתר המספרה</span></li>
+    <li><strong><bdi dir="ltr">/copy</bdi></strong> מעתיקה את התשובה האחרונה של קלוד. <span class="ex">לדוגמה: <bdi dir="ltr">/copy 2</bdi> מעתיקה את התשובה שלפניה</span></li>
+    <li><strong><bdi dir="ltr">/export</bdi></strong> שומרת את כל השיחה כטקסט. <span class="ex">לדוגמה: <bdi dir="ltr">/export chat.txt</bdi></span></li>
+    <li><strong><bdi dir="ltr">/focus</bdi></strong> תצוגה מצומצמת: רק ההודעה שלכם, שורה על מה שקלוד עשה, והתשובה. <span class="ex">לדוגמה: <bdi dir="ltr">/focus</bdi></span></li>
+    <li><strong><bdi dir="ltr">/exit</bdi></strong> יוצאת מקלוד קוד. גם <bdi dir="ltr">/quit</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/exit</bdi></span></li>
+  </ul>
+  <p class="note">המקור: <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">רשימת הפקודות</a> ו<a href="https://code.claude.com/docs/en/checkpointing" target="_blank" rel="noopener">החזרה אחורה</a></p>
+
+  <h2 id="model">מודל ומהירות</h2>
+  <ul class="qs cmds">
+    <li><strong><bdi dir="ltr">/model</bdi></strong> מחליפה את המודל, ושומרת אותו לשיחות הבאות. <span class="ex">לדוגמה: <bdi dir="ltr">/model sonnet</bdi></span></li>
+    <li><strong><bdi dir="ltr">/effort</bdi></strong> קובעת כמה קלוד חושב לפני שהוא עונה, מ-<bdi dir="ltr">low</bdi> עד <bdi dir="ltr">max</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/effort high</bdi></span></li>
+    <li><strong><bdi dir="ltr">/fast</bdi></strong> מדליקה או מכבה מצב מהיר. <span class="ex">לדוגמה: <bdi dir="ltr">/fast on</bdi></span></li>
+    <li><strong><bdi dir="ltr">/advisor</bdi></strong> מוסיפה מודל שני שקלוד מתייעץ איתו ברגעים חשובים. <span class="ex">לדוגמה: <bdi dir="ltr">/advisor opus</bdi></span></li>
+    <li><strong><bdi dir="ltr">/output-style</bdi></strong> מחליפה את סגנון התשובות. <span class="ex">לדוגמה: <bdi dir="ltr">/output-style concise</bdi></span></li>
+    <li><strong><bdi dir="ltr">/autocompact</bdi></strong> קובעת כמה השיחה מתמלאת לפני שקלוד קוד מסכם אותה לבד. <span class="ex">לדוגמה: <bdi dir="ltr">/autocompact auto</bdi></span></li>
+  </ul>
+  <p class="note">המקור: <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">רשימת הפקודות</a></p>
+
+  <h2 id="review">בדיקת קוד ופרסום</h2>
+  <ul class="qs cmds">
+    <li><strong><bdi dir="ltr">/code-review</bdi></strong> בודקת את השינויים בקוד ומחפשת באגים. עם <bdi dir="ltr">--fix</bdi> היא גם מתקנת. גם <bdi dir="ltr">/review</bdi> ו-<bdi dir="ltr">/ship:review</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/code-review high --fix</bdi></span></li>
+    <li><strong><bdi dir="ltr">/ultrareview</bdi></strong> בדיקה עמוקה של כמה סוכנים בענן. אותו דבר כמו <bdi dir="ltr">/code-review ultra</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/code-review ultra</bdi></span></li>
+    <li><strong><bdi dir="ltr">/security-review</bdi></strong> בודקת את השינויים בענף שלכם ומחפשת חולשות אבטחה. <span class="ex">לדוגמה: <bdi dir="ltr">/security-review</bdi></span></li>
+    <li><strong><bdi dir="ltr">/simplify</bdi></strong> עוברת על הקוד שהשתנה ומפשטת אותו, בלי לחפש באגים. <span class="ex">לדוגמה: <bdi dir="ltr">/simplify</bdi></span></li>
+    <li><strong><bdi dir="ltr">/diff</bdi></strong> מראה מה השתנה בקבצים, כולל מה שקלוד ערך. <span class="ex">לדוגמה: <bdi dir="ltr">/diff</bdi></span></li>
+    <li><strong><bdi dir="ltr">/run</bdi></strong> מפעילה את האפליקציה שלכם ומראה שהשינוי עובד באמת, לא רק בבדיקות. <span class="ex">לדוגמה: <bdi dir="ltr">/run</bdi></span></li>
+    <li><strong><bdi dir="ltr">/verify</bdi></strong> בונה ומפעילה את האפליקציה, ובודקת שהשינוי עושה את מה שהוא צריך. <span class="ex">לדוגמה: <bdi dir="ltr">/verify</bdi></span></li>
+    <li><strong><bdi dir="ltr">/run-skill-generator</bdi></strong> מלמדת את <bdi dir="ltr">/run</bdi> ואת <bdi dir="ltr">/verify</bdi> איך מפעילים את הפרויקט שלכם. <span class="ex">לדוגמה: <bdi dir="ltr">/run-skill-generator</bdi></span></li>
+    <li><strong><bdi dir="ltr">/ship</bdi></strong> שומרת ומעלה את העבודה, פותחת בקשת מיזוג בגיטהאב, בודקת אותה ומתקנת לפי ההערות. <span class="ex">לדוגמה: <bdi dir="ltr">/ship</bdi></span></li>
+    <li><strong><bdi dir="ltr">/steward</bdi></strong> שומרת על בקשת מיזוג פתוחה ומתקנת לפי הערות ובדיקות, בלי הבדיקה ש-<bdi dir="ltr">/ship</bdi> עושה קודם. <span class="ex">לדוגמה: <bdi dir="ltr">/steward</bdi></span></li>
+    <li><strong><bdi dir="ltr">/install-github-app</bdi></strong> מתקינה את האפליקציה של קלוד במאגר בגיטהאב. <span class="ex">לדוגמה: <bdi dir="ltr">/install-github-app</bdi></span></li>
+  </ul>
+  <p class="note">המקור: <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">רשימת הפקודות</a></p>
+
+  <h2 id="connect">חיבורים, סקילים והרחבות</h2>
+  <ul class="qs cmds">
+    <li><strong><bdi dir="ltr">/mcp</bdi></strong> מנהלת את החיבורים לשירותים חיצוניים. <span class="ex">לדוגמה: <bdi dir="ltr">/mcp reconnect all</bdi></span></li>
+    <li><strong><bdi dir="ltr">/plugin</bdi></strong> מתקינה, מדליקה ומכבה תוספים. <span class="ex">לדוגמה: <bdi dir="ltr">/plugin list</bdi></span></li>
+    <li><strong><bdi dir="ltr">/reload-plugins</bdi></strong> טוענת מחדש את התוספים בלי להפעיל מחדש. <span class="ex">לדוגמה: <bdi dir="ltr">/reload-plugins</bdi></span></li>
+    <li><strong><bdi dir="ltr">/skills</bdi></strong> מראה את הסקילים שלכם, ומאפשרת להסתיר אותם מהתפריט או מקלוד. <span class="ex">לדוגמה: <bdi dir="ltr">/skills</bdi></span></li>
+    <li><strong><bdi dir="ltr">/reload-skills</bdi></strong> מוצאת סקילים שהוספתם בזמן שהשיחה פתוחה. <span class="ex">לדוגמה: <bdi dir="ltr">/reload-skills</bdi></span></li>
+    <li><strong><bdi dir="ltr">/skill-doctor</bdi></strong> מראה כמה מקום כל סקיל תופס וכמה משתמשים בו, כדי לדעת מה לכבות. <span class="ex">לדוגמה: <bdi dir="ltr">/skill-doctor</bdi></span></li>
+    <li><strong><bdi dir="ltr">/agents</bdi></strong> מזכירה איך יוצרים סוכני משנה: מבקשים מקלוד, או עורכים את התיקייה שלהם. <span class="ex">לדוגמה: <bdi dir="ltr">/agents</bdi></span></li>
+    <li><strong><bdi dir="ltr">/list-agents</bdi></strong> מראה לאילו סוכנים וסשנים קלוד יכול לשלוח הודעה. <span class="ex">לדוגמה: <bdi dir="ltr">/list-agents</bdi></span></li>
+    <li><strong><bdi dir="ltr">/chrome</bdi></strong> הגדרות של קלוד בכרום. <span class="ex">לדוגמה: <bdi dir="ltr">/chrome</bdi></span></li>
+    <li id="c-claude-in-chrome"><strong><bdi dir="ltr">/claude-in-chrome</bdi></strong> קלוד עושה משימה בדפדפן שלכם, כמו למלא טופס או לבדוק דף. צריך את התוסף <bdi>Claude in Chrome</bdi> בכרום. <span class="ex">לדוגמה: <bdi dir="ltr">/claude-in-chrome</bdi> תבדוק שטופס יצירת הקשר באתר עובד</span></li>
+    <li><strong><bdi dir="ltr">/ide</bdi></strong> מנהלת את החיבור לעורך קוד. <span class="ex">לדוגמה: <bdi dir="ltr">/ide</bdi></span></li>
+    <li><strong><bdi dir="ltr">/install-slack-app</bdi></strong> מתקינה את האפליקציה של קלוד בסלאק. <span class="ex">לדוגמה: <bdi dir="ltr">/install-slack-app</bdi></span></li>
+    <li><strong><bdi dir="ltr">/import</bdi></strong> מביאה הגדרות, פקודות וסקילים מ-<bdi>Codex</bdi>, מ-<bdi>Gemini CLI</bdi> או מ-<bdi>Cursor</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/import cursor --dry-run</bdi></span></li>
+    <li><strong><bdi dir="ltr">/hooks</bdi></strong> מראה את הפעולות האוטומטיות שמוגדרות לרוץ לפני או אחרי פעולות של קלוד. <span class="ex">לדוגמה: <bdi dir="ltr">/hooks</bdi></span></li>
+    <li><strong><bdi dir="ltr">/update-config</bdi></strong> מתארים במילים שינוי בהגדרות, וקלוד עורך את הקובץ. <span class="ex">לדוגמה: <bdi dir="ltr">/update-config</bdi> תאשר תמיד הרצה של <bdi dir="ltr">npm test</bdi></span></li>
+    <li><strong><bdi dir="ltr">/fewer-permission-prompts</bdi></strong> עוברת על השיחות הקודמות, ומאשרת מראש פעולות קריאה שחוזרות, כדי שיהיו פחות שאלות. <span class="ex">לדוגמה: <bdi dir="ltr">/fewer-permission-prompts</bdi></span></li>
+    <li><strong><bdi dir="ltr">/claude-api</bdi></strong> טוענת לקלוד חומר עזר על ה-<bdi>API</bdi> של קלוד, לפי שפת הפרויקט. <span class="ex">לדוגמה: <bdi dir="ltr">/claude-api cost-optimize</bdi></span></li>
+    <li><strong><bdi dir="ltr">/claude-approvals</bdi></strong> עורכת או מסבירה את חוקי האישור של <bdi>Claude Approvals</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/claude-approvals</bdi> תסביר מה נבדק לפני מיזוג</span></li>
+    <li><strong><bdi dir="ltr">/plugin-authoring</bdi></strong> טוענת לקלוד את ההוראות לכתיבת שינוי בממשק או בהתנהגות של קלוד קוד. <span class="ex">לדוגמה: <bdi dir="ltr">/plugin-authoring</bdi></span></li>
+    <li><strong><bdi dir="ltr">/workflow-authoring</bdi></strong> טוענת לקלוד את ההוראות לכתיבת תהליכים גדולים שמחלקים עבודה להרבה סוכנים. <span class="ex">לדוגמה: <bdi dir="ltr">/workflow-authoring</bdi></span></li>
+  </ul>
+  <p class="note">המקור: <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">רשימת הפקודות</a></p>
+
+  <h2 id="devices">מכשירים ותיקיות</h2>
+  <ul class="qs cmds">
+    <li id="c-remote-control"><strong><bdi dir="ltr">/remote-control</bdi></strong> ממשיכים את השיחה הזאת ממכשיר אחר, דרך <bdi>claude.ai</bdi>. צריך מנוי ל-<bdi>claude.ai</bdi>. גם <bdi dir="ltr">/rc</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/remote-control</bdi></span></li>
+    <li><strong><bdi dir="ltr">/mobile</bdi></strong> מציגה קוד <bdi>QR</bdi> להורדת האפליקציה של קלוד לטלפון. <span class="ex">לדוגמה: <bdi dir="ltr">/mobile</bdi></span></li>
+    <li><strong><bdi dir="ltr">/desktop</bdi></strong> ממשיכה את השיחה באפליקציה של קלוד במחשב. גם <bdi dir="ltr">/app</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/desktop</bdi></span></li>
+    <li id="c-voice"><strong><bdi dir="ltr">/voice</bdi></strong> מדליקה הכתבה בקול. צריך חשבון <bdi>claude.ai</bdi> ומיקרופון במחשב, ולא עובדת בסשן בענן. עברית לא ברשימת השפות שלה, אז מכתיבים בשפה אחרת, כמו אנגלית. <span class="ex">לדוגמה: <bdi dir="ltr">/voice hold</bdi></span></li>
+    <li><strong><bdi dir="ltr">/cd</bdi></strong> מעבירה את השיחה לתיקייה אחרת, בלי לאבד אותה. <span class="ex">לדוגמה: <bdi dir="ltr">/cd ~/projects/site</bdi></span></li>
+    <li><strong><bdi dir="ltr">/add-dir</bdi></strong> נותנת לקלוד גישה לעוד תיקייה. <span class="ex">לדוגמה: <bdi dir="ltr">/add-dir ~/Documents/invoices</bdi></span></li>
+  </ul>
+  <p class="note">המקור: <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">רשימת הפקודות</a></p>
+
+  <h2 id="settings">הגדרות ופרויקט</h2>
+  <ul class="qs cmds">
+    <li><strong><bdi dir="ltr">/init</bdi></strong> יוצרת קובץ <bdi>CLAUDE.md</bdi> שמסביר לקלוד את הפרויקט. <span class="ex">לדוגמה: <bdi dir="ltr">/init</bdi></span></li>
+    <li><strong><bdi dir="ltr">/memory</bdi></strong> עורכת את מה שקלוד זוכר על הפרויקט ועליכם. <span class="ex">לדוגמה: <bdi dir="ltr">/memory</bdi></span></li>
+    <li><strong><bdi dir="ltr">/config</bdi></strong> פותחת את ההגדרות, או משנה הגדרה ישירות. גם <bdi dir="ltr">/settings</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/config theme=dark</bdi></span></li>
+    <li><strong><bdi dir="ltr">/permissions</bdi></strong> קובעת מה קלוד מורשה לעשות בלי לשאול. לא זמינה בלשונית <bdi>Code</bdi> של האפליקציה. <span class="ex">לדוגמה: <bdi dir="ltr">/permissions</bdi></span></li>
+    <li><strong><bdi dir="ltr">/auto-mode-setup</bdi></strong> מכינה טיוטה של הגדרות למצב האוטומטי, לפי הפרויקט שלכם. <span class="ex">לדוגמה: <bdi dir="ltr">/auto-mode-setup</bdi></span></li>
+    <li><strong><bdi dir="ltr">/sandbox</bdi></strong> מדליקה או מכבה ארגז חול, שמגביל את מה שפקודות יכולות לגעת בו. <span class="ex">לדוגמה: <bdi dir="ltr">/sandbox</bdi></span></li>
+    <li><strong><bdi dir="ltr">/theme</bdi></strong> מחליפה ערכת צבעים. <span class="ex">לדוגמה: <bdi dir="ltr">/theme</bdi></span></li>
+    <li><strong><bdi dir="ltr">/color</bdi></strong> צובעת את שורת הכתיבה של השיחה הזאת. <span class="ex">לדוגמה: <bdi dir="ltr">/color green</bdi></span></li>
+    <li><strong><bdi dir="ltr">/statusline</bdi></strong> מגדירה את שורת המצב בתחתית. <span class="ex">לדוגמה: <bdi dir="ltr">/statusline</bdi> תראה את שם התיקייה ואת המודל</span></li>
+    <li><strong><bdi dir="ltr">/keybindings</bdi></strong> פותחת את קובץ קיצורי המקלדת. <span class="ex">לדוגמה: <bdi dir="ltr">/keybindings</bdi></span></li>
+    <li><strong><bdi dir="ltr">/terminal-setup</bdi></strong> מגדירה <bdi>Shift+Enter</bdi> לשורה חדשה בטרמינל. <span class="ex">לדוגמה: <bdi dir="ltr">/terminal-setup</bdi></span></li>
+    <li><strong><bdi dir="ltr">/tui</bdi></strong> מחליפה את תצוגת הטרמינל לתצוגה מלאה בלי הבהובים, או חזרה לרגילה. <span class="ex">לדוגמה: <bdi dir="ltr">/tui fullscreen</bdi></span></li>
+    <li><strong><bdi dir="ltr">/scroll-speed</bdi></strong> משנה את מהירות הגלילה בעכבר, בתצוגה המלאה. <span class="ex">לדוגמה: <bdi dir="ltr">/scroll-speed</bdi></span></li>
+    <li><strong><bdi dir="ltr">/privacy-settings</bdi></strong> מראה ומשנה את הגדרות הפרטיות שלכם. <span class="ex">לדוגמה: <bdi dir="ltr">/privacy-settings</bdi></span></li>
+  </ul>
+  <p class="note">המקור: <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">רשימת הפקודות</a></p>
+
+  <h2 id="account">חשבון ושימוש</h2>
+  <ul class="qs cmds">
+    <li><strong><bdi dir="ltr">/usage</bdi></strong> מראה כמה השתמשתם, מה המגבלות של התוכנית ונתוני פעילות. גם <bdi dir="ltr">/cost</bdi>, <bdi dir="ltr">/stats</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/usage</bdi></span></li>
+    <li><strong><bdi dir="ltr">/status</bdi></strong> מראה גרסה, מודל, חשבון וחיבור. <span class="ex">לדוגמה: <bdi dir="ltr">/status</bdi></span></li>
+    <li><strong><bdi dir="ltr">/insights</bdi></strong> מכינה דוח על איך אתם עובדים עם קלוד קוד, איפה נתקעים, ומה כדאי לנסות. <span class="ex">לדוגמה: <bdi dir="ltr">/insights</bdi></span></li>
+    <li><strong><bdi dir="ltr">/team-onboarding</bdi></strong> כותבת מדריך פתיחה לחבר צוות חדש, לפי איך שאתם עובדים. <span class="ex">לדוגמה: <bdi dir="ltr">/team-onboarding</bdi></span></li>
+    <li><strong><bdi dir="ltr">/rate-limit-options</bdi></strong> מראה מה אפשר לעשות כשמגיעים למגבלת השימוש. <span class="ex">לדוגמה: <bdi dir="ltr">/rate-limit-options</bdi></span></li>
+    <li><strong><bdi dir="ltr">/usage-credits</bdi></strong> פותחת את ההגדרות של קרדיטים נוספים, או שולחת בקשה למנהל. <span class="ex">לדוגמה: <bdi dir="ltr">/usage-credits</bdi></span></li>
+    <li><strong><bdi dir="ltr">/upgrade</bdi></strong> פותחת את הדף לשדרוג התוכנית. <span class="ex">לדוגמה: <bdi dir="ltr">/upgrade</bdi></span></li>
+    <li><strong><bdi dir="ltr">/login</bdi></strong> ו-<strong><bdi dir="ltr">/logout</bdi></strong> מתחברות לחשבון ומתנתקות ממנו. <span class="ex">לדוגמה: <bdi dir="ltr">/login</bdi></span></li>
+    <li><strong><bdi dir="ltr">/access</bdi></strong> מראה לאילו תוכניות אימות החשבון שלכם שייך. <span class="ex">לדוגמה: <bdi dir="ltr">/access</bdi></span></li>
+    <li><strong><bdi dir="ltr">/passes</bdi></strong> משתפת שבוע של קלוד קוד עם חברים, אם החשבון שלכם זכאי. <span class="ex">לדוגמה: <bdi dir="ltr">/passes</bdi></span></li>
+  </ul>
+  <p class="note">המקור: <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">רשימת הפקודות</a></p>
+
+  <h2 id="help">עזרה ותקלות</h2>
+  <ul class="qs cmds">
+    <li><strong><bdi dir="ltr">/help</bdi></strong> מראה עזרה ואת הפקודות שזמינות לכם. <span class="ex">לדוגמה: <bdi dir="ltr">/help</bdi></span></li>
+    <li><strong><bdi dir="ltr">/powerup</bdi></strong> שיעורים קצרים עם הדגמות על יכולות של קלוד קוד. <span class="ex">לדוגמה: <bdi dir="ltr">/powerup</bdi></span></li>
+    <li><strong><bdi dir="ltr">/doctor</bdi></strong> בודקת את ההתקנה וההגדרות, ומציעה תיקונים. <span class="ex">לדוגמה: <bdi dir="ltr">/doctor</bdi></span></li>
+    <li><strong><bdi dir="ltr">/debug</bdi></strong> מתחילה לשמור יומן מפורט ועוזרת למצוא למה משהו לא עובד. <span class="ex">לדוגמה: <bdi dir="ltr">/debug</bdi> החיבור לגוגל דרייב נופל</span></li>
+    <li><strong><bdi dir="ltr">/release-notes</bdi></strong> מראה מה חדש בכל גרסה. <span class="ex">לדוגמה: <bdi dir="ltr">/release-notes</bdi></span></li>
+    <li><strong><bdi dir="ltr">/restart</bdi></strong> מפעילה מחדש את קלוד קוד וחוזרת לשיחה, כדי שעדכון ייכנס. גם <bdi dir="ltr">/update</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/restart</bdi></span></li>
+    <li><strong><bdi dir="ltr">/bug</bdi></strong> מדווחת על תקלה. אתם בוחרים כמה מהשיחה לצרף, ומאשרים לפני שליחה. גם <bdi dir="ltr">/share</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/bug</bdi> ההעתקה לא עובדת</span></li>
+    <li><strong><bdi dir="ltr">/feedback</bdi></strong> שולחת משוב על קלוד קוד. <span class="ex">לדוגמה: <bdi dir="ltr">/feedback</bdi> הייתי שמח לעוד ערכות צבע</span></li>
+    <li><strong><bdi dir="ltr">/heapdump</bdi></strong> שומרת תמונה של הזיכרון, כשקלוד קוד צורך יותר מדי. לא מופיעה בתפריט, כותבים אותה במלואה. <span class="ex">לדוגמה: <bdi dir="ltr">/heapdump</bdi></span></li>
+    <li><strong><bdi dir="ltr">/setup-bedrock</bdi></strong> ו-<strong><bdi dir="ltr">/setup-vertex</bdi></strong> מגדירות עבודה דרך הענן של אמזון או של גוגל. <span class="ex">לדוגמה: <bdi dir="ltr">/setup-bedrock</bdi></span></li>
+    <li><strong><bdi dir="ltr">/radio</bdi></strong> פותחת רדיו לו-פיי בדפדפן. <span class="ex">לדוגמה: <bdi dir="ltr">/radio</bdi></span></li>
+    <li><strong><bdi dir="ltr">/stickers</bdi></strong> בודקת אם יש מדבקות של קלוד קוד. <span class="ex">לדוגמה: <bdi dir="ltr">/stickers</bdi></span></li>
+  </ul>
+  <p class="note">המקור: <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">רשימת הפקודות</a></p>
+
+  <h2 id="own">פקודה משלכם, בעברית</h2>
+  <p>כל משימה שחוזרת על עצמה יכולה להיות פקודה משלכם. פקודה כזאת נקראת סקיל: תיקייה בתוך <code>~/.claude/skills/</code>, ובתוכה קובץ <bdi>SKILL.md</bdi>. שם התיקייה הוא מה שמקלידים אחרי הלוכסן, והוא יכול להיות בעברית. קלוד קוד מזהה סקיל חדש בלי להפעיל מחדש, ואם הוא לא מופיע בתפריט, מריצים <bdi dir="ltr">/reload-skills</bdi>.</p>
+
+  <h3 id="sikum">דוגמה פשוטה: <bdi dir="ltr">/סיכום</bdi></h3>
+  <p>מסכמת מסמך או הערות מפגישה לנקודות, משימות ושאלות פתוחות.</p>
+  <ol>
+    <li><strong>יוצרים את התיקייה ואת הקובץ.</strong> הפקודה הזאת פותחת אותו ב-<bdi>TextEdit</bdi>:
+      <div class="block"><div class="block-head"><span>מדביקים בטרמינל</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">mkdir -p ~/.claude/skills/סיכום && touch ~/.claude/skills/סיכום/SKILL.md && open -e ~/.claude/skills/סיכום/SKILL.md</pre></div></li>
+    <li><strong>מדביקים בקובץ ושומרים:</strong>
+      <div class="block"><div class="block-head"><span>התוכן של SKILL.md</span><button class="copy" type="button">העתקה</button></div><pre class="prompt" style="unicode-bidi:plaintext;text-align:start">---
+description: מסכם מסמך או הערות מפגישה לנקודות, משימות ושאלות פתוחות
+disable-model-invocation: true
+---
+
+תסכם בעברית פשוטה את מה שנתתי לך: <bdi dir="ltr">$ARGUMENTS</bdi>
+
+- שלוש עד חמש נקודות עיקריות.
+- משימות: מי עושה מה, ועד מתי, אם זה כתוב.
+- שאלות שנשארו פתוחות.
+- בלי להמציא שום דבר שלא כתוב במקור.</pre></div></li>
+    <li><strong>משתמשים.</strong> כותבים <bdi dir="ltr">/סיכום</bdi>, רווח, ואחריו קובץ או טקסט.</li>
+  </ol>
+
+  <h3 id="hituch">דוגמה מתקדמת: <bdi dir="ltr">/חיתוך</bdi></h3>
+  <p>נותנים לה סרטון, והיא חותכת ממנו את השתיקות ואת הטייקים הכפולים, ושומרת קובץ חדש ליד המקור. היא מתמללת בעברית, ומחפשת גם ״אממ״ ומילים דומות: אותן היא רק מסמנת בתוכנית, וחותכת אם מאשרים. היא בנויה למק.</p>
+  <ol>
+    <li><strong>מתקינים את הכלים שהיא צריכה.</strong> השורה הראשונה מתקינה את <bdi>ffmpeg</bdi>, שחותך וידאו, ואת <bdi>whisper-cli</bdi>, שמתמלל. השנייה מורידה מודל תמלול לעברית של <bdi>ivrit.ai</bdi>, כ-1.6 ג׳יגה. צריך <bdi>Homebrew</bdi>.
+      <div class="block"><div class="block-head"><span>מדביקים בטרמינל</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">brew install ffmpeg whisper.cpp
+mkdir -p ~/models/whisper && curl -L -o ~/models/whisper/ivrit-large-v3-turbo.bin https://huggingface.co/ivrit-ai/whisper-large-v3-turbo-ggml/resolve/main/ggml-model.bin</pre></div></li>
+    <li><strong>יוצרים את הסקיל:</strong>
+      <div class="block"><div class="block-head"><span>מדביקים בטרמינל</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">mkdir -p ~/.claude/skills/חיתוך && touch ~/.claude/skills/חיתוך/SKILL.md && open -e ~/.claude/skills/חיתוך/SKILL.md</pre></div></li>
+    <li><strong>מדביקים בקובץ ושומרים:</strong>
+      <div class="block"><div class="block-head"><span>התוכן של SKILL.md</span><button class="copy" type="button">העתקה</button></div><pre class="prompt" style="unicode-bidi:plaintext;text-align:start">---
+description: חותך שתיקות וטייקים כפולים מסרטון בעברית, ושומר קובץ חדש ליד המקור
+disable-model-invocation: true
+---
+
+תחתוך את הסרטון הזה: <bdi dir="ltr">$ARGUMENTS</bdi>
+
+1. תוציא מהסרטון קובץ קול wav, מונו, 16 קילוהרץ.
+2. תמלול: תריץ עליו whisper-cli עם המודל <bdi dir="ltr">~/models/whisper/ivrit-large-v3-turbo.bin</bdi> ועם <bdi dir="ltr" style="white-space:nowrap">-l he -ml 1 -sow -oj</bdi>, כדי לקבל כל מילה עם הזמן שלה.
+3. שתיקות: תמצא אותן עם silencedetect של ffmpeg, בסף שנקבע לפי רעש הרקע של ההקלטה, רק כאלה שנמשכות לפחות שלוש עשיריות שנייה.
+4. גבולות החיתוך: תיקח אותם מהשתיקות, ולא מהזמנים של המילים. בכל חיתוך תשאיר קצת שקט משני הצדדים, כדי שהמילים לא ייחתכו.
+5. משפט שנאמר כמה פעמים: תשאיר את הטייק האחרון, אלא אם הוא נקטע.
+6. מילים קצרות בלי משמעות שמתחילות ב-אמ, עמ, אה או הממ: תסמן אותן בתוכנית, ותחתוך רק אם אישרתי.
+7. לפני שאתה חותך, תראה לי את התוכנית: כמה זמן יורד, אילו קטעים יוצאים, ואיזה טייק נשאר. תחכה לאישור שלי.
+8. החיתוך: trim ו-atrim לכל קטע שנשאר, ואחר כך concat. לא select, כדי שהקול יישאר מסונכרן עם התמונה.
+9. תשמור קובץ חדש ליד המקור, בלי לשנות את המקור, ותגיד לי איפה הוא ובכמה הסרטון התקצר.
+10. לא להעלות את הסרטון לשום שירות.</pre></div></li>
+    <li><strong>משתמשים.</strong> כותבים <bdi dir="ltr">/חיתוך</bdi>, רווח, ואחריו את הסרטון. לא בטוחים מה הנתיב? גוררים את הקובץ מה-<bdi>Finder</bdi> לתוך החלון.</li>
+  </ol>
+
+  <h3 id="parts">מה כל חלק בקובץ עושה</h3>
+  <ul>
+    <li><strong><bdi dir="ltr">$ARGUMENTS</bdi></strong> מוחלף במה שכתבתם אחרי שם הפקודה: המסמך, או הסרטון.</li>
+    <li><strong><bdi dir="ltr">description</bdi></strong> אומר לקלוד מה הפקודה עושה ומתי להשתמש בה.</li>
+    <li><strong><bdi dir="ltr">disable-model-invocation: true</bdi></strong> אומר שהפקודה רצה רק כשאתם כותבים אותה. בלי השורה הזאת, קלוד יכול להפעיל אותה לבד כשהיא מתאימה.</li>
+    <li>מתחת לקווים כותבים את ההוראות, בעברית רגילה, כמו שהייתם מסבירים לעובד.</li>
+    <li>בשם התיקייה לא משתמשים ב-<bdi dir="ltr">&lt;</bdi>, ב-<bdi dir="ltr">&gt;</bdi>, בשני רווחים רצופים, או ברווח בהתחלה או בסוף. אחרת הפקודה לא נטענת.</li>
+  </ul>
+  <p class="note">המקור: <a href="https://code.claude.com/docs/en/skills#create-your-first-skill" target="_blank" rel="noopener">יצירת סקיל ראשון</a>, <a href="https://code.claude.com/docs/en/skills#characters-a-skill-name-cant-hold" target="_blank" rel="noopener">תווים שאסור בשם</a>, <a href="https://code.claude.com/docs/en/skills#pass-arguments-to-skills" target="_blank" rel="noopener">העברת טקסט לפקודה</a>, <a href="https://code.claude.com/docs/en/skills#live-change-detection" target="_blank" rel="noopener">סקיל חדש בלי הפעלה מחדש</a>, <a href="https://formulae.brew.sh/formula/whisper.cpp" target="_blank" rel="noopener"><bdi>whisper.cpp</bdi> ב-<bdi>Homebrew</bdi></a>, <a href="https://github.com/ggml-org/whisper.cpp#word-level-timestamp-experimental" target="_blank" rel="noopener">זמן לכל מילה ב-<bdi>whisper-cli</bdi></a>, <a href="https://huggingface.co/ivrit-ai/whisper-large-v3-turbo-ggml" target="_blank" rel="noopener">המודל העברי של <bdi>ivrit.ai</bdi></a>, <a href="https://ffmpeg.org/ffmpeg-filters.html#silencedetect" target="_blank" rel="noopener"><bdi>silencedetect</bdi></a> ו<a href="https://ffmpeg.org/ffmpeg-filters.html#concat" target="_blank" rel="noopener"><bdi>concat</bdi></a></p>
+
+  <h2 id="sources">המקורות העיקריים</h2>
+  <ul class="sources">
+    <li>כל הפקודות: <a class="ltr" href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">code.claude.com/docs/en/commands</a></li>
+    <li>סקילים ופקודות משלכם: <a class="ltr" href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">code.claude.com/docs/en/skills</a></li>
+    <li>המודל העברי לתמלול: <a class="ltr" href="https://huggingface.co/ivrit-ai/whisper-large-v3-turbo-ggml" target="_blank" rel="noopener">huggingface.co/ivrit-ai/whisper-large-v3-turbo-ggml</a></li>
+    <li>הכתבה בקול: <a class="ltr" href="https://code.claude.com/docs/en/voice-dictation" target="_blank" rel="noopener">code.claude.com/docs/en/voice-dictation</a></li>
+    <li>קלוד קוד באפליקציה: <a class="ltr" href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener">code.claude.com/docs/en/desktop</a></li>
+  </ul>
+  <p class="note">הרשימה נכונה לתיעוד של קלוד קוד ב-8 בדצמבר 2026.</p>
+
+  <aside class="cta">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#boti-head"/></svg>
+    <div>
+      <h2>רוצה כזה לעסק שלך?</h2>
+      <p>אני מטמיע AI בעסקים ובארגונים: לומד איך העסק עובד, ממליץ מה כדאי להכניס, ובונה סוכנים כשצריך. בשיחת היכרות של 20 דקות, בחינם, נבדוק איפה AI יכול לחסוך לך זמן.</p>
+      <div class="btns">
+        <a class="btn btn-wa" data-contact="whatsapp" href="../index.html#call"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg>כתבו לי ל-WhatsApp</a>
+        <a class="btn btn-ghost" href="../index.html">מה אני עושה</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/botik.agent/" target="_blank" rel="noopener">לעקוב באינסטגרם</a>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer>בוטיק · כל יום כלי AI אחד · <a href="../index.html">מי אני</a></footer>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="boti-head">
+      <line x1="32" y1="6" x2="32" y2="14" stroke="#5CF2FF" stroke-width="2.5"/>
+      <circle cx="32" cy="6" r="4.5" fill="#FFD23F"/>
+      <rect x="6" y="14" width="52" height="42" rx="16" fill="#FF6A3D"/>
+      <rect x="12" y="21" width="40" height="28" rx="10" fill="#17122B"/>
+      <path d="M20 34 q4-6 8 0 M36 34 q4-6 8 0" stroke="#5CF2FF" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M27 40 h10 q-5 6 -10 0z" fill="#5CF2FF"/>
+    </g>
+    <g id="wa-icon" fill="currentColor">
+      <path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.2-.2-.2-.5-.3z"/>
+    </g>
+  </defs>
+</svg>
+
+<script>
+var CONTACT = { wa: "NzE3Mjk3NDQ1Mjc5", message: "אהלן, הגעתי דרך דף הנחיתה של בוטיק. הפנייה שלי: " };
+(function(){
+  document.querySelectorAll('[data-contact="whatsapp"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      window.location.href = 'https://wa.me/' + atob(CONTACT.wa).split('').reverse().join('') + '?text=' + encodeURIComponent(CONTACT.message);
+    });
+  });
+})();
+(function(){
+  var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  var toast=document.querySelector('.toast'), t;
+  function say(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(t);t=setTimeout(function(){toast.classList.remove('show')},1800)}
+  function fallback(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,text.length);
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function selectPre(pre){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}
+  function copy(btn){
+    var pre=btn.closest('.block').querySelector('pre'), text=pre.textContent.replace(/\n$/,'');
+    function done(){btn.classList.add('done');btn.innerHTML=ICON+'הועתק';say('הועתק. עכשיו מדביקים');setTimeout(function(){btn.classList.remove('done');btn.innerHTML=ICON+'העתקה'},2000)}
+    function fail(){selectPre(pre);say('סימנתי את הטקסט. לוחצים עליו ארוכות ובוחרים "העתק"')}
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done,function(){fallback(text)?done():fail()});
+    }else{fallback(text)?done():fail()}
+  }
+  document.querySelectorAll('.block').forEach(function(b){
+    var btn=b.querySelector('.copy');btn.innerHTML=ICON+'העתקה';
+    btn.addEventListener('click',function(){copy(btn)});
+  });
+  function openHash(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+  openHash();window.addEventListener('hashchange',openHash);
+})();
+</script>
+</body>
+</html>
