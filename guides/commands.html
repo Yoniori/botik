@@ -5,131 +5,209 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>כל פקודות הלוכסן של קלוד קוד, בעברית | בוטיק</title>
 <meta name="description" content="כל פקודות הלוכסן של קלוד קוד בעברית, לפי נושאים, עם משפט ודוגמה לכל פקודה, ואיך יוצרים פקודה משלכם בשם בעברית, עם פקודה מוכנה שחותכת שתיקות מסרטון.">
-<meta name="theme-color" content="#F7F4EE">
+<meta name="theme-color" content="#F7F7F8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=Cousine&family=Heebo:wght@800&display=swap" rel="stylesheet">
 <style>
+/* ===== מדריכים, גרסה 12: אותה שפה של הדף הראשי (גרסה 11) ===== */
 :root{
-  --paper:#F7F4EE; --paper-2:#EFE9DF; --card:#FFFDF9;
-  --ink:#16181D; --ink-2:#22252C; --ink-line:#353943;
-  --text:#16181D; --muted:#5E6068; --on-ink:#ECE7DE; --on-ink-muted:#A9A69F;
-  --line:#DDD5C8; --accent:#B5401A; --accent-dark:#933313; --accent-soft:#F4E3D8; --accent-light:#F08A5D;
-  /* older names still used by some guide pages */
-  --plum:var(--ink); --plum-2:var(--ink-2); --coral:var(--accent); --coral-dark:var(--accent);
-  --muted-light:var(--muted); --muted-dark:var(--on-ink-muted); --tape:var(--accent-soft); --cyan:var(--accent-light);
-  --serif:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  --f:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --bg:#F7F7F8; --white:#FFFFFF; --ink:#0B0B0D; --ink-2:#5F5F66; --line:#E3E3E6;
+  --orange:#E8551E; --dark:#0E0F12; --dark-2:#17181C; --dark-line:#2A2C33;
+  --mono:"IBM Plex Sans Hebrew",system-ui,sans-serif; --digits:Cousine,ui-monospace,monospace;
+  --code:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* השמות הישנים שהמדריכים עדיין משתמשים בהם */
+  --paper:var(--bg); --paper-2:#EFEFF1; --card:#FFFFFF; --text:var(--ink); --muted:var(--ink-2);
+  --on-ink:#ECECEF; --on-ink-muted:#A3A5AE; --ink-line:var(--dark-line);
+  --accent:#C2410C; --accent-dark:#9A330A; --accent-soft:#FCE9E0; --accent-light:#FF8A5C;
+  --plum:var(--ink); --plum-2:var(--dark-2); --coral:var(--orange); --coral-dark:#C2410C;
+  --muted-light:var(--ink-2); --muted-dark:var(--on-ink-muted); --tape:#FCE9E0; --cyan:#FF8A5C;
+  --serif:"IBM Plex Sans Hebrew",system-ui,sans-serif; --f:"IBM Plex Sans Hebrew",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
-body{font-family:var(--f);background:var(--paper);color:var(--text);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
-a{color:var(--accent)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);line-height:1.75;font-size:17px;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(232,85,30,.55);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--orange)}
 code,.ltr{direction:ltr;unicode-bidi:isolate}
-.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+.wrap{max-width:calc(760px + 2 * clamp(20px,4vw,40px));margin:0 auto;padding-inline:clamp(20px,4vw,40px)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;inset-inline-start:-9999px;top:8px;background:var(--ink);color:#fff;padding:8px 12px;z-index:60;text-decoration:none}
+.skip:focus{inset-inline-start:8px}
 
-header.top{position:sticky;top:0;z-index:30;background:rgba(247,244,238,.92);-webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;gap:18px;height:60px;max-width:1120px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
-.logo svg{width:28px;height:28px}
-.logo b{font-family:var(--serif);font-weight:900;font-size:22px}
-.back{margin-inline-start:auto;color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
-.back:hover{color:var(--text)}
-.head-cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;font-size:15px;padding:8px 15px;border-radius:999px}
-.head-cta:hover{background:var(--accent)}
-.head-cta svg{width:17px;height:17px}
+/* ניווט, כמו בדף הראשי */
+.top{position:sticky;top:0;z-index:30;border-bottom:1px solid transparent;transition:border-color .2s;background:rgba(247,247,248,.86);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .in{display:flex;align-items:center;justify-content:space-between;height:68px;padding-inline:clamp(14px,1.2vw,18px);gap:20px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:18px;letter-spacing:-.03em}
+.brand svg{width:24px;height:24px}
+.nav{display:flex;align-items:center;gap:28px;font-size:14px}
+.nav a{text-decoration:none;color:var(--ink-2)}
+.nav a:hover{color:var(--ink)}
+@media (max-width:860px){.nav a:not(.pill){display:none}}
+/* בוט פיקסלים שהולך לאורך הקריאה */
+.prog{position:absolute;inset-inline:0;bottom:-1px;height:2px;pointer-events:none}
+.prog::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(14,15,18,.14) 0 6px,transparent 6px 12px)}
+.prog i{position:absolute;inset-inline-start:0;top:0;height:2px;width:calc(var(--p,0) * 100%);background:var(--orange)}
+.prog .walker{position:absolute;bottom:2px;inset-inline-start:calc(var(--p,0) * (100% - 22px));width:22px;height:18px;color:var(--orange)}
+.top:not(.scrolled) .prog{opacity:0}
+.prog{transition:opacity .3s}
 
-.intro{padding:44px 0 34px;border-bottom:1px solid var(--line);background:var(--paper-2)}
-.kw{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:14px}
-.kw::before{content:"מדריך";color:var(--muted);font-weight:500}
-.kw::after{content:"";width:40px;height:1px;background:currentColor;opacity:.5}
-h1{font-family:var(--serif);font-size:clamp(32px,6vw,50px);line-height:1.1;font-weight:900;letter-spacing:-.5px;margin-bottom:14px}
-.intro p{color:#3C3E45;font-size:19px;max-width:34em}
-.checked{display:block;margin-top:14px;font-size:14px;color:var(--muted)}
+/* כפתורי גלולה */
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;text-decoration:none;font-size:16px;line-height:1;padding:17px 30px;transition:background-color .2s,border-color .2s;white-space:nowrap;font-family:inherit;cursor:pointer}
+.pill.dark{background:var(--ink);color:#F7F7F8;border:1px solid var(--ink)}
+.pill.dark:hover{background:#2A2A2F}
+.pill.ghost{background:transparent;color:var(--ink);border:1px solid rgba(14,15,18,.35)}
+.pill.ghost:hover{border-color:var(--ink)}
+.pill.sm{font-size:13px;padding:10px 16px}
+.pill .wa{width:18px;height:18px;flex:none}
+.pill.sm .wa{width:16px;height:16px}
+/* כפתורים ישנים בתוך מדריכים */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;font-size:16px;text-decoration:none;line-height:1}
+.btn-primary,.btn-wa,.btn-dark{background:var(--ink);color:#F7F7F8}
+.btn-primary:hover,.btn-wa:hover,.btn-dark:hover{background:#2A2A2F}
+.btn-ghost{border:1px solid rgba(14,15,18,.35);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn svg{width:18px;height:18px}
 
-main.wrap{padding-top:36px;padding-bottom:8px}
+/* פתיחה */
+.intro{padding:clamp(48px,7vw,96px) 0 clamp(8px,2vw,16px)}
+.kw{display:flex;align-items:center;gap:10px;font-weight:500;font-size:14px;line-height:1;color:var(--ink);margin-bottom:26px}
+.kw::before{content:"";width:7px;height:7px;background:var(--orange);flex:none}
+.kw::after{content:var(--kwl,"מדריך");color:var(--ink-2);border-inline-start:1px solid var(--line);padding-inline-start:10px}
+h1{font-size:clamp(38px,6vw,72px);line-height:1.04;font-weight:500;letter-spacing:-.04em;margin-bottom:22px;text-wrap:balance}
+.intro p{color:#303036;font-size:19px;line-height:1.6;max-width:40ch;text-wrap:pretty}
+.checked{display:block;margin-top:16px;font-size:14px;color:var(--ink-2)}
+
+/* גוף המדריך */
+main.wrap{padding-top:clamp(36px,5vw,56px);padding-bottom:8px}
 main>:first-child{margin-top:0}
-main h2{font-family:var(--serif);font-size:clamp(24px,4.5vw,32px);line-height:1.2;font-weight:700;margin:48px 0 12px;scroll-margin-top:76px}
-main h3{font-family:var(--serif);font-size:21px;font-weight:700;margin:28px 0 8px}
-main p{margin-bottom:14px}
-main ul,main ol{margin:0 0 16px;padding-inline-start:24px}
+main h2{font-size:clamp(26px,3.2vw,36px);line-height:1.15;font-weight:500;letter-spacing:-.03em;margin:64px 0 16px;padding-top:22px;border-top:1px solid var(--line);scroll-margin-top:84px;text-wrap:balance}
+main h3{font-size:21px;font-weight:600;letter-spacing:-.015em;margin:30px 0 8px}
+main h4{font-weight:600}
+main p{margin-bottom:14px;text-wrap:pretty}
+main ul,main ol{margin:0 0 18px;padding-inline-start:24px}
 main li{margin-bottom:8px}
-main li::marker{color:var(--accent);font-weight:700}
-main code{font-family:var(--mono);font-size:.86em;background:var(--paper-2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;white-space:nowrap}
-main strong{font-weight:700}
+main ul>li::marker{color:var(--orange)}
+main ol>li::marker{color:var(--orange);font-family:var(--digits);font-size:.9em}
+main code{font-family:var(--code);font-size:.85em;background:#EFEFF1;border:1px solid var(--line);padding:1px 6px;border-radius:2px;white-space:nowrap}
+main strong{font-weight:600}
 
-.block{position:relative;background:var(--ink);border-radius:14px;margin:12px 0 20px;overflow:hidden}
-.block-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 8px 14px;background:var(--ink-2);color:var(--on-ink-muted);font-size:13px;font-weight:500;border-bottom:1px solid var(--ink-line)}
-.block pre{margin:0;padding:16px 18px;color:var(--on-ink);font-family:var(--mono);font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;text-align:start}
+/* בלוק להעתקה */
+.block{position:relative;background:var(--dark);border-radius:2px;margin:14px 0 22px;overflow:hidden}
+.block-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 8px 14px;background:var(--dark-2);color:var(--on-ink-muted);font-size:13px;border-bottom:1px solid var(--dark-line)}
+.block-head span::before{content:"";display:inline-block;width:6px;height:6px;background:var(--orange);margin-inline-end:8px;vertical-align:middle}
+.block pre{margin:0;padding:18px 20px;color:var(--on-ink);font-family:var(--code);font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;text-align:start}
 .block pre.cmd{direction:ltr;text-align:left;color:var(--accent-light);white-space:pre;overflow-x:auto;overflow-wrap:normal}
 .block pre.prompt{font-family:var(--f);font-size:16px}
-.copy{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:0;background:var(--accent);color:#fff;font-family:var(--f);font-size:15px;font-weight:700;cursor:pointer}
-.copy:hover{background:var(--accent-dark)}
-.copy.done{background:#E1F0E6;color:#1F6B42}
+.copy{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 16px;border-radius:999px;border:0;background:var(--orange);color:var(--dark);font-family:var(--f);font-size:15px;font-weight:600;cursor:pointer;transition:background-color .2s}
+.copy:hover{background:#FF6A33}
+.copy.done{background:#DDF3E6;color:#0E5A31}
 .copy svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
-.warn{background:#FAF0DC;border-inline-start:4px solid #C98A12;border-radius:12px;padding:14px 16px;margin:16px 0 20px}
-.tip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0 20px}
-
-.table-wrap{overflow-x:auto;margin:12px 0 20px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.warn{background:#FFF6E0;border-inline-start:3px solid #D4A814;border-radius:2px;padding:14px 18px;margin:16px 0 22px}
+.tip{background:var(--white);border:1px solid var(--line);border-radius:2px;padding:14px 18px;margin:16px 0 22px}
+.table-wrap{overflow-x:auto;margin:14px 0 22px;border:1px solid var(--line);border-radius:2px;background:var(--white)}
 table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:var(--paper-2);font-weight:700}
+th,td{text-align:start;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#F2F2F4;font-weight:600}
 tr:last-child td{border-bottom:0}
-
-details.full{margin-top:48px;border-top:1px dashed var(--line);padding-top:12px}
-details.full>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1.5px solid var(--text);border-radius:14px;padding:16px 18px;font-family:var(--serif);font-weight:700;font-size:21px}
+details.full{margin-top:56px}
+details.full>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--white);border:1px solid var(--ink);border-radius:2px;padding:18px 20px;font-weight:500;letter-spacing:-.02em;font-size:21px}
 details.full>summary::-webkit-details-marker{display:none}
-details.full>summary::after{content:"+";font-family:var(--f);font-size:26px;color:var(--accent)}
+details.full>summary::after{content:"+";font-family:var(--digits);font-size:24px;color:var(--orange)}
 details.full[open]>summary::after{content:"−"}
-
 .sources{font-size:15px}
 .sources a{overflow-wrap:anywhere}
-
-.cta{position:relative;background:var(--ink);color:var(--on-ink);border-radius:20px;padding:30px 26px;margin:52px 0 32px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
-.cta::before{content:"";position:absolute;inset:9px;border:1.5px dashed var(--ink-line);border-radius:14px;pointer-events:none}
-.cta>svg{width:60px;height:60px}
-.cta h2{margin:0 0 6px;font-size:26px;color:#fff}
-.cta p{color:var(--on-ink-muted);margin:0 0 16px;font-size:16px}
-.cta .btns{position:relative;display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
-.btn-primary,.btn-wa{background:var(--accent);color:#fff}
-.btn-primary:hover,.btn-wa:hover{background:var(--accent-dark)}
-.btn-ghost{border:1.5px solid var(--ink-line);color:var(--on-ink)}
-.btn-ghost:hover{border-color:var(--on-ink)}
-
-footer{text-align:center;color:var(--muted);font-size:14px;padding:12px 0 40px}
-footer a{color:inherit}
-
-.needs{background:var(--card);border:1.5px solid var(--text);border-radius:16px;padding:20px 22px 8px;margin:0 0 30px}
-.needs h2{margin:0 0 10px!important;font-size:22px}
+.needs{background:var(--white);border:1px solid var(--ink);border-radius:2px;padding:22px 24px 10px;margin:0 0 34px}
+.needs h2{margin:0 0 10px!important;padding:0!important;border:0!important;font-size:24px}
 .needs ul{margin-bottom:10px}
-.needs .warnline{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:15px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-.btn svg{width:20px;height:20px;margin-inline-end:8px}
+.needs .warnline{background:var(--accent-soft);border-radius:2px;padding:10px 12px;margin:0 0 14px;font-size:15px}
 .todo-tag{display:block;width:100%;font-size:12px;color:var(--accent-light);margin-top:-4px}
-[hidden]{display:none!important}
-.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;font-weight:700;z-index:40;text-decoration:none}
-.skip:focus{top:12px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:15px;width:max-content;max-width:calc(100vw - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:50}
+
+/* כרטיס הסיום, כמו בדף הראשי */
+.end{position:relative;background:var(--orange);color:var(--dark);border-radius:4px;padding:clamp(30px,5vw,56px);margin:72px 0 24px}
+.end h2{margin:0;padding:0;border:0;color:var(--dark);font-size:clamp(32px,4.2vw,50px);line-height:1.06;letter-spacing:-.04em;max-width:16ch}
+.end p{margin:16px 0 0;color:#2A0F04;max-width:46ch;font-size:18px}
+.end .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px}
+.end .pill.ghost{border-color:rgba(14,15,18,.45);color:var(--dark)}
+.end .pill.ghost:hover{border-color:var(--dark)}
+.end .bot{position:absolute;bottom:clamp(24px,4vw,44px);inset-inline-end:clamp(24px,4vw,48px);width:44px;height:36px;color:var(--dark)}
+.end .bot .eye{fill:var(--orange)}
+
+/* תחתית, כמו בדף הראשי */
+.foot{padding-block:clamp(64px,8vw,100px) 0;overflow:hidden}
+.foot .grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:32px}
+.foot p{color:var(--ink-2);font-size:14px;margin-top:16px;max-width:30ch}
+.foot h4{margin:0 0 16px;font-family:var(--mono);font-weight:400;font-size:12px;color:var(--ink-2)}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:15px}
+.foot a{text-decoration:none}
+.foot a:hover{text-decoration:underline;text-underline-offset:3px}
+.foot .base{display:flex;justify-content:space-between;margin-top:clamp(48px,7vw,80px);padding-bottom:24px;font-size:13px;color:var(--ink-2)}
+@media (max-width:640px){.foot .grid{grid-template-columns:1fr 1fr}.foot .grid > div:first-child{grid-column:1 / -1}}
+@media (max-width:900px){.foot ul{gap:2px}.foot ul a{display:inline-block;padding:11px 0}.foot .base a{display:inline-block;padding:11px 0}}
+
+/* הרצועה הקבועה, כמו בדף הראשי */
+.dock{position:fixed;z-index:45;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(580px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:6px;background:var(--dark);color:#fff;border-radius:999px;box-shadow:0 20px 40px -14px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06) inset;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s,width .35s}
+.dock-av{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--orange)}
+.dock-bot{width:30px;height:25px;flex:none;color:var(--orange)}
+.dock-bot .bot{width:100%;height:100%}
+.dock-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.25;padding-inline-start:2px}
+.dock-txt b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-txt small{font-size:12.5px;color:#B9BCC6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock-go{display:flex;align-items:center;gap:8px;flex:none;height:44px;padding:0 18px;border-radius:999px;background:#25D366;color:#06281A;text-decoration:none;font-weight:600;font-size:15px}
+.dock-go:hover{background:#3BE07A}
+.dock-go .wa{width:20px;height:20px}
+.dock-go span{font-weight:600;letter-spacing:.01em}
+.dock.landed{opacity:0;pointer-events:none;transform:translate(-50%,140%)}
+@media (max-width:420px){.dock-go span{display:none}.dock-go{padding:0 13px}.dock-bot{display:none}.dock-txt b{font-size:13.5px}.dock-txt small{font-size:12px}}
+@media (min-width:900px){.dock{left:24px;transform:none;width:500px;bottom:24px}.dock.landed{transform:translateY(140%)}.dock.mini{width:auto}.dock.mini .dock-txt,.dock.mini .dock-av{display:none}body{padding-bottom:0}}
+/* במסך רחב הרצועה הופכת לכרטיס קטן בשוליים השמאליים, והתוכן נשאר במרכז */
+@media (min-width:1340px){
+  .dock{width:min(300px,calc((100vw - 760px) / 2 - 40px));flex-wrap:wrap;align-items:center;gap:12px;padding:16px;border-radius:4px}
+  .dock-bot{display:none}
+  .dock-txt{flex:1 1 150px;gap:4px}
+  .dock-txt b,.dock-txt small{white-space:normal;overflow:visible}
+  .dock-txt b{font-size:14.5px}
+  .dock-txt small{font-size:13.5px}
+  .dock-go{flex:1 1 100%;justify-content:center;height:46px}
+  .dock.mini{width:min(300px,calc((100vw - 760px) / 2 - 40px))}.dock.mini .dock-txt,.dock.mini .dock-av{display:flex}
+}
+
+/* בוטים מפיקסלים */
+.bot{display:block}
+.bot svg{width:100%;height:100%;display:block;shape-rendering:crispEdges;overflow:visible}
+.bot .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+.bot .la,.bot .lb{opacity:0}
+.bot .la{opacity:1}
+.run .bot .la,.moving .walker .la{animation:stepA .36s steps(1) infinite}
+.run .bot .lb,.moving .walker .lb{animation:stepB .36s steps(1) infinite}
+.run .bot svg{animation:hop .36s steps(2) infinite}
+@keyframes stepA{0%{opacity:1}50%{opacity:0}}
+@keyframes stepB{0%{opacity:0}50%{opacity:1}}
+@keyframes hop{50%{transform:translateY(-1.5px)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--dark);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;width:max-content;max-width:calc(100vw - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:50}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 @media (max-width:480px){
   body{font-size:16px}
-  .wrap{padding:0 16px}
-  .back{display:none}
-  .head-cta{margin-inline-start:auto}
-  .intro{padding:32px 0 28px}
-  .cta{grid-template-columns:1fr;text-align:start;padding:28px 20px}
-  .cta>svg{width:50px;height:50px}
-  .cta .btn{width:100%}
+  .intro p{font-size:17px}
+  .end .row .pill{width:100%}
+  .end .bot{display:none}
   li>.block{margin-inline-start:-24px}
   li>h3{margin-inline-start:-24px}
   .block pre{font-size:14px;padding:14px}
   .block pre.prompt{font-size:15px}
+  .hero-btns .btn{width:100%}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+  .bot svg,.bot .la,.bot .lb,.bot .eye{animation:none!important}
+}
 </style>
 <style>
 .note{font-size:14px;color:var(--muted)}
@@ -144,17 +222,32 @@ main bdi.q-in{white-space:normal}
 .cmds li{margin-bottom:12px}
 .ex{display:block;font-size:15px;color:var(--muted);margin-top:2px}
 </style>
+<style>
+/* גרסה 12: פינות וצבעים אחידים גם ברכיבים המיוחדים של כל מדריך */
+.ask,.side,.verdict,.flow li,.level,ol.steps>li,.closelist,.task,.models,.models tr,details.license pre{border-radius:2px!important}
+.flow li::before,ol.steps>li::before{background:none!important;color:var(--orange)!important;border-radius:0;font-family:var(--digits);font-weight:400;font-size:26px;line-height:1;width:auto!important;height:auto!important}
+ol.steps>li{background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding-top:20px!important}
+.side .tag,.idea,.exp{border-radius:2px}
+.side .said,.level b{font-weight:500;letter-spacing:-.015em}
+.models tr.rec{box-shadow:none!important}
+@media (max-width:400px){main li bdi,main p bdi{white-space:normal!important;overflow-wrap:anywhere}}
+</style>
 </head>
 <body>
 
 
 <a class="skip" href="#main">דילוג לתוכן</a>
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#boti-head"/></svg><b>בוטיק</b></a>
-    <a class="back" href="../index.html">מה אני עושה ←</a>
-    <a class="head-cta" data-contact="whatsapp" href="../index.html#call"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg>כתבו לי</a>
+<header class="top" id="top">
+  <div class="in">
+    <a class="brand" href="../index.html" aria-label="בוטיק, לדף הראשי"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#E8551E"/><rect x="4" y="4" width="32" height="32" rx="5" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 2.4" opacity=".9"/><text x="20" y="29" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="24" fill="#fff">ב</text></svg>בוטיק</a>
+    <nav class="nav" aria-label="ניווט ראשי">
+      <a href="../index.html#services">מה אני עושה</a>
+      <a href="../index.html#process">איך זה עובד</a>
+      <a href="../index.html#guides">כל המדריכים</a>
+      <a class="pill dark sm" href="../index.html#call" data-contact="whatsapp"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>לשיחת היכרות</a>
+    </nav>
   </div>
+  <div class="prog" data-prog aria-hidden="true"><i></i><span class="walker"><span class="bot" data-bot></span></span></div>
 </header>
 
 
@@ -420,42 +513,51 @@ disable-model-invocation: true
   </ul>
   <p class="note">הרשימה נכונה לתיעוד של קלוד קוד ב-8 בדצמבר 2026.</p>
 
-  <aside class="cta">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#boti-head"/></svg>
-    <div>
-      <h2>רוצה כזה לעסק שלך?</h2>
-      <p>אני מטמיע AI בעסקים ובארגונים: לומד איך העסק עובד, ממליץ מה כדאי להכניס, ובונה סוכנים כשצריך. בשיחת היכרות של 20 דקות, בחינם, נבדוק איפה AI יכול לחסוך לך זמן.</p>
-      <div class="btns">
-        <a class="btn btn-wa" data-contact="whatsapp" href="../index.html#call"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg>כתבו לי ל-WhatsApp</a>
-        <a class="btn btn-ghost" href="../index.html">מה אני עושה</a>
-        <a class="btn btn-ghost" href="https://www.instagram.com/botik.agent/" target="_blank" rel="noopener">לעקוב באינסטגרם</a>
-      </div>
+  <aside class="end">
+    <span class="bot" data-bot="1" aria-hidden="true"></span>
+    <h2>רוצה כזה לעסק שלך?</h2>
+    <p>אני מטמיע AI בעסקים ובארגונים: לומד איך העסק עובד, ממליץ מה כדאי להכניס, ובונה סוכנים כשצריך. בשיחת היכרות של 20 דקות, בחינם, נבדוק איפה AI יכול לחסוך לך זמן.</p>
+    <div class="row">
+      <a class="pill dark" data-contact="whatsapp" href="../index.html#call"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>לשיחת היכרות ב-<span lang="en" dir="ltr">WhatsApp</span></a>
+      <a class="pill ghost" href="../index.html">מה אני עושה</a>
+      <a class="pill ghost" href="https://www.instagram.com/botik.agent/" target="_blank" rel="noopener">לעקוב באינסטגרם</a>
     </div>
   </aside>
 </main>
 
-<footer>בוטיק · כל יום כלי AI אחד · <a href="../index.html">מי אני</a></footer>
+<footer class="foot">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="brand" href="../index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#E8551E"/><rect x="4" y="4" width="32" height="32" rx="5" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 2.4" opacity=".9"/><text x="20" y="29" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="24" fill="#fff">ב</text></svg>בוטיק</a>
+        <p>יהונתן, בוטיק. הטמעת AI לעסקים ולארגונים.</p>
+      </div>
+      <div><h4>באתר</h4><ul><li><a href="../index.html#me">מי אני</a></li><li><a href="../index.html#services">מה אני עושה</a></li><li><a href="../index.html#process">איך זה עובד</a></li></ul></div>
+      <div><h4>עוד</h4><ul><li><a href="../index.html#guides">כל המדריכים</a></li><li><a href="https://www.instagram.com/botik.agent/" rel="noopener">אינסטגרם ↗</a></li></ul></div>
+    </div>
+    <div class="base"><span>בוטיק · 2026</span><a href="#main">לראש הדף ↑</a></div>
+  </div>
+</footer>
+
+<div class="dock" role="complementary" aria-label="שיחת היכרות">
+  <img class="dock-av" src="data:image/jpeg;base64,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" alt="" width="40" height="40">
+  <span class="dock-bot run" aria-hidden="true"><span class="bot" data-bot></span></span>
+  <div class="dock-txt"><b>שיחת היכרות של 20 דקות, בחינם</b><small>נבדוק יחד איפה AI יחסוך לכם זמן</small></div>
+  <a class="dock-go" href="../index.html#call" data-contact="whatsapp"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span lang="en" dir="ltr">WhatsApp</span></a>
+</div>
 
 <div class="toast" role="status" aria-live="polite"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <g id="boti-head">
-      <line x1="32" y1="6" x2="32" y2="14" stroke="#5CF2FF" stroke-width="2.5"/>
-      <circle cx="32" cy="6" r="4.5" fill="#FFD23F"/>
-      <rect x="6" y="14" width="52" height="42" rx="16" fill="#FF6A3D"/>
-      <rect x="12" y="21" width="40" height="28" rx="10" fill="#17122B"/>
-      <path d="M20 34 q4-6 8 0 M36 34 q4-6 8 0" stroke="#5CF2FF" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M27 40 h10 q-5 6 -10 0z" fill="#5CF2FF"/>
-    </g>
     <g id="wa-icon" fill="currentColor">
-      <path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.2-.2-.2-.5-.3z"/>
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
     </g>
   </defs>
 </svg>
 
 <script>
-var CONTACT = { wa: "NzE3Mjk3NDQ1Mjc5", message: "אהלן, הגעתי דרך דף הנחיתה של בוטיק. הפנייה שלי: " };
+var CONTACT = { wa: "NzE3Mjk3NDQ1Mjc5", message: "אהלן, הגעתי דרך האתר של בוטיק. הפנייה שלי: " };
 (function(){
   document.querySelectorAll('[data-contact="whatsapp"]').forEach(function(a){
     a.addEventListener('click',function(e){
@@ -463,6 +565,28 @@ var CONTACT = { wa: "NzE3Mjk3NDQ1Mjc5", message: "אהלן, הגעתי דרך ד
       window.location.href = 'https://wa.me/' + atob(CONTACT.wa).split('').reverse().join('') + '?text=' + encodeURIComponent(CONTACT.message);
     });
   });
+})();
+(function(){
+  var E='fill="#0E0F12"',C='fill="currentColor"',LEGS='<g class="la"><rect x="3" y="7" width="2" height="3" '+C+'/><rect x="7" y="7" width="2" height="2" '+C+'/></g><g class="lb"><rect x="3" y="7" width="2" height="2" '+C+'/><rect x="7" y="7" width="2" height="3" '+C+'/></g>';
+  var BOTS=['<svg viewBox="0 0 12 10" aria-hidden="true"><rect x="5" y="0" width="2" height="1" '+C+'/><rect x="1" y="1" width="10" height="6" '+C+'/><rect class="eye" x="3" y="3" width="2" height="2" '+E+'/><rect class="eye" x="7" y="3" width="2" height="2" '+E+'/><rect x="0" y="3" width="1" height="2" '+C+'/><rect x="11" y="3" width="1" height="2" '+C+'/>'+LEGS+'</svg>',
+   '<svg viewBox="0 0 12 10" aria-hidden="true"><rect x="2" y="0" width="1" height="2" '+C+'/><rect x="9" y="0" width="1" height="2" '+C+'/><rect x="2" y="2" width="8" height="5" '+C+'/><rect class="eye" x="3" y="3" width="2" height="2" '+E+'/><rect class="eye" x="7" y="3" width="2" height="2" '+E+'/>'+LEGS+'</svg>',
+   '<svg viewBox="0 0 12 10" aria-hidden="true"><rect x="3" y="0" width="6" height="1" '+C+'/><rect x="1" y="1" width="10" height="1" '+C+'/><rect x="2" y="2" width="8" height="5" '+C+'/><rect class="eye" x="3" y="4" width="6" height="1" '+E+'/>'+LEGS+'</svg>'];
+  document.querySelectorAll('[data-bot]').forEach(function(b){b.innerHTML=BOTS[+(b.dataset.bot||0)%3]});
+  var top_=document.getElementById('top'),pr=document.querySelector('[data-prog]'),d=document.querySelector('.dock'),end=document.querySelector('.end'),mv;
+  var main=document.getElementById('main'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function hit(a,b){return !(a.right<b.left||a.left>b.right||a.bottom<b.top||a.top>b.bottom)}
+  function upd(){
+    var y=scrollY,max=document.documentElement.scrollHeight-innerHeight,p=max>0?Math.max(0,Math.min(1,y/max)):0;
+    top_.classList.toggle('scrolled',y>8);
+    if(pr){pr.style.setProperty('--p',p.toFixed(4));if(!RM){pr.classList.add('moving');clearTimeout(mv);mv=setTimeout(function(){pr.classList.remove('moving')},180)}}
+    if(!d)return;
+    if(end){var er=end.getBoundingClientRect();d.classList.toggle('landed',er.top<innerHeight*.85&&er.bottom>0)}
+    if(innerWidth<900||innerWidth>=1340){d.classList.remove('mini');return}
+    d.classList.remove('mini');var r=d.getBoundingClientRect(),m=false;
+    main.querySelectorAll('p,li,h2,h3,.block,.table-wrap,.tip,.warn,.needs,details,.vs,.levels,.tasks,.flow,.models').forEach(function(el){if(!m&&hit(r,el.getBoundingClientRect()))m=true});
+    d.classList.toggle('mini',m);
+  }
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 })();
 (function(){
   var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
