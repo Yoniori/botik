@@ -255,6 +255,52 @@ pre[tabindex]:focus-visible{outline:2px solid #E8551E;outline-offset:3px}
 /* v13: קישורי התפריט העליון כהים מעט יותר, כדי שיעמדו בניגודיות גם כשהכותרת השקופה עוברת מעל רקע כהה */
 .top .nav > a:not(.pill){color:#4A4A50}
 </style>
+<script id="a11y-boot">(function(){try{var p=JSON.parse(localStorage.getItem('botik-a11y')||'{}'),h=document.documentElement;
+if(p.t)h.classList.add('a11y-t'+p.t);if(p.c)h.classList.add('a11y-contrast');if(p.l)h.classList.add('a11y-links');
+if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia=function(q){return /prefers-reduced-motion:\s*reduce/.test(q)?{matches:true,media:q,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){}}:mm.call(window,q)}}}catch(e){}})();</script><style id="a11y-menu">
+/* ===== גרסה 14: תפריט נגישות ===== */
+.a11y-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;padding:0;border:1px solid var(--line,#E3E3E6);border-radius:999px;background:#fff;color:#0B0B0D;cursor:pointer}
+.a11y-btn[hidden]{display:none}
+.a11y-btn svg{width:24px;height:24px}
+.a11y-btn:hover{border-color:#0B0B0D}
+.a11y-btn[aria-expanded="true"]{background:#0B0B0D;color:#fff;border-color:#0B0B0D}
+.table-wrap[tabindex]:focus-visible,.a11y-btn:focus-visible,.a11y-panel button:focus-visible,.a11y-panel a:focus-visible{outline:2px solid #E8551E;outline-offset:3px}
+.a11y-panel{position:fixed;top:76px;left:12px;z-index:60;width:min(320px,calc(100vw - 24px));max-height:calc(100vh - 92px);overflow:auto;padding:18px;background:#0E0F12;color:#ECECEF;border-radius:2px;box-shadow:0 18px 50px rgba(0,0,0,.28);font-size:15px;line-height:1.4}
+.a11y-panel[hidden]{display:none}
+.a11y-panel h2{margin:0 0 4px;font-size:17px;font-weight:600;color:#fff;letter-spacing:0}
+.a11y-panel p{margin:0 0 14px;font-size:13px;color:#B9BCC6}
+.a11y-panel .grp{margin:0 0 12px;padding:0;border:0}
+.a11y-panel .grp legend{margin-bottom:8px;padding:0;font-size:13px;color:#B9BCC6}
+.a11y-panel .sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.a11y-panel button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:10px 14px;border:1px solid #2A2C33;border-radius:2px;background:#17181C;color:#ECECEF;font:inherit;text-align:start;cursor:pointer}
+.a11y-panel .sizes button{justify-content:center;padding:8px 4px;text-align:center}
+.a11y-panel .opts{display:grid;gap:6px;margin-bottom:12px}
+.a11y-panel button[aria-pressed="true"]{background:#C2410C;border-color:#C2410C;color:#fff}
+.a11y-panel button[aria-pressed]::after{content:"";flex:none;width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor}
+.a11y-panel button[aria-pressed="true"]::after{background:currentColor}
+.a11y-panel .sizes button::after{display:none}
+.a11y-panel .foot-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:4px}
+.a11y-panel .foot-row button{width:auto;min-height:40px;background:transparent}
+.a11y-panel .foot-row a{color:#fff;font-size:14px;text-underline-offset:3px}
+.a11y-panel .close{position:absolute;top:10px;left:10px;width:36px!important;min-height:36px!important;padding:0!important;justify-content:center!important;border:0!important;background:transparent!important;font-size:22px!important;line-height:1}
+@media (max-width:420px){.a11y-btn{width:38px;height:38px}.a11y-panel{top:72px}}
+/* הגדלת טקסט: רק התוכן, הכותרת והרצועה נשארות כמו שהן */
+html.a11y-t1 :is(main,.intro) :is(p,li,h2,h3,h4,dt,dd,td,th,pre,blockquote,figcaption,label):not(:is(p,li,h2,h3,h4,dt,dd,td,th,pre,blockquote,figcaption,label) *){zoom:1.15}
+html.a11y-t2 :is(main,.intro) :is(p,li,h2,h3,h4,dt,dd,td,th,pre,blockquote,figcaption,label):not(:is(p,li,h2,h3,h4,dt,dd,td,th,pre,blockquote,figcaption,label) *){zoom:1.3}
+html.a11y-t1 main :is(code,bdi,a),html.a11y-t2 main :is(code,bdi,a){white-space:normal!important;overflow-wrap:anywhere}
+html.a11y-t1 main :is(.block,pre,.table-wrap),html.a11y-t2 main :is(.block,pre,.table-wrap){max-width:100%;min-width:0;box-sizing:border-box}
+/* ניגודיות גבוהה */
+html.a11y-contrast{--ink-2:#0B0B0D;--ink-3:#0B0B0D;--muted:#0B0B0D;--muted-light:#0B0B0D;--line:#6B6B72;--on-ink-muted:#FFFFFF;--muted-dark:#FFFFFF}
+html.a11y-contrast .top .nav>a:not(.pill),html.a11y-contrast .foot p,html.a11y-contrast .foot h4,html.a11y-contrast .foot .base,html.a11y-contrast .kw::after{color:#0B0B0D!important}
+html.a11y-contrast .stops li{opacity:1!important}
+html.a11y-contrast .stops p,html.a11y-contrast .stops .sn{color:#FFFFFF!important}
+/* הדגשת קישורים */
+html.a11y-links a:not(.pill):not(.brand):not(.dock-go){text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:3px!important;background:#FFF1A8!important;color:#0B0B0D!important}
+html.a11y-links a.pill,html.a11y-links a.dock-go{outline:2px dashed currentColor;outline-offset:3px}
+/* עצירת אנימציות */
+html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.a11y-still .stops li{opacity:1}
+</style>
 </head>
 <body>
 
@@ -266,6 +312,7 @@ pre[tabindex]:focus-visible{outline:2px solid #E8551E;outline-offset:3px}
       <a href="../index.html#services">מה אני עושה</a>
       <a href="../index.html#process">איך זה עובד</a>
       <a href="../index.html#guides">כל המדריכים</a>
+      <button type="button" class="a11y-btn" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11y-panel" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="6.6" r="1.7" fill="currentColor"/><path d="M6.8 9.4l5.2 1.1 5.2-1.1M12 10.5v3.6m0 0l-2.6 4.6M12 14.1l2.6 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <a class="pill dark sm" href="../index.html#call" data-contact="whatsapp"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>לשיחת היכרות</a>
     </nav>
   </div>
@@ -466,5 +513,48 @@ var CONTACT = { wa: "NzE3Mjk3NDQ1Mjc5", message: "אהלן, הגעתי דרך ה
   openHash();window.addEventListener('hashchange',openHash);
 })();
 </script>
+<div class="a11y-panel" id="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title" hidden>
+  <button type="button" class="close" data-a11y-close aria-label="סגירת תפריט הנגישות">×</button>
+  <h2 id="a11y-title">נגישות</h2>
+  <p>הבחירה נשמרת בדפדפן שלכם בלבד, וחלה על כל דפי האתר.</p>
+  <fieldset class="grp"><legend>גודל טקסט</legend>
+    <div class="sizes">
+      <button type="button" data-a11y-size="0" aria-pressed="true">רגיל</button>
+      <button type="button" data-a11y-size="1" aria-pressed="false">גדול</button>
+      <button type="button" data-a11y-size="2" aria-pressed="false">גדול מאוד</button>
+    </div>
+  </fieldset>
+  <div class="opts">
+    <button type="button" data-a11y-opt="c" aria-pressed="false">ניגודיות גבוהה</button>
+    <button type="button" data-a11y-opt="l" aria-pressed="false">הדגשת קישורים</button>
+    <button type="button" data-a11y-opt="s" aria-pressed="false">עצירת אנימציות</button>
+  </div>
+  <div class="foot-row">
+    <button type="button" data-a11y-reset>איפוס</button>
+    <a href="../accessibility.html">הצהרת נגישות</a>
+  </div>
+</div>
+<script id="a11y-menu-js">(function(){
+var h=document.documentElement,btn=document.querySelector('.a11y-btn'),pn=document.getElementById('a11y-panel');if(!btn||!pn)return;
+btn.hidden=false;
+var p;try{p=JSON.parse(localStorage.getItem('botik-a11y')||'{}')}catch(e){p={}}
+function save(){try{var any=p.t||p.c||p.l||p.s;if(any)localStorage.setItem('botik-a11y',JSON.stringify(p));else localStorage.removeItem('botik-a11y')}catch(e){}}
+function paint(){h.classList.remove('a11y-t1','a11y-t2');if(p.t)h.classList.add('a11y-t'+p.t);
+ h.classList.toggle('a11y-contrast',!!p.c);h.classList.toggle('a11y-links',!!p.l);h.classList.toggle('a11y-still',!!p.s);
+ pn.querySelectorAll('[data-a11y-size]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.a11ySize===(p.t||0)))});
+ pn.querySelectorAll('[data-a11y-opt]').forEach(function(b){b.setAttribute('aria-pressed',String(!!p[b.dataset.a11yOpt]))});}
+function open(){pn.hidden=false;btn.setAttribute('aria-expanded','true');(pn.querySelector('[aria-pressed="true"]')||pn.querySelector('button')).focus()}
+function close(back){pn.hidden=true;btn.setAttribute('aria-expanded','false');if(back)btn.focus()}
+btn.addEventListener('click',function(){pn.hidden?open():close(true)});
+pn.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-a11y-close')){close(true);return}
+ if(b.hasAttribute('data-a11y-size'))p.t=+b.dataset.a11ySize||0;
+ else if(b.hasAttribute('data-a11y-opt')){var k=b.dataset.a11yOpt;p[k]=p[k]?0:1;if(k==='s')p.reload=1}
+ else if(b.hasAttribute('data-a11y-reset')){var was=p.s;p={};if(was)p.reload=1}
+ var rl=p.reload;delete p.reload;paint();save();
+ if(rl){location.reload()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pn.hidden)close(true)});
+document.addEventListener('click',function(e){if(!pn.hidden&&!pn.contains(e.target)&&!btn.contains(e.target))close(false)});
+paint();})();</script>
 </body>
 </html>
