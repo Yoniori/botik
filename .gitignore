@@ -7,3 +7,9 @@
 !img/
 !img/clients/
 !img/clients/*.png
+!accessibility.html
+!privacy.html
+!terms.html
+!fonts/
+!fonts/*.woff2
+!fonts/fonts.css

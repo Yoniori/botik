@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>בוטיק | הטמעת AI לעסקים</title>
 <meta name="description" content="יהונתן, בוטיק. לומד איך העסק שלכם עובד, וממליץ מה כדאי להכניס ומה לא.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600&family=Cousine&family=Heebo:wght@800&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 /* ===== טיוטה ב', גרסה 2: השלד של Rubric (אתר 2).
    כותרות במשקל רגיל עם ריווח צפוף מאוד, כפתורי גלולה, תוויות קטנות בגופן מכונת כתיבה עם ריבוע,
@@ -466,13 +464,33 @@ body{padding-bottom:84px}
 @media (max-width:420px){.dock-txt b{font-size:13.5px}.dock-txt small{font-size:12px}}
 @media (max-width:380px){.hero-row .acts .pill,.end .row .pill{padding-inline:16px;font-size:15px}}
 </style>
+<style id="v13">
+/* v13: קישורים משפטיים בתחתית */
+.foot .base{flex-wrap:wrap;align-items:center;gap:8px 28px}
+.foot .legal{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot .legal a{text-decoration:none}
+.foot .legal a:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.foot .base{flex-direction:column;align-items:flex-start}}
+/* v13: כפתור WhatsApp בטלפון: הטקסט מוסתר מהעין ולא מקורא המסך */
+.dock-go{position:relative}
+@media (max-width:420px){.dock-go span{display:inline!important;position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}}
+/* v13: בלוקי קוד שגוללים הצידה מקבלים פוקוס מהמקלדת */
+pre[tabindex]:focus-visible{outline:2px solid #E8551E;outline-offset:3px}
+/* v13: קישורי התפריט העליון כהים מעט יותר, כדי שיעמדו בניגודיות גם כשהכותרת השקופה עוברת מעל רקע כהה */
+.top .nav > a:not(.pill){color:#4A4A50}
+</style><style id="v13-home">
+/* v13: ניגודיות בשלבים שעוד לא נדלקו */
+.stops li{opacity:.7}
+.stops .sn{color:#B0B2BA}
+@media (prefers-reduced-motion:reduce){.stops li{opacity:1}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">לדלג לתוכן</a>
 
 <header class="top" id="top">
   <div class="in">
-    <a class="brand" href="#main" aria-label="בוטיק, לראש הדף"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#E8551E"/><rect x="4" y="4" width="32" height="32" rx="5" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 2.4" opacity=".9"/><text x="20" y="29" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="24" fill="#fff">ב</text></svg>בוטיק</a>
+    <a class="brand" href="#main"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#E8551E"/><rect x="4" y="4" width="32" height="32" rx="5" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 2.4" opacity=".9"/><text x="20" y="29" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="24" fill="#fff">ב</text></svg>בוטיק</a>
     <nav class="nav" aria-label="ניווט ראשי">
       <a href="#services">מה אני עושה</a>
       <a href="#process">איך זה עובד</a>
@@ -636,7 +654,7 @@ body{padding-bottom:84px}
       <div><h4>בדף</h4><ul><li><a href="#me">מי אני</a></li><li><a href="#services">מה אני עושה</a></li><li><a href="#process">איך זה עובד</a></li></ul></div>
       <div><h4>עוד</h4><ul><li><a href="#guides">מדריכים</a></li><li><a href="https://www.instagram.com/botik.agent/" rel="noopener">אינסטגרם ↗</a></li></ul></div>
     </div>
-    <div class="base"><span>בוטיק · 2026</span><a href="#main">לראש הדף ↑</a></div>
+    <div class="base"><span>בוטיק · 2026</span><nav class="legal" aria-label="מידע משפטי"><a href="accessibility.html">הצהרת נגישות</a><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a></nav><a href="#main">לראש הדף ↑</a></div>
   </div>
 </footer>
 <div class="dock" role="complementary" aria-label="שיחת היכרות">

@@ -6,9 +6,7 @@
 <title>תבנית לסוכן ומדריך חיבור | בוטיק</title>
 <meta name="description" content="תבנית לסוכן מכירות בוואטסאפ עם Kapso וקלוד קוד: תמונות, מלאי, קרוסלה, שיחות קודמות, טופס שכבר מולא, הזמנה וקישור לתשלום.">
 <meta name="theme-color" content="#F7F7F8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=Cousine&family=Heebo:wght@800&display=swap" rel="stylesheet">
+<link href="../fonts/fonts.css" rel="stylesheet">
 <style>
 /* ===== מדריכים, גרסה 12: אותה שפה של הדף הראשי (גרסה 11) ===== */
 :root{
@@ -235,6 +233,21 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
 .models tr.rec{box-shadow:none!important}
 @media (max-width:400px){main li bdi,main p bdi{white-space:normal!important;overflow-wrap:anywhere}}
 </style>
+<style id="v13">
+/* v13: קישורים משפטיים בתחתית */
+.foot .base{flex-wrap:wrap;align-items:center;gap:8px 28px}
+.foot .legal{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot .legal a{text-decoration:none}
+.foot .legal a:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.foot .base{flex-direction:column;align-items:flex-start}}
+/* v13: כפתור WhatsApp בטלפון: הטקסט מוסתר מהעין ולא מקורא המסך */
+.dock-go{position:relative}
+@media (max-width:420px){.dock-go span{display:inline!important;position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}}
+/* v13: בלוקי קוד שגוללים הצידה מקבלים פוקוס מהמקלדת */
+pre[tabindex]:focus-visible{outline:2px solid #E8551E;outline-offset:3px}
+/* v13: קישורי התפריט העליון כהים מעט יותר, כדי שיעמדו בניגודיות גם כשהכותרת השקופה עוברת מעל רקע כהה */
+.top .nav > a:not(.pill){color:#4A4A50}
+</style>
 </head>
 <body>
 
@@ -242,7 +255,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="top" id="top">
   <div class="in">
-    <a class="brand" href="../index.html" aria-label="בוטיק, לדף הראשי"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#E8551E"/><rect x="4" y="4" width="32" height="32" rx="5" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 2.4" opacity=".9"/><text x="20" y="29" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="24" fill="#fff">ב</text></svg>בוטיק</a>
+    <a class="brand" href="../index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#E8551E"/><rect x="4" y="4" width="32" height="32" rx="5" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 2.4" opacity=".9"/><text x="20" y="29" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="24" fill="#fff">ב</text></svg>בוטיק</a>
     <nav class="nav" aria-label="ניווט ראשי">
       <a href="../index.html#services">מה אני עושה</a>
       <a href="../index.html#process">איך זה עובד</a>
@@ -283,7 +296,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
 
   <h3>חלק 1: ההוראות לסוכן</h3>
   <p>הטקסט הזה נכנס להוראות של שלב הסוכן. השמות באנגלית צריכים להיות זהים לשמות הכלים שמגדירים ב-<bdi>Kapso</bdi>.</p>
-  <div class="block"><div class="block-head"><span>הוראות לסוכן</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">אתה סוכן המכירות האוטומטי של [שם העסק], [סוג העסק] ב[יישוב].
+  <div class="block"><div class="block-head"><span>הוראות לסוכן</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">אתה סוכן המכירות האוטומטי של [שם העסק], [סוג העסק] ב[יישוב].
 אתה עונה בוואטסאפ בעברית פשוטה, ורק על המוצרים, ההזמנות והמשלוחים של העסק.
 בתשובה הראשונה בשיחה חדשה, תגיד שאתה הסוכן האוטומטי של [שם העסק].
 
@@ -355,7 +368,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
 
   <h3>חלק 2: שלושת הכלים שמחברים</h3>
   <p>המפרט הזה הוא הצעה שלנו, ומתאימים אותו למערכות של העסק. כל כלי יכול להיות <strong>פונקציה, <bdi>webhook</bdi> או כלי בשרת <bdi>MCP</bdi></strong>. השמות צריכים להתאים לחלקים 1 ו-4.</p>
-  <div class="block"><div class="block-head"><span>מפרט הכלים</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">כלי 1: find_products
+  <div class="block"><div class="block-head"><span>מפרט הכלים</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">כלי 1: find_products
 מה הוא עושה: מחפש מוצרים ובודק את המלאי שלהם במערכת של העסק.
 מה הוא מקבל: תיאור לחיפוש, מזהה מוצר (אם כבר נבחר), תקציב וכמות. לא כל השדות חובה.
 מה הוא מחזיר לכל מוצר: id, name, short_description, price, currency, available_quantity, image_url.
@@ -388,7 +401,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
 
   <h3 id="form">חלק 3: הטופס בתוך הצ'אט</h3>
   <p>זה <strong><bdi>WhatsApp Flow</bdi></strong> עם מסך אחד. הסוכן ממלא מראש את סיכום ההזמנה ואת הפרטים שהוא יודע, והלקוח יכול לשנות את פרטי המשלוח והברכה. הכפתור בסוף הוא "לאשר את ההזמנה". הקובץ הוא הצעה שלנו, לפי התיעוד של <bdi>Kapso</bdi> ושל מטא.</p>
-  <div class="block"><div class="block-head"><span>הטופס · <bdi>Flow JSON</bdi></span><button class="copy" type="button">העתקה</button></div><pre class="cmd json">{
+  <div class="block"><div class="block-head"><span>הטופס · <bdi>Flow JSON</bdi></span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd json">{
   "version": "7.0",
   "screens": [
     {
@@ -495,7 +508,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
     <li><strong><bdi>Wait for a reply</bdi>:</strong> פועל</li>
   </ul>
   <p>בקרוסלה יש 2 עד 10 כרטיסים. לכל כרטיס יש תמונה בכתובת <bdi>HTTPS</bdi>, עד 160 תווים של טקסט, וכפתור עם עד 20 תווים.</p>
-  <div class="block"><div class="block-head"><span>הוראה לקרוסלה</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תשתמש בהודעה הזאת כש-find_products החזיר 2 מוצרים או יותר שנמצאים במלאי.
+  <div class="block"><div class="block-head"><span>הוראה לקרוסלה</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">תשתמש בהודעה הזאת כש-find_products החזיר 2 מוצרים או יותר שנמצאים במלאי.
 תציג עד 10 מוצרים, ורק מוצרים מהתוצאה האחרונה של find_products.
 בטקסט מעל הכרטיסים, תכתוב משפט קצר שמתאים לחיפוש של הלקוח.
 בכל כרטיס:
@@ -511,7 +524,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
     <li><strong><bdi>Stable key</bdi>:</strong> <code>reuse_details</code></li>
     <li><strong><bdi>Wait for a reply</bdi>:</strong> פועל</li>
   </ul>
-  <div class="block"><div class="block-head"><span>הוראה לשאלה על הפעם הקודמת</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תשתמש בהודעה הזאת אחרי שהלקוח בחר מוצר, ורק אם באותה שיחה קודמת איתו כתוב גם למי וגם לאיזו כתובת ביקש לשלוח.
+  <div class="block"><div class="block-head"><span>הוראה לשאלה על הפעם הקודמת</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">תשתמש בהודעה הזאת אחרי שהלקוח בחר מוצר, ורק אם באותה שיחה קודמת איתו כתוב גם למי וגם לאיזו כתובת ביקש לשלוח.
 תכתוב למי לשלוח, ואת הכתובת בדיוק כמו שהיא כתובה שם. אל תמציא פרט או תאריך.
 אחריהם תשאל אם לשלוח לאותו נמען. למשל: "לשלוח לאמא, כמו בפעם הקודמת?"
 תוסיף שני כפתורים, עד 20 תווים בכל אחד:
@@ -528,7 +541,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
     <li><strong><bdi>Stable key</bdi>:</strong> <code>order_form</code></li>
     <li><strong><bdi>Wait for a reply</bdi>:</strong> פועל</li>
   </ul>
-  <div class="block"><div class="block-head"><span>הוראה לפתיחת הטופס</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תשתמש בהודעה הזאת אחרי שהלקוח בחר מוצר, והמלאי והמחיר נבדקו שוב.
+  <div class="block"><div class="block-head"><span>הוראה לפתיחת הטופס</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">תשתמש בהודעה הזאת אחרי שהלקוח בחר מוצר, והמלאי והמחיר נבדקו שוב.
 לפני שאתה ממלא נמען או כתובת משיחה קודמת, תוודא שהלקוח אישר להשתמש בהם שוב.
 ב-data תשלח רק את השדות האלה, וכולם כטקסט:
 - order_summary: המוצר, הכמות, מחיר המוצר, מחיר המשלוח, סך הכול והמטבע. הערכים מגיעים מ-find_products ומהכללים של העסק.
@@ -545,7 +558,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
     <li><strong><bdi>Stable key</bdi>:</strong> <code>confirm_order</code></li>
     <li><strong><bdi>Wait for a reply</bdi>:</strong> פועל</li>
   </ul>
-  <div class="block"><div class="block-head"><span>הוראה לאישור ההזמנה</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תשתמש בהודעה הזאת רק אם הטופס לא זמין, או אם המוצר, הכמות, הפרטים או הסכום השתנו אחרי שהלקוח שלח אותו.
+  <div class="block"><div class="block-head"><span>הוראה לאישור ההזמנה</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">תשתמש בהודעה הזאת רק אם הטופס לא זמין, או אם המוצר, הכמות, הפרטים או הסכום השתנו אחרי שהלקוח שלח אותו.
 לפני הסיכום, תוודא שכל הפרטים ידועים ותבדוק שוב את המלאי.
 תכתוב סיכום של עד 1,024 תווים: מוצר, כמות, נמען, כתובת, מועד, מחיר המוצר, מחיר המשלוח, סך הכול ומטבע.
 המוצר והמחיר שלו מגיעים מ-find_products. מחיר המשלוח מגיע מהכללים של העסק.
@@ -563,7 +576,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
     <li><strong><bdi>Fixed destination URL</bdi>:</strong> משאירים ריק, כי הקישור מגיע מהכלי</li>
     <li><strong><bdi>Wait for a reply</bdi>:</strong> כבוי</li>
   </ul>
-  <div class="block"><div class="block-head"><span>הוראה לקישור התשלום</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תשתמש בהודעה הזאת רק אחרי ש-create_order החזיר order_id, ו-create_payment_link החזיר קישור לאותה הזמנה.
+  <div class="block"><div class="block-head"><span>הוראה לקישור התשלום</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">תשתמש בהודעה הזאת רק אחרי ש-create_order החזיר order_id, ו-create_payment_link החזיר קישור לאותה הזמנה.
 בטקסט תכתוב את מספר ההזמנה, הסכום והמטבע שהכלי החזיר. תסביר שהקישור פותח את עמוד התשלום.
 הכפתור הוא "לתשלום".
 ב-url תשתמש בדיוק ב-payment_url שהכלי החזיר. אל תכתוב ואל תשנה כתובת בעצמך.
@@ -574,7 +587,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
 
   <h3 id="tests">חלק 5: שיחות הבדיקה</h3>
   <p>בודקים כל שלב בסיפור עם מוצרים, לקוחות וכתובות מומצאים. במערכות ההזמנות והתשלום משתמשים בסביבת בדיקה.</p>
-  <div class="block"><div class="block-head"><span>שיחות בדיקה</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">1. תמונה
+  <div class="block"><div class="block-head"><span>שיחות בדיקה</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">1. תמונה
 מה שולחים: תמונה של זר, ו"יש לכם משהו כזה?"
 מה צריך לקרות: הסוכן מתאר את התמונה, ואז בודק במלאי. הוא לא מבטיח שזה אותו זר.
 
@@ -681,12 +694,12 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
 
   <h3>1. מוסיפים את <bdi>Kapso</bdi></h3>
   <p>פותחים טרמינל בתיקייה שבה תשתמשו בקלוד קוד. כברירת מחדל, החיבור זמין רק לכם ורק בפרויקט הזה במחשב.</p>
-  <div class="block"><div class="block-head"><span>בטרמינל</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">claude mcp add --transport http kapso https://api.kapso.ai/mcp</pre></div>
+  <div class="block"><div class="block-head"><span>בטרמינל</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd">claude mcp add --transport http kapso https://api.kapso.ai/mcp</pre></div>
   <p class="note">המקור: <a href="https://docs.kapso.ai/docs/whatsapp/mcp#browser-sign-in" target="_blank" rel="noopener">התיעוד של <bdi>Kapso</bdi></a>. איפה החיבור נשמר: <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">התיעוד של קלוד קוד</a></p>
 
   <h3>2. מתחברים ובוחרים הרשאות</h3>
   <p>פותחים את קלוד קוד באותה תיקייה ומריצים:</p>
-  <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">/mcp</pre></div>
+  <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd">/mcp</pre></div>
   <ul>
     <li>בוחרים <code>kapso</code>, לוחצים <bdi>Enter</bdi> ובוחרים <strong><bdi>Authenticate</bdi></strong>.</li>
     <li>בדפדפן נכנסים ל-<bdi>Kapso</bdi> ובוחרים את הפרויקט.</li>
@@ -709,7 +722,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
 
   <h3>3. מתחילים מתוכנית</h3>
   <p>מוסיפים בסוף הפרומפט את חמשת חלקי התבנית, אחרי שהתאמתם אותם לעסק.</p>
-  <div class="block"><div class="block-head"><span>פרומפט 1 · תוכנית</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">אני רוצה לבנות ב-Kapso את סוכן המכירות שמתואר בתבנית בסוף.
+  <div class="block"><div class="block-head"><span>פרומפט 1 · תוכנית</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">אני רוצה לבנות ב-Kapso את סוכן המכירות שמתואר בתבנית בסוף.
 הסוכן צריך להבין תמונה, לבדוק מלאי, להציג קרוסלה, לקרוא שיחות קודמות, לפתוח טופס שכבר מולא בפרטים הידועים, לרשום הזמנה ולשלוח קישור לתשלום.
 
 קודם תבדוק בכלים של Kapso, ב-search_docs ובפעולת help, איך בונים כל חלק ואילו הרשאות צריך. אם חסר מידע, תגיד מה חסר ואל תנחש.
@@ -742,7 +755,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
   <h3>1. מכינים את החיבורים</h3>
   <p><strong>"תוסיף לסוכן חיפוש במלאי", כמו בסרטון:</strong> זה החיבור של <code>find_products</code>. פרומפט 2 מכין אותו יחד עם שני החיבורים האחרים, ו<a href="#agent">פרומפט 3</a> מוסיף אותם לסוכן.</p>
   <p>אחרי שעברתם על התוכנית, משלימים את הפרטים ונותנים לקלוד את הפרומפט הזה:</p>
-  <div class="block"><div class="block-head"><span>פרומפט 2 · חיבורים</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תכין את שלושת החיבורים לפי התוכנית ומפרט הכלים: find_products, create_order ו-create_payment_link.
+  <div class="block"><div class="block-head"><span>פרומפט 2 · חיבורים</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">תכין את שלושת החיבורים לפי התוכנית ומפרט הכלים: find_products, create_order ו-create_payment_link.
 
 המערכות:
 - מלאי ותמונות מוצרים: [שם המערכת וקישור לתיעוד]
@@ -795,7 +808,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
 
   <h3>1. יוצרים טיוטה</h3>
   <p>אחרי שהחיבורים מוכנים, נותנים לקלוד קוד את הפרומפט הזה. הוא ממשיך מהתוכנית ומהתבנית שכבר בשיחה. אם פתחתם שיחה חדשה, מצרפים אותן שוב.</p>
-  <div class="block"><div class="block-head"><span>פרומפט 3 · סוכן</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תבנה ב-Kapso טיוטה של תהליך עבודה לפי התבנית והתוכנית.
+  <div class="block"><div class="block-head"><span>פרומפט 3 · סוכן</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">תבנה ב-Kapso טיוטה של תהליך עבודה לפי התבנית והתוכנית.
 
 מה צריך להיות בה:
 - שלב start, ואחריו שלב agent.
@@ -815,7 +828,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
 
   <h3>2. בודקים ב-<bdi>Test workflow</bdi></h3>
   <p>פותחים את <strong><bdi>Test workflow</bdi></strong> ומתחילים ב<a href="#tests">שיחות הבדיקה</a> שמתאימות לצ'אט הבדיקה. אפשר ללחוץ שם על כפתורים ועל הקרוסלה. בטופס מזינים את השדות כ-<bdi>JSON</bdi> ולוחצים על <strong><bdi>Submit form results</bdi></strong>. לדוגמה:</p>
-  <div class="block"><div class="block-head"><span>תשובת בדיקה לטופס</span><button class="copy" type="button">העתקה</button></div><pre class="cmd json">{
+  <div class="block"><div class="block-head"><span>תשובת בדיקה לטופס</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd json">{
   "recipient": "נמען לבדיקה",
   "address": "כתובת לבדיקה",
   "delivery_time": "מועד לבדיקה",
@@ -853,10 +866,10 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
   <p><strong>קודם ב-<bdi>Kapso</bdi>:</strong> לפי יומן השינויים, ב-<strong><bdi>Integrate → OAuth</bdi></strong> שבפרויקט מנהלים את ההרשאות של <bdi>project MCP</bdi>, ושם אפשר גם לבטל הרשאות. זה סוג החיבור שהוספתם. ביטול הרשאה מנתק את כל המכשירים שמשתמשים בה. בעלים ומנהלים יכולים לבטל כל הרשאה, ומשתמשים אחרים רק את שלהם.</p>
   <p class="note">המקור: <a href="https://docs.kapso.ai/changelog" target="_blank" rel="noopener">יומן השינויים של <bdi>Kapso</bdi></a>, 26.10.2026, תחת <bdi>Connected apps</bdi></p>
   <p><strong>אחר כך בטרמינל,</strong> באותה תיקייה שבה הוספתם את החיבור. הפקודה הראשונה מוחקת את פרטי ההתחברות ששמורים בקלוד קוד:</p>
-  <div class="block"><div class="block-head"><span>בטרמינל · קודם</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">claude mcp logout kapso</pre></div>
+  <div class="block"><div class="block-head"><span>בטרמינל · קודם</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd">claude mcp logout kapso</pre></div>
   <p class="note">המקור: <a href="https://code.claude.com/docs/en/mcp#authenticate-from-the-command-line" target="_blank" rel="noopener">התיעוד של קלוד קוד</a></p>
   <p>הפקודה השנייה מסירה את <bdi>Kapso</bdi> מקלוד קוד:</p>
-  <div class="block"><div class="block-head"><span>בטרמינל · אחר כך</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">claude mcp remove kapso</pre></div>
+  <div class="block"><div class="block-head"><span>בטרמינל · אחר כך</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd">claude mcp remove kapso</pre></div>
   <p class="note">המקור: <a href="https://code.claude.com/docs/en/mcp#managing-your-servers" target="_blank" rel="noopener">התיעוד של קלוד קוד</a></p>
 
   <h2 id="sources">מקורות</h2>
@@ -904,7 +917,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
       <div><h4>באתר</h4><ul><li><a href="../index.html#me">מי אני</a></li><li><a href="../index.html#services">מה אני עושה</a></li><li><a href="../index.html#process">איך זה עובד</a></li></ul></div>
       <div><h4>עוד</h4><ul><li><a href="../index.html#guides">כל המדריכים</a></li><li><a href="https://www.instagram.com/botik.agent/" rel="noopener">אינסטגרם ↗</a></li></ul></div>
     </div>
-    <div class="base"><span>בוטיק · 2026</span><a href="#main">לראש הדף ↑</a></div>
+    <div class="base"><span>בוטיק · 2026</span><nav class="legal" aria-label="מידע משפטי"><a href="../accessibility.html">הצהרת נגישות</a><a href="../privacy.html">מדיניות פרטיות</a><a href="../terms.html">תנאי שימוש</a></nav><a href="#main">לראש הדף ↑</a></div>
   </div>
 </footer>
 

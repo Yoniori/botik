@@ -6,9 +6,7 @@
 <title>חמישה דברים ב-Vibe Coding | בוטיק</title>
 <meta name="description" content="למה קישור של localhost לא נפתח אצל חבר, וחמישה כלים ל-Vibe Coding עם קלוד קוד: איך מתקינים, ופרומפט לכל שלב.">
 <meta name="theme-color" content="#F7F7F8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=Cousine&family=Heebo:wght@800&display=swap" rel="stylesheet">
+<link href="../fonts/fonts.css" rel="stylesheet">
 <style>
 /* ===== מדריכים, גרסה 12: אותה שפה של הדף הראשי (גרסה 11) ===== */
 :root{
@@ -225,6 +223,21 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
 .models tr.rec{box-shadow:none!important}
 @media (max-width:400px){main li bdi,main p bdi{white-space:normal!important;overflow-wrap:anywhere}}
 </style>
+<style id="v13">
+/* v13: קישורים משפטיים בתחתית */
+.foot .base{flex-wrap:wrap;align-items:center;gap:8px 28px}
+.foot .legal{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot .legal a{text-decoration:none}
+.foot .legal a:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.foot .base{flex-direction:column;align-items:flex-start}}
+/* v13: כפתור WhatsApp בטלפון: הטקסט מוסתר מהעין ולא מקורא המסך */
+.dock-go{position:relative}
+@media (max-width:420px){.dock-go span{display:inline!important;position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}}
+/* v13: בלוקי קוד שגוללים הצידה מקבלים פוקוס מהמקלדת */
+pre[tabindex]:focus-visible{outline:2px solid #E8551E;outline-offset:3px}
+/* v13: קישורי התפריט העליון כהים מעט יותר, כדי שיעמדו בניגודיות גם כשהכותרת השקופה עוברת מעל רקע כהה */
+.top .nav > a:not(.pill){color:#4A4A50}
+</style>
 </head>
 <body>
 
@@ -232,7 +245,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="top" id="top">
   <div class="in">
-    <a class="brand" href="../index.html" aria-label="בוטיק, לדף הראשי"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#E8551E"/><rect x="4" y="4" width="32" height="32" rx="5" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 2.4" opacity=".9"/><text x="20" y="29" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="24" fill="#fff">ב</text></svg>בוטיק</a>
+    <a class="brand" href="../index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#E8551E"/><rect x="4" y="4" width="32" height="32" rx="5" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 2.4" opacity=".9"/><text x="20" y="29" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="24" fill="#fff">ב</text></svg>בוטיק</a>
     <nav class="nav" aria-label="ניווט ראשי">
       <a href="../index.html#services">מה אני עושה</a>
       <a href="../index.html#process">איך זה עובד</a>
@@ -271,7 +284,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
 
   <h2 id="plan">מתחילים כאן: מה חסר, ומה התוכנית</h2>
   <p>הפרומפט הזה מבקש מקלוד לבדוק מה חסר במחשב ולהציג תוכנית. מריצים אותו בתיקייה החדשה, עדיף במצב <bdi>Plan</bdi>: שם קלוד מציע תוכנית בלי לערוך את הקוד. מחליפים את מה שבסוגריים המרובעים.</p>
-  <div class="block"><div class="block-head"><span>פרומפט 0: בדיקה ותכנון</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">אני רוצה לבנות [סוג האפליקציה]. אני לא מתכנת/ת.
+  <div class="block"><div class="block-head"><span>פרומפט 0: בדיקה ותכנון</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">אני רוצה לבנות [סוג האפליקציה]. אני לא מתכנת/ת.
 מי ישתמש בה: [מי]. מה חייב לעבוד: [שתיים או שלוש פעולות]. מה צריך להישמר: [איזה מידע].
 האפליקציה בעברית, מימין לשמאל.
 לפני שאתה בונה:
@@ -288,7 +301,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
   </ol>
   <h3><bdi>git</bdi> בתיקייה של הפרויקט</h3>
   <p>אחרי שהותקן מה שהיה חסר, יוצאים ממצב <bdi>Plan</bdi>. חלק מהבדיקות של <bdi>security-guidance</bdi> עובדות רק במאגר <bdi>git</bdi>. מומלץ גם ליצור קומיט ראשון, כלומר נקודת שמירה, לפני שמתחילים לבנות. אפשר לבקש את זה מקלוד:</p>
-  <div class="block"><div class="block-head"><span>הכנת התיקייה</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תבדוק אם התיקייה של הפרויקט היא מאגר git עם לפחות קומיט אחד.
+  <div class="block"><div class="block-head"><span>הכנת התיקייה</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">תבדוק אם התיקייה של הפרויקט היא מאגר git עם לפחות קומיט אחד.
 אם לא, תריץ git init ותיצור קומיט ראשון ריק. אם git מבקש שם ומייל, תשאל אותי.
 אל תשנה שום דבר אחר.</pre></div>
 
@@ -311,15 +324,15 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
   <details class="full" id="terminal">
     <summary>מעדיפים טרמינל? הנה הפקודות</summary>
     <p>פותחים את קלוד קוד בתיקייה של הפרויקט ומדביקים פקודה אחת בכל פעם. נפתח מסך עם פרטי התוסף, ושם בוחרים היקף. <bdi>local</bdi> מופיע כ-<bdi>in this repo only</bdi>.</p>
-    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">/plugin install frontend-design@claude-plugins-official</pre></div>
-    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">/plugin install supabase@claude-plugins-official</pre></div>
-    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">/plugin install playwright@claude-plugins-official</pre></div>
-    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">/plugin install security-guidance@claude-plugins-official</pre></div>
-    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">/plugin install vercel@claude-plugins-official</pre></div>
+    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd">/plugin install frontend-design@claude-plugins-official</pre></div>
+    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd">/plugin install supabase@claude-plugins-official</pre></div>
+    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd">/plugin install playwright@claude-plugins-official</pre></div>
+    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd">/plugin install security-guidance@claude-plugins-official</pre></div>
+    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd">/plugin install vercel@claude-plugins-official</pre></div>
     <p>אם מופיעה בקשה לטעון מחדש:</p>
-    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">/reload-plugins</pre></div>
+    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd">/reload-plugins</pre></div>
     <p>אם כתוב שהשוק לא נמצא, מוסיפים אותו ומנסים שוב:</p>
-    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">/plugin marketplace add anthropics/claude-plugins-official</pre></div>
+    <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd">/plugin marketplace add anthropics/claude-plugins-official</pre></div>
   </details>
 
   <h2 id="steps">חמשת הדברים</h2>
@@ -327,14 +340,14 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
 
   <h3 id="part-1">1. עיצוב: <bdi>frontend-design</bdi></h3>
   <p><strong>סקיל.</strong> מכוון את קלוד לבחור סגנון, צבעים ופונטים, כדי שהמסך לא ייראה כמו כל מסך של <bdi>AI</bdi>. הוא מכוון, ולא מבטיח תוצאה. לפי התיעוד, קלוד משתמש בו לבד כשהוא בונה מסכים.</p>
-  <div class="block"><div class="block-head"><span>פרומפט 1: עיצוב</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תבנה רק את המסך הראשי של [סוג האפליקציה], עם פרטים מומצאים ובלי מסד נתונים.
+  <div class="block"><div class="block-head"><span>פרומפט 1: עיצוב</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">תבנה רק את המסך הראשי של [סוג האפליקציה], עם פרטים מומצאים ובלי מסד נתונים.
 תשתמש ב-frontend-design. האופי שאני רוצה: [שלוש מילים]. הצבעים: [צבעים, או "תציע לי"].
 בעברית, מימין לשמאל, ושיהיה נוח גם במסך קטן.
 בסוף תפעיל את האפליקציה במחשב שלי, תיתן לי את הכתובת המקומית שלה, ותחכה להערות שלי.</pre></div>
 
   <h3 id="part-2">2. זיכרון: <bdi>supabase</bdi></h3>
   <p><strong>חיבור.</strong> מסך יפה עוד לא שומר מידע. התוסף מחבר את קלוד לפרויקטים ולמסדי הנתונים שלכם ב-<bdi>Supabase</bdi>, ואת השמירה עצמה קלוד בונה באפליקציה. החיבור שבתוסף לא מוגבל לפרויקט אחד או לקריאה בלבד, ולכן עובדים על פרויקט הניסיון שפתחתם. גם הפרומפט מבקש מקלוד להישאר בו, אבל זו הנחיה ולא חסימה.</p>
-  <div class="block"><div class="block-head"><span>פרומפט 2: זיכרון</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">עכשיו [המידע שצריך להישמר] צריך להישמר ב-Supabase גם אחרי שמרעננים את הדף.
+  <div class="block"><div class="block-head"><span>פרומפט 2: זיכרון</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">עכשיו [המידע שצריך להישמר] צריך להישמר ב-Supabase גם אחרי שמרעננים את הדף.
 תעבוד רק על פרויקט הניסיון החדש: [שם הפרויקט], עם פרטים מומצאים. אל תקרא ואל תשנה פרויקטים אחרים.
 לפני שאתה יוצר או משנה משהו, תראה לי באיזה ארגון ובאיזה פרויקט מדובר, אילו טבלאות ייווצרו, ומי יוכל לקרוא, להוסיף, לשנות ולמחוק. תחכה לאישור שלי.
 אם יש מידע פרטי, כל משתמש רואה ומשנה רק את המידע שלו.
@@ -347,7 +360,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
     <li>הפרומפט מבקש מקלוד להישאר בכתובת המקומית, ולהשתמש רק בפעולות דפדפן רגילות, בלי <code>browser_run_code_unsafe</code>. הבקשה היא הנחיה לקלוד, ולא חסימה.</li>
     <li>כשקלוד מבקש אישור, קוראים מה הוא רוצה לעשות. את <code>browser_run_code_unsafe</code> לא מאשרים: הבדיקה הזאת לא צריכה אותו.</li>
   </ol>
-  <div class="block"><div class="block-head"><span>פרומפט 3: בדיקה בדפדפן</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">תשתמש ב-Playwright כדי לבדוק את [סוג האפליקציה] שרצה במחשב שלי, בכתובת [הכתובת המקומית, למשל http://localhost:3000].
+  <div class="block"><div class="block-head"><span>פרומפט 3: בדיקה בדפדפן</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">תשתמש ב-Playwright כדי לבדוק את [סוג האפליקציה] שרצה במחשב שלי, בכתובת [הכתובת המקומית, למשל http://localhost:3000].
 כללים לבדיקה:
 - תישאר רק בכתובת הזו. אם משהו מוביל לאתר אחר, תעצור ותגיד לי.
 - תשתמש רק בפרטים ובמשתמש מומצאים של פרויקט הניסיון. אל תתחבר לחשבון אמיתי, ואל תזין סיסמה אמיתית או פרטי תשלום.
@@ -359,7 +372,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
   <h3 id="part-4">4. אבטחה: <bdi>security-guidance</bdi></h3>
   <p><strong>תוסף.</strong> גם בקוד שעובד יכולות להיות פרצות. התוסף מחפש בעיות נפוצות בשינויים שקלוד עושה בקוד, ומחזיר לו אותן לתיקון. הוא עובד לבד, לא חוסם כתיבה, ויכול גם לפספס. הבדיקות שמשתמשות במודל שולחות אליו את השינויים ואת תוכן הקבצים הרלוונטיים, כברירת מחדל לאנתרופיק. הן רצות על <bdi>Opus</bdi> כברירת מחדל, ונספרות במכסה שלכם.</p>
   <p>הפרומפט לא מפעיל את התוסף. הוא מבקש מקלוד בדיקה נוספת, של כל התיקייה:</p>
-  <div class="block"><div class="block-head"><span>פרומפט 4: אבטחה</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">לפני שמעלים לאוויר, תבדוק את כל הקוד בתיקייה, ולא רק את השינוי האחרון:
+  <div class="block"><div class="block-head"><span>פרומפט 4: אבטחה</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">לפני שמעלים לאוויר, תבדוק את כל הקוד בתיקייה, ולא רק את השינוי האחרון:
 1. האם סיסמה או מפתח סודי כתובים בקוד או נשלחים לדפדפן?
 2. האם מישהו יכול לראות, לשנות או למחוק מידע שלא שלו, גם בלי להתחבר?
 3. האם הטפסים מטפלים נכון בטקסט לא צפוי ובערכים לא הגיוניים?
@@ -371,7 +384,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
   <p>בפרויקט חדש, ההעלאה הראשונה פותחת את הגרסה החיה (<bdi>production</bdi>). אחריה, ברירת המחדל היא תצוגה מקדימה. לכן מעלים כאן רק את אפליקציית הניסיון, עם נתונים מומצאים.</p>
   <p>לחבר שולחים את ה-<bdi>production domain</bdi>, הכתובת של הגרסה החיה. הקישור שפקודת ההעלאה מחזירה שייך רק לאותה העלאה, והגישה אליו יכולה להיות מוגבלת. לפי התיעוד, ההגדרה <bdi>Standard Protection</bdi> מגבילה את כל הכתובות חוץ מ-<bdi>production domains</bdi>, ו-<bdi>All Deployments</bdi> מגבילה גם אותן. לכן הפרומפט מבקש מקלוד למצוא את הכתובת בפרטי הפרויקט, ואתם בודקים אותה בחלון פרטי לפני ששולחים.</p>
   <p>עולים גם קבצים שלא נשמרו ב-<bdi>git</bdi>, והכללים של <code>.gitignore</code> לא חלים. מה שלא עולה הוא מה שרשום ב-<code>.vercelignore</code> או ברשימת ברירת המחדל של הכלי. הפרומפט מבקש מקלוד להראות אילו קבצים יעלו לפני ההעלאה, ולבדוק שאין בהם סיסמאות:</p>
-  <div class="block"><div class="block-head"><span>פרומפט 5: העלאה לאוויר</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">אני רוצה להעלות ל-Vercel את גרסת הניסיון של [סוג האפליקציה], עם פרטים מומצאים בלבד, כדי שחבר יוכל לפתוח אותה בקישור.
+  <div class="block"><div class="block-head"><span>פרומפט 5: העלאה לאוויר</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">אני רוצה להעלות ל-Vercel את גרסת הניסיון של [סוג האפליקציה], עם פרטים מומצאים בלבד, כדי שחבר יוכל לפתוח אותה בקישור.
 אני יודע/ת שבפרויקט חדש ההעלאה הראשונה עולה ישר לגרסה החיה (production). אל תעלה כלום לפני שאאשר.
 קודם תראה לי:
 1. רשימה של כל הקבצים שיעלו, כולל קבצים שלא נשמרו ב-git וקבצים שמופיעים ב-.gitignore. תוודא שאין בהם סיסמאות, מפתחות או פרטים של אנשים אמיתיים, ואל תציג את הסוד עצמו.
@@ -450,7 +463,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
       <div><h4>באתר</h4><ul><li><a href="../index.html#me">מי אני</a></li><li><a href="../index.html#services">מה אני עושה</a></li><li><a href="../index.html#process">איך זה עובד</a></li></ul></div>
       <div><h4>עוד</h4><ul><li><a href="../index.html#guides">כל המדריכים</a></li><li><a href="https://www.instagram.com/botik.agent/" rel="noopener">אינסטגרם ↗</a></li></ul></div>
     </div>
-    <div class="base"><span>בוטיק · 2026</span><a href="#main">לראש הדף ↑</a></div>
+    <div class="base"><span>בוטיק · 2026</span><nav class="legal" aria-label="מידע משפטי"><a href="../accessibility.html">הצהרת נגישות</a><a href="../privacy.html">מדיניות פרטיות</a><a href="../terms.html">תנאי שימוש</a></nav><a href="#main">לראש הדף ↑</a></div>
   </div>
 </footer>
 

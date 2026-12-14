@@ -6,9 +6,7 @@
 <title>צוות סוכנים בקלוד קוד: כמה עובדים על אותה משימה במקביל | בוטיק</title>
 <meta name="description" content="איך מפעילים צוות סוכנים בקלוד קוד, שבו כמה סוכנים עובדים על אותה משימה במקביל: הפעלה בשלושה צעדים, חמש בקשות מוכנות לצוות לפי משימה עסקית, ושלושה כללים לחיסכון בטוקנים.">
 <meta name="theme-color" content="#F7F7F8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=Cousine&family=Heebo:wght@800&display=swap" rel="stylesheet">
+<link href="../fonts/fonts.css" rel="stylesheet">
 <style>
 /* ===== מדריכים, גרסה 12: אותה שפה של הדף הראשי (גרסה 11) ===== */
 :root{
@@ -230,6 +228,21 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
 .models tr.rec{box-shadow:none!important}
 @media (max-width:400px){main li bdi,main p bdi{white-space:normal!important;overflow-wrap:anywhere}}
 </style>
+<style id="v13">
+/* v13: קישורים משפטיים בתחתית */
+.foot .base{flex-wrap:wrap;align-items:center;gap:8px 28px}
+.foot .legal{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot .legal a{text-decoration:none}
+.foot .legal a:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.foot .base{flex-direction:column;align-items:flex-start}}
+/* v13: כפתור WhatsApp בטלפון: הטקסט מוסתר מהעין ולא מקורא המסך */
+.dock-go{position:relative}
+@media (max-width:420px){.dock-go span{display:inline!important;position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}}
+/* v13: בלוקי קוד שגוללים הצידה מקבלים פוקוס מהמקלדת */
+pre[tabindex]:focus-visible{outline:2px solid #E8551E;outline-offset:3px}
+/* v13: קישורי התפריט העליון כהים מעט יותר, כדי שיעמדו בניגודיות גם כשהכותרת השקופה עוברת מעל רקע כהה */
+.top .nav > a:not(.pill){color:#4A4A50}
+</style>
 </head>
 <body>
 
@@ -237,7 +250,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="top" id="top">
   <div class="in">
-    <a class="brand" href="../index.html" aria-label="בוטיק, לדף הראשי"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#E8551E"/><rect x="4" y="4" width="32" height="32" rx="5" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 2.4" opacity=".9"/><text x="20" y="29" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="24" fill="#fff">ב</text></svg>בוטיק</a>
+    <a class="brand" href="../index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#E8551E"/><rect x="4" y="4" width="32" height="32" rx="5" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 2.4" opacity=".9"/><text x="20" y="29" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="24" fill="#fff">ב</text></svg>בוטיק</a>
     <nav class="nav" aria-label="ניווט ראשי">
       <a href="../index.html#services">מה אני עושה</a>
       <a href="../index.html#process">איך זה עובד</a>
@@ -274,14 +287,14 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
     <li>חשבון <bdi>Pro</bdi>, <bdi>Max</bdi>, <bdi>Ultra</bdi>, <bdi>Team</bdi>, <bdi>Enterprise</bdi> או <bdi>Console</bdi>. התוכנית <bdi>Free</bdi> של <bdi>claude.ai</bdi> לא כוללת את קלוד קוד.</li>
     <li>קלוד קוד מותקן. ההתקנה הרשמית היא שורה אחת בטרמינל.</li>
   </ul>
-  <div class="block"><div class="block-head"><span>התקנה במק או בלינוקס</span><button class="copy" type="button">העתקה</button></div><pre class="prompt" dir="ltr" style="direction:ltr;text-align:left">curl -fsSL https://claude.ai/install.sh | bash</pre></div>
-  <div class="block"><div class="block-head"><span>התקנה בווינדוס, בחלון PowerShell</span><button class="copy" type="button">העתקה</button></div><pre class="prompt" dir="ltr" style="direction:ltr;text-align:left">irm https://claude.ai/install.ps1 | iex</pre></div>
+  <div class="block"><div class="block-head"><span>התקנה במק או בלינוקס</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt" dir="ltr" style="direction:ltr;text-align:left">curl -fsSL https://claude.ai/install.sh | bash</pre></div>
+  <div class="block"><div class="block-head"><span>התקנה בווינדוס, בחלון PowerShell</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt" dir="ltr" style="direction:ltr;text-align:left">irm https://claude.ai/install.ps1 | iex</pre></div>
 
   <h2 id="on">הפעלה בשלושה צעדים</h2>
   <ol>
     <li>מוסיפים לקובץ ההגדרות של קלוד קוד, <bdi dir="ltr">~/.claude/settings.json</bdi>, את ההגדרה שמדליקה את הצוותים. אם הקובץ לא קיים, יוצרים אותו עם הבלוק הזה כמו שהוא. אם כבר יש בו תוכן, לא מחליפים אותו, ומוסיפים רק את הרשומה <bdi>env</bdi> בתוך הסוגריים המסולסלים הקיימים, עם פסיק בינה לבין הרשומה שלפניה.</li>
   </ol>
-  <div class="block"><div class="block-head"><span>מוסיפים לקובץ settings.json</span><button class="copy" type="button">העתקה</button></div><pre class="prompt" dir="ltr" style="direction:ltr;text-align:left;white-space:pre;overflow-x:auto">{
+  <div class="block"><div class="block-head"><span>מוסיפים לקובץ settings.json</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt" dir="ltr" style="direction:ltr;text-align:left;white-space:pre;overflow-x:auto">{
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
   }
@@ -289,18 +302,18 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
   <ol start="2">
     <li>פותחים טרמינל בתיקייה של המשימה, זו שבה נמצאים החומרים, ומפעילים את קלוד קוד.</li>
   </ol>
-  <div class="block"><div class="block-head"><span>בטרמינל</span><button class="copy" type="button">העתקה</button></div><pre class="prompt" dir="ltr" style="direction:ltr;text-align:left">claude</pre></div>
+  <div class="block"><div class="block-head"><span>בטרמינל</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt" dir="ltr" style="direction:ltr;text-align:left">claude</pre></div>
   <ol start="3">
     <li>מבקשים צוות במילים: מה המשימה, כמה חברי צוות ומה כל אחד עושה. חמש בקשות מוכנות נמצאות מתחת. אם קלוד הפעיל סוכני משנה במקום צוות, מבקשים שוב ואומרים במפורש <bdi>agent&nbsp;team</bdi>.</li>
   </ol>
   <p>דרך אחרת, במק או בלינוקס, בלי לגעת בקובץ: מפעילים את קלוד קוד עם המשתנה באותה שורה. ככה הצוותים דלוקים רק בסשן הזה.</p>
-  <div class="block"><div class="block-head"><span>בטרמינל, לסשן אחד</span><button class="copy" type="button">העתקה</button></div><pre class="prompt" dir="ltr" style="direction:ltr;text-align:left;white-space:pre;overflow-x:auto">CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 claude</pre></div>
+  <div class="block"><div class="block-head"><span>בטרמינל, לסשן אחד</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt" dir="ltr" style="direction:ltr;text-align:left;white-space:pre;overflow-x:auto">CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 claude</pre></div>
 
   <h2 id="requests">חמש בקשות מוכנות לצוות</h2>
   <p>כל בקשה בנויה לפי הדוגמאות בדף הרשמי: כמה חברי צוות, מה כל אחד עושה, <bdi>Sonnet</bdi> לכל אחד, אף פעם לא שניים על אותו קובץ, וסגירה של הצוות בסוף. מדביקים בקלוד קוד, ומחליפים את מה שבסוגריים המרובעים. הדף ממליץ להתחיל במשימות עם גבולות ברורים שלא דורשות כתיבת קוד, ואלה משימות כאלה.</p>
 
   <h3>מחקר מתחרים</h3>
-  <div class="block"><div class="block-head"><span>מדביקים בקלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="prompt" dir="ltr" style="direction:ltr;text-align:left">Create an agent team to research my competitors. My business: [what you do and where].
+  <div class="block"><div class="block-head"><span>מדביקים בקלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt" dir="ltr" style="direction:ltr;text-align:left">Create an agent team to research my competitors. My business: [what you do and where].
 
 Spawn 4 teammates. Use Sonnet for each teammate.
 - Three researchers, one for each competitor: [competitor 1], [competitor 2], [competitor 3]. Each one checks the competitor's website, services, prices, reviews and the way they talk to customers, and saves notes to their own file: competitor-1.md, competitor-2.md, competitor-3.md.
@@ -310,7 +323,7 @@ Have the researchers message each other when one finds something the others shou
   <p class="note">בעברית: ״הקם צוות סוכנים לחקור את המתחרים שלי. העסק שלי: [מה אתם עושים ואיפה]. הקם 4 חברי צוות, <bdi>Sonnet</bdi> לכל אחד. שלושה חוקרים, אחד לכל מתחרה. כל אחד בודק את האתר, השירותים, המחירים, הביקורות והדרך שבה המתחרה מדבר עם לקוחות, ושומר הערות בקובץ משלו. אנליסט מחכה לשלושת החוקרים ובונה טבלת השוואה אחת, עם שלושה דברים שהעסק שלי יכול לעשות טוב יותר. החוקרים כותבים זה לזה כשאחד מוצא משהו שגם האחרים צריכים לבדוק. חכה שחברי הצוות יסיימו לפני הסיכום. כתוב את הטבלה והסיכום בעברית. כשהעבודה נגמרת, סגור את חברי הצוות.״</p>
 
   <h3>הצעת מחיר ללקוח</h3>
-  <div class="block"><div class="block-head"><span>מדביקים בקלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="prompt" dir="ltr" style="direction:ltr;text-align:left">Create an agent team to prepare a price quote. The client's request is in [file name]. My prices are in [file name].
+  <div class="block"><div class="block-head"><span>מדביקים בקלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt" dir="ltr" style="direction:ltr;text-align:left">Create an agent team to prepare a price quote. The client's request is in [file name]. My prices are in [file name].
 
 Spawn 4 teammates. Use Sonnet for each teammate.
 - A researcher lists every requirement in the client's request, in requirements.md.
@@ -322,7 +335,7 @@ Only the writer edits quote.md. Finish when the numbers checker and the client r
   <p class="note">בעברית: ״הקם צוות סוכנים להכין הצעת מחיר. הבקשה של הלקוח ב-[שם הקובץ], והמחירים שלי ב-[שם הקובץ]. הקם 4 חברי צוות, <bdi>Sonnet</bdi> לכל אחד. חוקר שמפרט כל דרישה בבקשה. כותב שכותב את ההצעה מהרשימה ומהמחירים שלי. בודק מספרים שבודק כל מספר, סכום ותאריך, ושולח תיקונים לכותב. קורא בעיני הלקוח, ששולח לכותב כל מה שלא ברור או חסר. רק הכותב עורך את ההצעה. מסיימים כשלבודק ולקורא אין עוד הערות. כתוב את ההצעה בעברית. כשהעבודה נגמרת, סגור את חברי הצוות.״</p>
 
   <h3>קמפיין למבצע</h3>
-  <div class="block"><div class="block-head"><span>מדביקים בקלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="prompt" dir="ltr" style="direction:ltr;text-align:left">Create an agent team for a campaign. The offer: [what, price, until when, for whom].
+  <div class="block"><div class="block-head"><span>מדביקים בקלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt" dir="ltr" style="direction:ltr;text-align:left">Create an agent team for a campaign. The offer: [what, price, until when, for whom].
 
 Spawn 4 teammates. Use Sonnet for each teammate.
 - One writes a social media ad, in ad.md.
@@ -334,7 +347,7 @@ Finish when the reviewer approves all three. Write everything in Hebrew. When th
   <p class="note">בעברית: ״הקם צוות סוכנים לקמפיין. המבצע: [מה, מחיר, עד מתי, למי]. הקם 4 חברי צוות, <bdi>Sonnet</bdi> לכל אחד. אחד כותב מודעה לרשתות. אחד כותב טקסט לדף נחיתה. אחד כותב הודעת ווטסאפ ללקוחות קיימים. סוקר קורא את שלושתם ובודק שהמבצע, המחיר, התאריכים והטון מתאימים, ושולח תיקונים ישירות לכל כותב. מסיימים כשהסוקר מאשר את שלושתם. כתוב הכול בעברית. כשהעבודה נגמרת, סגור את חברי הצוות.״</p>
 
   <h3>בדיקת אתר בעיני לקוחות</h3>
-  <div class="block"><div class="block-head"><span>מדביקים בקלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="prompt" dir="ltr" style="direction:ltr;text-align:left">Create an agent team to review my website as customers: [website address].
+  <div class="block"><div class="block-head"><span>מדביקים בקלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt" dir="ltr" style="direction:ltr;text-align:left">Create an agent team to review my website as customers: [website address].
 
 Spawn 3 teammates. Use Sonnet for each teammate. Each one plays a different customer: [customer 1], [customer 2], [customer 3].
 Each one reads the site's pages as that customer, looking for what they need in order to [book / order / call], and lists every place where a customer could get stuck: missing information, an unclear price, no clear next step. Don't fill in or submit any form. Each one saves their notes to their own file.
@@ -343,7 +356,7 @@ Then have them compare notes. Write one list of fixes in Hebrew in fixes.md, the
   <p class="note">בעברית: ״הקם צוות סוכנים שיבדוק את האתר שלי בעיני לקוחות: [כתובת האתר]. הקם 3 חברי צוות, <bdi>Sonnet</bdi> לכל אחד. כל אחד משחק לקוח אחר. כל אחד קורא את דפי האתר כמו הלקוח הזה, מחפש את מה שהוא צריך כדי [לקבוע תור, להזמין, להתקשר], ורושם כל מקום שבו לקוח עלול להיתקע: מידע חסר, מחיר לא ברור, אין צעד הבא ברור. לא ממלאים ולא שולחים שום טופס. כל אחד שומר הערות בקובץ משלו. אחר כך הם משווים הערות. כתוב רשימת תיקונים אחת בעברית, החשוב ביותר קודם. כשהעבודה נגמרת, סגור את חברי הצוות.״</p>
 
   <h3>החלטה קשה</h3>
-  <div class="block"><div class="block-head"><span>מדביקים בקלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre class="prompt" dir="ltr" style="direction:ltr;text-align:left">Create an agent team to help me decide: [the decision]. The facts: [numbers, deadlines, limits].
+  <div class="block"><div class="block-head"><span>מדביקים בקלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt" dir="ltr" style="direction:ltr;text-align:left">Create an agent team to help me decide: [the decision]. The facts: [numbers, deadlines, limits].
 
 Spawn 4 teammates. Use Sonnet for each teammate.
 - Three advocates, one for each option: [option A], [option B], [option C]. Each one builds the strongest case for their option.
@@ -361,13 +374,13 @@ Write the recommendation in Hebrew. When the work is done, shut down the teammat
     <li><bdi>Ctrl+T</bdi> מציג ומסתיר את רשימת המשימות.</li>
     <li>כדי לסגור חבר צוות בצורה מסודרת, מבקשים מהמוביל לפי השם שלו. חבר הצוות מסיים את הצעד שהוא באמצע ויוצא.</li>
   </ul>
-  <div class="block"><div class="block-head"><span>סגירה של חבר צוות</span><button class="copy" type="button">העתקה</button></div><pre class="prompt" dir="ltr" style="direction:ltr;text-align:left">Ask the researcher teammate to shut down</pre></div>
+  <div class="block"><div class="block-head"><span>סגירה של חבר צוות</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt" dir="ltr" style="direction:ltr;text-align:left">Ask the researcher teammate to shut down</pre></div>
 
   <details class="full" style="margin-top:16px">
     <summary>כל חבר צוות בחלון משלו</summary>
     <p>בברירת המחדל כל חברי הצוות רצים בתוך הטרמינל הראשי, וזה עובד בכל טרמינל. כדי שכל אחד יקבל חלון משלו, צריך <bdi>tmux</bdi>, או <bdi>iTerm2</bdi> עם <bdi>it2&nbsp;CLI</bdi> והגדרה דלוקה של <bdi>Enable&nbsp;Python&nbsp;API</bdi>, ב-&#8288;<bdi dir="ltr">Settings&nbsp;&gt;&nbsp;General&nbsp;&gt;&nbsp;Magic</bdi>.</p>
     <p>אחר כך מוסיפים ל-&#8288;<bdi dir="ltr">~/.claude/settings.json</bdi> את הרשומה הזאת, בתוך הסוגריים המסולסלים ועם פסיק בינה לבין הרשומה שלפניה. עם <bdi>auto</bdi>, בתוך <bdi>tmux</bdi> או <bdi>iTerm2</bdi> כל חבר צוות נפתח בחלון משלו, ובטרמינל אחר כולם רצים בתוך הטרמינל הראשי.</p>
-    <div class="block"><div class="block-head"><span>מוסיפים לקובץ settings.json</span><button class="copy" type="button">העתקה</button></div><pre class="prompt" dir="ltr" style="direction:ltr;text-align:left">"teammateMode": "auto"</pre></div>
+    <div class="block"><div class="block-head"><span>מוסיפים לקובץ settings.json</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt" dir="ltr" style="direction:ltr;text-align:left">"teammateMode": "auto"</pre></div>
   </details>
 
   <h2 id="save">שלושה כללים לחיסכון בטוקנים</h2>
@@ -419,7 +432,7 @@ Write the recommendation in Hebrew. When the work is done, shut down the teammat
       <div><h4>באתר</h4><ul><li><a href="../index.html#me">מי אני</a></li><li><a href="../index.html#services">מה אני עושה</a></li><li><a href="../index.html#process">איך זה עובד</a></li></ul></div>
       <div><h4>עוד</h4><ul><li><a href="../index.html#guides">כל המדריכים</a></li><li><a href="https://www.instagram.com/botik.agent/" rel="noopener">אינסטגרם ↗</a></li></ul></div>
     </div>
-    <div class="base"><span>בוטיק · 2026</span><a href="#main">לראש הדף ↑</a></div>
+    <div class="base"><span>בוטיק · 2026</span><nav class="legal" aria-label="מידע משפטי"><a href="../accessibility.html">הצהרת נגישות</a><a href="../privacy.html">מדיניות פרטיות</a><a href="../terms.html">תנאי שימוש</a></nav><a href="#main">לראש הדף ↑</a></div>
   </div>
 </footer>
 

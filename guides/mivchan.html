@@ -6,9 +6,7 @@
 <title>קלוד כבוחן למבחנים | בוטיק</title>
 <meta name="description" content="5 פרומפטים מוכנים ללמידה, כולל אחד שהופך את קלוד לבוחן, והמורה החינמי של Jane Street שלא נותן תשובות אלא שואל עד שמגיעים אליהן.">
 <meta name="theme-color" content="#F7F7F8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&family=Cousine&family=Heebo:wght@800&display=swap" rel="stylesheet">
+<link href="../fonts/fonts.css" rel="stylesheet">
 <style>
 /* ===== מדריכים, גרסה 12: אותה שפה של הדף הראשי (גרסה 11) ===== */
 :root{
@@ -230,13 +228,28 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
 .models tr.rec{box-shadow:none!important}
 @media (max-width:400px){main li bdi,main p bdi{white-space:normal!important;overflow-wrap:anywhere}}
 </style>
+<style id="v13">
+/* v13: קישורים משפטיים בתחתית */
+.foot .base{flex-wrap:wrap;align-items:center;gap:8px 28px}
+.foot .legal{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot .legal a{text-decoration:none}
+.foot .legal a:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){.foot .base{flex-direction:column;align-items:flex-start}}
+/* v13: כפתור WhatsApp בטלפון: הטקסט מוסתר מהעין ולא מקורא המסך */
+.dock-go{position:relative}
+@media (max-width:420px){.dock-go span{display:inline!important;position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}}
+/* v13: בלוקי קוד שגוללים הצידה מקבלים פוקוס מהמקלדת */
+pre[tabindex]:focus-visible{outline:2px solid #E8551E;outline-offset:3px}
+/* v13: קישורי התפריט העליון כהים מעט יותר, כדי שיעמדו בניגודיות גם כשהכותרת השקופה עוברת מעל רקע כהה */
+.top .nav > a:not(.pill){color:#4A4A50}
+</style>
 </head>
 <body>
 
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="top" id="top">
   <div class="in">
-    <a class="brand" href="../index.html" aria-label="בוטיק, לדף הראשי"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#E8551E"/><rect x="4" y="4" width="32" height="32" rx="5" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 2.4" opacity=".9"/><text x="20" y="29" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="24" fill="#fff">ב</text></svg>בוטיק</a>
+    <a class="brand" href="../index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#E8551E"/><rect x="4" y="4" width="32" height="32" rx="5" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="3 2.4" opacity=".9"/><text x="20" y="29" text-anchor="middle" font-family="Heebo" font-weight="800" font-size="24" fill="#fff">ב</text></svg>בוטיק</a>
     <nav class="nav" aria-label="ניווט ראשי">
       <a href="../index.html#services">מה אני עושה</a>
       <a href="../index.html#process">איך זה עובד</a>
@@ -269,7 +282,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
 
   <h2>פרומפט 1: קלוד בוחן אתכם</h2>
   <p>פותחים שיחה חדשה, מצרפים את הסיכום, מדביקים את זה ומחליפים את מה שבסוגריים.</p>
-  <div class="block"><div class="block-head"><span>בוחן על החומר</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">אני לומד/ת למבחן ב[שם הקורס]. צירפתי את הסיכום שלי.
+  <div class="block"><div class="block-head"><span>בוחן על החומר</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">אני לומד/ת למבחן ב[שם הקורס]. צירפתי את הסיכום שלי.
 תבחן אותי על החומר הזה, שאלה אחת בכל פעם.
 אחרי כל שאלה תעצור ותחכה לתשובה שלי. אל תגלה את התשובה הנכונה.
 אם טעיתי, אל תתקן אותי מיד: תשאל שאלה קטנה יותר שתעזור לי למצוא את הטעות בעצמי.
@@ -280,24 +293,24 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
   <h2 id="prompts">ועוד 4 פרומפטים ללמידה</h2>
   <p>כל אחד בשיחה חדשה, עם הסיכום מצורף.</p>
   <h3>2. כרטיסיות</h3>
-  <div class="block"><div class="block-head"><span>כרטיסיות לשינון</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">מתוך הסיכום שצירפתי, תכין 20 כרטיסיות לשינון: שאלה קצרה בצד אחד, ותשובה קצרה בצד השני.
+  <div class="block"><div class="block-head"><span>כרטיסיות לשינון</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">מתוך הסיכום שצירפתי, תכין 20 כרטיסיות לשינון: שאלה קצרה בצד אחד, ותשובה קצרה בצד השני.
 תתמקד במושגים, בהגדרות ובנוסחאות שהכי סביר שיופיעו במבחן.
 תציג אותן כטבלה עם שתי עמודות: "שאלה" ו"תשובה".
 אחר כך תשאל אותי אותן אחת אחת, בלי להראות את התשובה, עד שאענה.</pre></div>
   <h3>3. תסביר לי כמו לילד</h3>
-  <div class="block"><div class="block-head"><span>מושג שלא הבנתי</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">אני לא מבין/ה את [המושג] מהסיכום שצירפתי.
+  <div class="block"><div class="block-head"><span>מושג שלא הבנתי</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">אני לא מבין/ה את [המושג] מהסיכום שצירפתי.
 תסביר לי אותו כאילו אני בן/בת 12: בלי מונחים מקצועיים, עם דוגמה אחת מהחיים.
 אחר כך תשאל אותי שאלה אחת כדי לבדוק שהבנתי, ותחכה לתשובה.
 רק אחרי שאענה נכון, תחזור לשפה המקצועית ותראה לי איך זה נראה בחומר של הקורס.</pre></div>
   <h3>4. מבחן עבר</h3>
   <p>מצרפים מבחן עבר בלי הפתרונות. אם הוא סרוק, מצלמים ברור.</p>
-  <div class="block"><div class="block-head"><span>מבחן חדש מתוך מבחן עבר</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">צירפתי מבחן עבר מהקורס (בלי הפתרונות).
+  <div class="block"><div class="block-head"><span>מבחן חדש מתוך מבחן עבר</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">צירפתי מבחן עבר מהקורס (בלי הפתרונות).
 1. תגיד לי אילו נושאים חוזרים הכי הרבה, ומה סוג השאלות בכל נושא.
 2. תכתוב לי מבחן חדש באותו מבנה ובאותה רמת קושי, עם שאלות אחרות.
 3. אל תראה פתרונות. אני אפתור ואשלח לך את התשובות שלי, ואז תבדוק ותסביר איפה טעיתי.</pre></div>
   <h3>5. תוכנית לימוד עד המבחן</h3>
   <p>מצרפים את רשימת הנושאים או את הסילבוס.</p>
-  <div class="block"><div class="block-head"><span>תוכנית יומית</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">המבחן שלי ב[קורס] בתאריך [___]. היום [___].
+  <div class="block"><div class="block-head"><span>תוכנית יומית</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">המבחן שלי ב[קורס] בתאריך [___]. היום [___].
 אני יכול/ה ללמוד בערך [___] שעות ביום, ולא בימים [___].
 צירפתי את רשימת הנושאים (או הסילבוס).
 תבנה לי תוכנית יומית עד המבחן: מה ללמוד בכל יום, מתי לחזור על נושאים קודמים, ומתי לפתור מבחנים.
@@ -319,7 +332,7 @@ ol.steps>li{background:none!important;border:0!important;border-top:1px solid va
   <ol>
     <li><strong>מעתיקים את כל הטקסט של המורה.</strong>
       <p class="credit">זכויות: <bdi dir="ltr">Copyright (c) 2026 Jane Street Group, LLC</bdi>. רישיון <bdi>MIT</bdi>. המקור: <a class="ltr" href="https://github.com/janestreet/agent_skills" target="_blank" rel="noopener">github.com/janestreet/agent_skills</a>, קומיט <code>469868f</code>.</p>
-      <div class="block skill"><div class="block-head"><span>המורה, הטקסט להדבקה</span><button class="copy" type="button">העתקה</button></div><pre class="skill" dir="ltr"># Socratic Tutor
+      <div class="block skill"><div class="block-head"><span>המורה, הטקסט להדבקה</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="skill" dir="ltr"># Socratic Tutor
 
 Act as a personal tutor that takes the user from their current level to genuine
 mastery of a topic using the maieutic (Socratic) method: teach primarily by asking
@@ -418,7 +431,7 @@ back to the loop.
   left off</pre></div>
       <details class="license">
         <summary>רישיון <bdi>MIT</bdi> המלא</summary>
-        <pre dir="ltr">The MIT License
+        <pre tabindex="0" dir="ltr">The MIT License
 
 Copyright (c) 2026 Jane Street Group, LLC &lt;opensource-contacts@janestreet.com&gt;
 
@@ -442,7 +455,7 @@ SOFTWARE.</pre>
       </details></li>
     <li><strong>פותחים שיחה חדשה</strong> ומדביקים. אפשר לצרף לאותה הודעה את החומר של הקורס.</li>
     <li><strong>מיד אחרי הטקסט מוסיפים את זה,</strong> ומחליפים את מה שבסוגריים:
-      <div class="block"><div class="block-head"><span>אחרי הטקסט של המורה</span><button class="copy" type="button">העתקה</button></div><pre class="prompt">דבר איתי רק בעברית. כשאתה מציג את מפת הכישורים, תציג אותה בתוך בלוק קוד, עם שמות נושאים בעברית.
+      <div class="block"><div class="block-head"><span>אחרי הטקסט של המורה</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">דבר איתי רק בעברית. כשאתה מציג את מפת הכישורים, תציג אותה בתוך בלוק קוד, עם שמות נושאים בעברית.
 תלמד אותי [נושא]. המבחן שלי בעוד [זמן]. צירפתי את הסיכום שלי, תשתמש בו.</pre></div></li>
   </ol>
   <p class="note">למה בלוק קוד: המפה בנויה מפסים ורווחים. בטקסט רגיל מימין לשמאל העמודות עלולות לצאת עקומות. בבלוק קוד היא מוצגת משמאל לימין, בגופן שכל אות בו באותו רוחב.</p>
@@ -465,7 +478,7 @@ SOFTWARE.</pre>
 
   <h3>ב-<bdi>Claude Code</bdi></h3>
   <p>שם הוא סקיל רגיל: שומרים את הקובץ בתיקיית הסקילים, ואז כותבים <bdi>teach me</bdi> ואת הנושא.</p>
-  <div class="block"><div class="block-head"><span>טרמינל</span><button class="copy" type="button">העתקה</button></div><pre class="cmd">mkdir -p ~/.claude/skills/socratic-tutor
+  <div class="block"><div class="block-head"><span>טרמינל</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd">mkdir -p ~/.claude/skills/socratic-tutor
 curl -o ~/.claude/skills/socratic-tutor/SKILL.md https://raw.githubusercontent.com/janestreet/agent_skills/469868f4489cbdbe178c775a0af05bb6bef63689/socratic-tutor/SKILL.md</pre></div>
   <p class="note">הקישור נעול על אותה גרסה שמופיעה בדף.</p>
 
@@ -510,7 +523,7 @@ curl -o ~/.claude/skills/socratic-tutor/SKILL.md https://raw.githubusercontent.c
       <div><h4>באתר</h4><ul><li><a href="../index.html#me">מי אני</a></li><li><a href="../index.html#services">מה אני עושה</a></li><li><a href="../index.html#process">איך זה עובד</a></li></ul></div>
       <div><h4>עוד</h4><ul><li><a href="../index.html#guides">כל המדריכים</a></li><li><a href="https://www.instagram.com/botik.agent/" rel="noopener">אינסטגרם ↗</a></li></ul></div>
     </div>
-    <div class="base"><span>בוטיק · 2026</span><a href="#main">לראש הדף ↑</a></div>
+    <div class="base"><span>בוטיק · 2026</span><nav class="legal" aria-label="מידע משפטי"><a href="../accessibility.html">הצהרת נגישות</a><a href="../privacy.html">מדיניות פרטיות</a><a href="../terms.html">תנאי שימוש</a></nav><a href="#main">לראש הדף ↑</a></div>
   </div>
 </footer>
 
