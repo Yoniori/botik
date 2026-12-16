@@ -13,3 +13,6 @@
 !fonts/
 !fonts/*.woff2
 !fonts/fonts.css
+!skills/
+!skills/botik-autocad/
+!skills/botik-autocad/SKILL.md
