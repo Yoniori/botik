@@ -79,7 +79,7 @@
   again.addEventListener("click",play);
   const yes=$$(".nyes",night),say=$(".nsay",night);
   yes.forEach(b=>b.addEventListener("click",()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",(on?"אושר: ":"לאשר ולשלוח את ")+b.dataset.w);$("span",b).textContent=on?"אושר":b.dataset.t;const left=yes.filter(x=>x.getAttribute("aria-pressed")!=="true").length;
-    say.textContent=left===0?"זהו. שניהם אושרו, והסוכן שולח.":left===1?"נשאר אישור אחד.":"שני אישורים מחכים לכם.";$(".nleft",night).textContent=left?`${4-left} טופלו, ${left} לאישור`:"הכול טופל."}));
+    say.textContent=left===0?"זהו. שניהם אושרו, והסוכן שולח.":left===1?"נשאר אישור אחד.":"שני אישורים מחכים לכם.";$(".nleft",night).textContent=left===2?"2 משימות טופלו, 2 מחכות לאישור":left?"3 משימות טופלו, אחת מחכה לאישור":"כל המשימות טופלו."}));
 
   const talk=$(".talk"),lines=JSON.parse(talk.dataset.lines);let li=0;
   $(".doribtn").addEventListener("click",()=>{li=(li+1)%lines.length;talk.classList.remove("pop");void talk.offsetWidth;talk.textContent=lines[li];talk.classList.add("pop");D.redraw()});
