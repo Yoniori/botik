@@ -67,7 +67,7 @@
     if(g.m>8){go(Math.round(to));return}
     const i=D.pick(e.clientX,e.clientY);if(i<0)return;i===shown?open(D.works[i].url,"_blank","noopener"):go(near(i))});
   slot.addEventListener("pointercancel",()=>{if(drag)go(Math.round(to));drag=null});
-  $$(".wnav").forEach(b=>b.addEventListener("click",()=>{cap.n.setAttribute("aria-live","polite");go(Math.round(to)+ +b.dataset.d)}));
+  $$(".wnav").forEach(b=>{b.addEventListener("focus",()=>cap.n.setAttribute("aria-live","polite"));b.addEventListener("click",()=>go(Math.round(to)+ +b.dataset.d))});
   chips.forEach((c,i)=>c.addEventListener("focus",()=>{if(c.matches(":focus-visible"))go(near(i))}));
   label();
 
