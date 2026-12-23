@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>איזה מודל של Claude למה | בוטיק</title>
 <meta name="description" content="טבלה בעברית של ארבעת המודלים של Claude: תפקיד, מתי כן ומתי לא, ומחיר. ואיך מחליפים מודל בצ'אט ובקלוד קוד.">
+<meta property="og:title" content="איזה מודל של Claude למה">
+<meta property="og:description" content="טבלה בעברית של ארבעת המודלים של Claude: תפקיד, מתי כן ומתי לא, ומחיר. ואיך מחליפים מודל בצ'אט ובקלוד קוד.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://botikagent.com/guides/tokenim.html">
+<meta property="og:image" content="https://botikagent.com/img/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="בוטיק: AI שנתפר לעסק שלכם. כמו אצל חייט.">
+<meta property="og:site_name" content="בוטיק">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7f7f8">
 <link href="../fonts/fonts.css" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%228%22%20fill%3D%22%23E8551E%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%225%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20stroke-dasharray%3D%223%202.4%22/%3E%3Ctext%20x%3D%2220%22%20y%3D%2229%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-weight%3D%22800%22%20font-size%3D%2224%22%20fill%3D%22%23fff%22%3E%D7%91%3C/text%3E%3C/svg%3E">
@@ -51,7 +63,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <span class="kw" style="--n:6.0">טוקנים</span>
     <h1>איזה מודל של Claude למה</h1>
     <p>מתחילים ב-<bdi>Opus</bdi>, ועולים ל-<bdi>Fable</bdi> רק כשצריך. טבלה בעברית, והפקודות להעתקה.</p>
-    <span class="checked">נכתב לפי התיעוד הרשמי של <bdi>Anthropic</bdi>, שנקרא ב-25.11.2026. בסוף יש קישורים למקור.</span>
+    <span class="checked">נכתב לפי התיעוד הרשמי של <bdi>Anthropic</bdi>, שנקרא ב-24.12.2026. בסוף יש קישורים למקור.</span>
   </div>
 </div>
 
@@ -61,9 +73,9 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <ul>
       <li>להחלפת מודל בצ'אט: חשבון <bdi>Claude</bdi>. אילו מודלים מופיעים בבורר תלוי בתוכנית שלכם.</li>
       <li>לפקודות: <bdi>Claude Code</bdi> מותקן. <a href="hatkana.html">מדריך ההתקנה כאן</a>.</li>
-      <li>לטריק של היועץ (<code>/advisor</code>): גישה ל-<bdi>Fable</bdi>, וגרסה 2.1.321 ומעלה של <bdi>Claude Code</bdi>.</li>
+      <li>לטריק של היועץ (<code>/advisor</code>): גישה ל-<bdi>Fable</bdi>, וגרסה 2.1.354 ומעלה של <bdi>Claude Code</bdi>. הכלי הזה נסגר ב-5 בינואר 2027.</li>
     </ul>
-    <p class="warnline">⚠️ המחירים בדף הם מחירי <bdi>API</bdi>, כלומר תשלום לפי שימוש. במנוי זה מחושב אחרת: הכל נספר מול המגבלות של התוכנית.</p>
+    <p class="warnline">⚠️ המחירים בדף הם מחירי <bdi>API</bdi>, כלומר תשלום לפי שימוש. במנוי זה מחושב אחרת: השימוש נספר מול המגבלות של התוכנית, ובחלק מהתוכניות <bdi>Fable</bdi> רץ על קרדיטים.</p>
   </div>
   <h2>ארבעת המודלים, בטבלה אחת</h2>
   <p>הדף הרשמי של <bdi>Anthropic</bdi> ממליץ להתחיל ב-<bdi>Opus</bdi> לרוב העבודה, ולעלות ל-<bdi>Fable</bdi> רק כשהמשימה באמת דורשת.</p>
@@ -79,14 +91,14 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
           <td data-l="מחיר API"><span class="p">0.10$ / 0.50$</span><small>לפרומפט עד 100 אלף טוקנים. מעל זה: <span class="ltr">0.50$ / 2.50$</span></small></td>
         </tr>
         <tr>
-          <td class="m"><bdi>Sonnet 5.5</bdi><small>סונט</small></td>
+          <td class="m"><bdi>Sonnet 5.6</bdi><small>סונט</small></td>
           <td data-l="תפקיד">מהיר ומאוזן</td>
           <td data-l="מתי כן">משימה ברורה עם הנחיה מוכנה: מסמך, מצגת, גיליון מתוך הערות.</td>
-          <td data-l="מתי לא">כשצריך עוצמת חשיבה גבוהה. אז העלות מתקרבת ל-<bdi>Opus</bdi>, והמדריך הרשמי ממליץ לעבור אליו.</td>
+          <td data-l="מתי לא">כשצריך את עוצמות החשיבה הכי גבוהות. במדריך הרשמי, שנכתב על דור 5.5, כתוב שאז העלות מתקרבת ל-<bdi>Opus</bdi> ושכדאי לעבור אליו.</td>
           <td data-l="מחיר API"><span class="p">2$ / 10$</span></td>
         </tr>
         <tr class="rec">
-          <td class="m"><bdi>Opus 5.5</bdi><small>אופוס · נקודת ההתחלה</small></td>
+          <td class="m"><bdi>Opus 5.6</bdi><small>אופוס · נקודת ההתחלה</small></td>
           <td data-l="תפקיד">המודל לרוב העבודה</td>
           <td data-l="מתי כן">רוב העבודה שדורשת שיקול דעת: מחקר, ניתוח, מסמכים.</td>
           <td data-l="מתי לא">המשימות הכי קשות, כשגם בעוצמה גבוהה הוא לא מספיק. שם עולים ל-<bdi>Fable</bdi>.</td>
@@ -105,7 +117,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <p class="note">מחיר <bdi>API</bdi> לכל מיליון טוקנים, יחידות הטקסט שלפיהן נמדד השימוש. המספר הראשון הוא מה ששולחים (כניסה), והשני הוא מה שקלוד כותב (יציאה), בדולרים. במנוי זה מחושב אחרת.</p>
   <ul>
     <li><strong>פי 4:</strong> במחיר ה-<bdi>API</bdi>, <bdi>Fable</bdi> יקר פי 4 מ-<bdi>Sonnet</bdi>: 8 מול 2 דולר בכניסה, ו-40 מול 10 ביציאה. במנוי זה לא בהכרח כך.</li>
-    <li><bdi>Fable</bdi> לא כלול במגבלות של <bdi>Pro</bdi>, וגם לא ברישיונות הרגילים של <bdi>Team</bdi> ושל <bdi>Enterprise</bdi>. שם הוא רץ על קרדיטים. כך כתוב במדריך הרשמי מ-12.11.2026.</li>
+    <li><bdi>Fable</bdi> לא כלול במגבלות של <bdi>Pro</bdi>, וגם לא ברישיונות הרגילים של <bdi>Team</bdi> ושל <bdi>Enterprise</bdi>. שם הוא רץ על קרדיטים. כך כתוב בדף העזרה הרשמי.</li>
   </ul>
 
   <h2>הטיפ הרשמי: קודם עוצמה, אחר כך מודל</h2>
@@ -126,11 +138,11 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li>בבורר, <bdi>Enter</bdi> שומר את הבחירה לפעמים הבאות, ו-<code>s</code> מחליף רק לשיחה הנוכחית.</li>
     <li>אפשר גם לכתוב ישר <code>/model sonnet</code> או <code>/model opus</code>.</li>
     <li>לעוצמת חשיבה: <code>/effort</code>.</li>
-    <li>ליד <bdi>Fable</bdi> יכול להופיע <bdi>Requires usage credits</bdi>. בפעם הראשונה תתבקשו לאשר שימוש בקרדיטים, או לחזור למודל הקודם.</li>
+    <li>ליד <bdi>Fable</bdi> יכול להופיע <bdi>Requires usage credits</bdi>. בפעם הראשונה תתבקשו לאשר שימוש בקרדיטים, או לעבור למודל ברירת המחדל שלכם.</li>
   </ul>
 
-  <h2>הטריק מהסרטון: <bdi>Sonnet</bdi> עובד, <bdi>Fable</bdi> מייעץ <span class="exp">ניסיוני</span></h2>
-  <div class="warn"><strong>ניסיוני.</strong> בתיעוד הרשמי <code>/advisor</code> מסומן ככלי ניסיוני. הוא דורש גישה ל-<bdi>Fable</bdi>, את <bdi>Claude Code</bdi> בגרסה 2.1.321 ומעלה, וחיבור ישיר ל-<bdi>Anthropic</bdi>. עוד לא הרצתי אותו בעצמי.</div>
+  <h2>הטריק מהסרטון: <bdi>Sonnet</bdi> עובד, <bdi>Fable</bdi> מייעץ <span class="exp">עד 5.1.2027</span></h2>
+  <div class="warn"><strong>הכלי נסגר.</strong> לפי התיעוד הרשמי, <code>/advisor</code> מפסיק לעבוד ב-5 בינואר 2027 במנויים של <bdi>Claude</bdi> ובחשבונות <bdi>Console</bdi>. במקומו ממליצים שם לבחור מודל חזק אחד עם <code>/model</code>. עד אז, הטריק דורש גישה ל-<bdi>Fable</bdi> ואת <bdi>Claude Code</bdi> בגרסה 2.1.354 ומעלה. עוד לא הרצתי אותו בעצמי.</div>
   <p><bdi>Sonnet</bdi> עושה את העבודה, ו-<bdi>Fable</bdi> נכנס רק ברגעי החלטה: לפני שבוחרים דרך, כשאותה שגיאה חוזרת, ולפני שמכריזים שהמשימה גמורה. <bdi>Claude</bdi> מחליט לבד מתי להתייעץ, ואין הגדרה שמכריחה אותו להתייעץ או מגבילה אותו.</p>
   <p>בקלוד קוד, לפי הסדר:</p>
   <ol>
@@ -140,25 +152,27 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
       <div class="block"><div class="block-head"><span>היועץ: <bdi>Fable</bdi></span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd">/advisor fable</pre></div></li>
     <li><strong>מכבים את היועץ כשלא צריך.</strong>
       <div class="block"><div class="block-head"><span>מכבה את היועץ</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd">/advisor off</pre></div></li>
-    <li><strong>רק לשיחה אחת,</strong> בלי לשנות את ההגדרות הקבועות: מפעילים כך את <bdi>Claude Code</bdi> מהטרמינל. האפשרות הזאת מופיעה בתיעוד, אבל לא ברשימת העזרה של הפקודה, ויש מקורות שסותרים זה את זה לגביה.
+    <li><strong>רק לשיחה אחת,</strong> בלי לשנות את ההגדרות הקבועות: מפעילים כך את <bdi>Claude Code</bdi> מהטרמינל. האפשרות הזאת מופיעה בתיעוד, אבל לא ברשימת העזרה של הפקודה.
       <div class="block"><div class="block-head"><span>טרמינל, לשיחה אחת</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd">claude --model sonnet --advisor fable</pre></div></li>
   </ol>
   <p>היועץ חייב להיות מודל שווה למודל הראשי או חזק ממנו. עם <bdi>Sonnet</bdi> כמודל ראשי אפשר לבחור <bdi>Fable</bdi>, <bdi>Opus</bdi> או <bdi>Sonnet</bdi>. אם הגרסה שלכם ישנה, מעדכנים ב-<code>claude update</code>.</p>
   <h3>וכמה זה חוסך?</h3>
-  <p>אין לי מספר לתת, וגם אין מספר רשמי. כל התייעצות עולה טוקנים של <bdi>Fable</bdi>, מעבר לטוקנים של <bdi>Sonnet</bdi>: היועץ קורא את כל השיחה, והחיוב על זה הוא לפי המחיר שלו. זה זול יותר רק בהשוואה לעבודה עם <bdi>Fable</bdi> לבד, וגם את זה לא מדדתי.</p>
+  <p>אין לי מספר לתת. כל התייעצות עולה טוקנים של <bdi>Fable</bdi>, מעבר לטוקנים של <bdi>Sonnet</bdi>: היועץ קורא את כל השיחה, והחיוב על זה הוא לפי המחיר שלו. לפי התיעוד, זה בדרך כלל זול יותר מעבודה עם <bdi>Fable</bdi> לאורך כל הדרך. לא מדדתי את זה.</p>
 
   <h2>מקורות רשמיים</h2>
   <ul class="sources">
     <li>המודלים והמחירים: <a class="ltr" href="https://platform.claude.com/docs/en/models/overview" target="_blank" rel="noopener">platform.claude.com/docs/en/models/overview</a></li>
-    <li>איזה מודל למה, והטיפ על עוצמת החשיבה: <a class="ltr" href="https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work" target="_blank" rel="noopener">claude.com/resources/articles/using-claude-opus-5-5-…</a></li>
+    <li>איזה מודל למה: <a class="ltr" href="https://platform.claude.com/docs/en/about-claude/models/choosing-a-model" target="_blank" rel="noopener">platform.claude.com/docs/en/about-claude/models/choosing-a-model</a></li>
+    <li>הטיפ על עוצמת החשיבה, במדריך שנכתב על <bdi>Opus 5.5</bdi>: <a class="ltr" href="https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work" target="_blank" rel="noopener">claude.com/resources/articles/using-claude-opus-5-5-…</a></li>
+    <li><bdi>Fable</bdi> בתוכניות השונות: <a class="ltr" href="https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan" target="_blank" rel="noopener">support.claude.com/en/articles/15424964</a></li>
     <li>החלפת מודל בצ'אט: <a class="ltr" href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings" target="_blank" rel="noopener">support.claude.com/en/articles/8664678</a></li>
     <li>מודלים ב-<bdi>Claude Code</bdi>: <a class="ltr" href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener">code.claude.com/docs/en/model-config</a></li>
     <li>היועץ (<code>/advisor</code>): <a class="ltr" href="https://code.claude.com/docs/en/advisor" target="_blank" rel="noopener">code.claude.com/docs/en/advisor</a></li>
   </ul>
 
   <aside class="end">
-    <h2>רוצה כזה לעסק שלך?</h2>
-    <p>אני מטמיע AI בעסקים ובארגונים: לומד איך העסק עובד, ממליץ מה כדאי להכניס, ובונה סוכנים כשצריך. בשיחת היכרות של 20 דקות, בחינם, נבדוק איפה AI יכול לחסוך לך זמן.</p>
+    <h2>רוצים כזה לעסק שלכם?</h2>
+    <p>אני מטמיע AI בעסקים ובארגונים: לומד איך העסק עובד, ממליץ מה כדאי להכניס, ובונה סוכנים כשצריך. בשיחת היכרות של 20 דקות, בחינם, נבדוק איפה AI יכול לחסוך לכם זמן.</p>
     <div class="row">
       <a class="pill dark" data-contact="whatsapp" href="../index.html#call"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>לשיחת היכרות ב-<span lang="en" dir="ltr">WhatsApp</span></span></a>
       <a class="pill ghost" href="../index.html">מה אני עושה</a>

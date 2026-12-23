@@ -2,6 +2,7 @@
 !.gitignore
 !.nojekyll
 !index.html
+!404.html
 !guides/
 !guides/*.html
 !img/
