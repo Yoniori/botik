@@ -32,7 +32,8 @@
     const st=$(".steps").getBoundingClientRect();top.steps={y:st.top+y,h:st.height};edges=$$("[data-cloth]").map(e=>[e.getBoundingClientRect().top+y,e.dataset.cloth]);
     D.photo={w:slots.hero.offsetWidth,h:slots.hero.offsetHeight};const m=mobile(),hv=seams.hero?seams.hero.v:0,sv=seams.say?seams.say.v:0;
     seam("hero",slots.hero,m?8:11,m?20:26);seam("say",slots.say,m?12:18,m?16:24);sewn("hero",Math.max(0,hv));sewn("say",Math.max(0,sv));return{W,H}};
-  D.resized=()=>root.clientWidth!==W||Math.abs(innerHeight-ih)>140;
+  /* הסצנה נבנית מחדש רק כשהמידות שהיא צוירה בהן השתנו. גובה המסך הגדול לא זז כשסרגל הדפדפן בטלפון נעלם */
+  let fw=0,fh=0;D.fitted=()=>{fw=W;fh=H};D.resized=()=>root.clientWidth!==fw||(probe.offsetHeight||innerHeight)!==fh;
   D.tone=v=>{const y=v+scrollY;let c="light";for(const[t,k]of edges)if(y>=t)c=k;return c};
 
   /* גלגל המדריכים: חצים, גרירה, לחיצה על כרטיס או מעבר במקלדת */
@@ -63,9 +64,10 @@
     const dx=e.clientX-drag.x;drag.m=Math.max(drag.m,Math.hypot(dx,e.clientY-drag.y));if(Math.abs(dx)>5){slot.style.cursor="grabbing";go(drag.q+dx/(W*(mobile()?.62:.36)))}});
   slot.addEventListener("pointerup",e=>{const g=drag;drag=null;slot.style.cursor="";if(!g)return;const dx=e.clientX-g.x;
     if(Math.abs(dx)>8){go(Math.abs(dx)>34&&Math.round(to)===Math.round(g.q)?g.q+Math.sign(dx):Math.round(to));return}
+    if(g.m>8){go(Math.round(to));return}
     const i=D.pick(e.clientX,e.clientY);if(i<0)return;i===shown?open(D.works[i].url,"_blank","noopener"):go(near(i))});
   slot.addEventListener("pointercancel",()=>{if(drag)go(Math.round(to));drag=null});
-  $$(".wnav").forEach(b=>b.addEventListener("click",()=>go(Math.round(to)+ +b.dataset.d)));
+  $$(".wnav").forEach(b=>b.addEventListener("click",()=>{cap.n.setAttribute("aria-live","polite");go(Math.round(to)+ +b.dataset.d)}));
   chips.forEach((c,i)=>c.addEventListener("focus",()=>{if(c.matches(":focus-visible"))go(near(i))}));
   label();
 
@@ -76,7 +78,7 @@
   function play(){if(D.still)return;cancelAnimationFrame(run);night.classList.remove("play");void night.offsetWidth;night.classList.add("play");const t0=performance.now();const f=t=>{const k=clamp((t-t0)/DUR);clock.textContent=hm(k);if(k<1)run=requestAnimationFrame(f);else clock.textContent="בלילה"};run=requestAnimationFrame(f)}
   again.addEventListener("click",play);
   const yes=$$(".nyes",night),say=$(".nsay",night);
-  yes.forEach(b=>b.addEventListener("click",()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);$("span",b).textContent=on?"אושר":b.dataset.t;const left=yes.filter(x=>x.getAttribute("aria-pressed")!=="true").length;
+  yes.forEach(b=>b.addEventListener("click",()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",(on?"אושר: ":"לאשר ולשלוח את ")+b.dataset.w);$("span",b).textContent=on?"אושר":b.dataset.t;const left=yes.filter(x=>x.getAttribute("aria-pressed")!=="true").length;
     say.textContent=left===0?"זהו. שניהם אושרו, והסוכן שולח.":left===1?"נשאר אישור אחד.":"שני אישורים מחכים לכם.";$(".nleft",night).textContent=left?`${4-left} טופלו, ${left} לאישור`:"הכול טופל."}));
 
   const talk=$(".talk"),lines=JSON.parse(talk.dataset.lines);let li=0;
@@ -89,7 +91,6 @@
 
   D.measure();if(matchMedia("(prefers-reduced-motion: reduce)").matches)setStill(true);
   if(!D.still){night.classList.add("wait");const o=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){o.disconnect();night.classList.remove("wait");play()}}),{rootMargin:"0px 0px -22% 0px"});o.observe($(".nboard"))}
-  const rv=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");rv.unobserve(x.target)}}),{rootMargin:"0px 0px 20% 0px"});$$(".rv").forEach(x=>rv.observe(x));
   const again2=()=>{D.measure();upd();D.redraw()};upd();addEventListener("load",again2);document.fonts?.ready.then(again2);
   if("ResizeObserver"in window)new ResizeObserver(again2).observe(document.body);else addEventListener("resize",again2);
 
