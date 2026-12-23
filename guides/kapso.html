@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>תבנית לסוכן ומדריך חיבור | בוטיק</title>
+<title>תבנית לסוכן מכירות בוואטסאפ ומדריך חיבור | בוטיק</title>
 <meta name="description" content="תבנית לסוכן מכירות בוואטסאפ עם Kapso וקלוד קוד: תמונות, מלאי, קרוסלה, שיחות קודמות, טופס שכבר מולא, הזמנה וקישור לתשלום.">
 <meta name="theme-color" content="#f7f7f8">
 <link href="../fonts/fonts.css" rel="stylesheet">
@@ -38,8 +38,8 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
 <div class="intro">
   <div class="wrap">
     <span class="kw" style="--n:5.0">קאפסו</span>
-    <h1>תבנית לסוכן ומדריך חיבור</h1>
-    <p>לקוחה שולחת תמונה של זר. הסוכן מבין מה רואים בה, בודק במלאי, מציג לה זרים ופותח טופס שכבר מולא. אחרי שהיא מאשרת, הוא רושם הזמנה ושולח קישור לתשלום. <strong>כל השיחה קורית בוואטסאפ.</strong> בונים אותו עם <bdi>Kapso</bdi> ועם קלוד קוד, ומחברים אותו למערכות של העסק.</p>
+    <h1>תבנית לסוכן מכירות בוואטסאפ ומדריך חיבור</h1>
+    <p>לקוחה שולחת תמונה של זר פרחים. הסוכן מבין מה רואים בה, בודק במלאי, מציג לה זרים ופותח טופס שכבר מולא. אחרי שהיא מאשרת, הוא רושם הזמנה ושולח קישור לתשלום. <strong>כל השיחה קורית בוואטסאפ.</strong> בונים אותו עם <bdi>Kapso</bdi>, השירות שבו הסוכן פועל, ועם קלוד קוד, ומחברים אותו למערכות של העסק.</p>
     <p><a href="#template">לתבנית</a> · <a href="#claude">לחיבור קלוד קוד</a> · <a href="#agent">לבניית הסוכן</a></p>
     <span class="checked">הצעדים והפקודות לפי התיעוד הרשמי, שנקרא ב-30.11 וב-1.12.2026. התבנית, הפרומפטים ושמות הכלים שמחברים הם הצעה שלנו.</span>
   </div>
@@ -56,11 +56,11 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li><strong>והטופס כבר מולא.</strong> נועה לוחצת על "כן, לאמא", והסוכן פותח טופס בתוך הצ'אט, עם הזר והפרטים שהוא יודע. היא בודקת, משנה מה שצריך ומאשרת.</li>
     <li><strong>האישור הופך להזמנה.</strong> הסוכן רושם את ההזמנה במערכת שחיברתם, ושולח כפתור "לתשלום" עם קישור מספק התשלום שלכם. במערכת של החנות כבר מחכה הזמנה חדשה.</li>
   </ol>
-  <p><strong>וקלוד קוד עוזר לבנות את הסוכן.</strong> דרך ה-<bdi>MCP</bdi> של <bdi>Kapso</bdi>, ועם ההרשאות המתאימות, הוא יכול ליצור, לעדכן ולפרסם תהליכי עבודה, וליצור ולפרוס פונקציות. אפשר להיעזר בו גם כדי להכין את הטופס. התהליך הפעיל ב-<bdi>Kapso</bdi> הוא זה שמטפל בלקוחות. כשהתהליך והטריגר שלו פעילים, הודעה חדשה מתחילה אותו.</p>
-  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/flows/step-types/agent-node#built-in-tools" target="_blank" rel="noopener">תמונות ושיחות קודמות</a>, <a href="https://docs.kapso.ai/docs/flows/step-types/agent-node#custom-tools" target="_blank" rel="noopener">חיבור למערכות</a>, <a href="https://docs.kapso.ai/docs/flows/step-types/agent-ui-skills" target="_blank" rel="noopener">קרוסלה, טופס, כפתורים וקישור לתשלום</a>, <a href="https://docs.kapso.ai/docs/whatsapp/mcp#tools" target="_blank" rel="noopener">בנייה דרך <bdi>MCP</bdi></a> ו<a href="https://docs.kapso.ai/docs/flows/triggers#whatsapp-message-trigger" target="_blank" rel="noopener">הפעלה בהודעה חדשה</a>. שהסוכן מתחיל גם כשהחנות סגורה זו מסקנה שלנו, כי בתיאור הטריגר אין תנאי של שעות פתיחה.</p>
+  <p><strong>וקלוד קוד עוזר לבנות את הסוכן.</strong> דרך ה-<bdi>MCP</bdi> של <bdi>Kapso</bdi> (החיבור ביניהם), ועם ההרשאות המתאימות, הוא יכול ליצור, לעדכן ולפרסם תהליכי עבודה, וליצור ולפרוס פונקציות. אפשר להיעזר בו גם כדי להכין את הטופס. התהליך הפעיל ב-<bdi>Kapso</bdi> הוא זה שמטפל בלקוחות. כשהתהליך והטריגר שלו פעילים, הודעה חדשה מתחילה אותו.</p>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/flows/step-types/agent-node#built-in-tools" target="_blank" rel="noopener">תמונות ושיחות קודמות</a>, <a href="https://docs.kapso.ai/docs/flows/step-types/agent-node#custom-tools" target="_blank" rel="noopener">חיבור למערכות</a>, <a href="https://docs.kapso.ai/docs/flows/step-types/agent-ui-skills" target="_blank" rel="noopener">קרוסלה, טופס, כפתורים וקישור לתשלום</a>, <a href="https://docs.kapso.ai/docs/whatsapp/mcp#tools" target="_blank" rel="noopener">בנייה דרך <bdi>MCP</bdi></a> ו<a href="https://docs.kapso.ai/docs/flows/triggers#whatsapp-message-trigger" target="_blank" rel="noopener">הפעלה בהודעה חדשה</a>. המסקנה שהסוכן מתחיל גם כשהחנות סגורה היא שלנו, כי בתיאור הטריגר אין תנאי של שעות פתיחה.</p>
 
   <h2 id="template">התבנית לסוכן</h2>
-  <p>היא בנויה למכירה מהסיפור. מחליפים את מה שבסוגריים המרובעים, ומתאימים לעסק. יש בה חמישה חלקים: הוראות, כלים שמחברים, טופס, הודעות עם תמונות וכפתורים, ושיחות בדיקה. השאלה עם הפרטים משיחה קודמת, ומילוי הטופס בהם, הם שילוב שלנו.</p>
+  <p>היא בנויה לפי המכירה שבסיפור למעלה. מחליפים את מה שבסוגריים המרובעים, ומתאימים לעסק. יש בה חמישה חלקים: הוראות, כלים שמחברים, טופס, הודעות עם תמונות וכפתורים, ושיחות בדיקה. השאלה עם הפרטים משיחה קודמת, ומילוי הטופס בהם, הם שילוב שלנו.</p>
 
   <h3>חלק 1: ההוראות לסוכן</h3>
   <p>הטקסט הזה נכנס להוראות של שלב הסוכן. השמות באנגלית צריכים להיות זהים לשמות הכלים שמגדירים ב-<bdi>Kapso</bdi>.</p>
@@ -422,7 +422,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <p class="note">המקור: <a href="https://docs.kapso.ai/docs/build-with-ai" target="_blank" rel="noopener">הפרויקט נפתח לפני החיבור</a>, <a href="https://kapso.com/pricing" target="_blank" rel="noopener">מחירים</a>, <a href="https://kapso.com/privacy" target="_blank" rel="noopener">מדיניות הפרטיות, סעיף 4</a>, <a href="https://docs.kapso.ai/docs/platform/whatsapp-data" target="_blank" rel="noopener">מה נשמר</a> ו<a href="https://kapso.com/subprocessors" target="_blank" rel="noopener">רשימת הספקים</a></p>
 
   <h3>2. בוחרים מספר</h3>
-  <p><strong>מספר הניסיון (<bdi>Sandbox</bdi>)</strong> מתאים לבדיקת הודעות מול הטלפון שלכם. את <a href="#publish-form">הטופס</a> בודקים במספר העסקי של אותו חשבון וואטסאפ:</p>
+  <p><strong>מספר הניסיון (<bdi>Sandbox</bdi>)</strong> מתאים לבדיקת הודעות מול הטלפון שלכם. את <a href="#publish-form">הטופס</a> בודקים במספר העסקי, באותו חשבון וואטסאפ שבו הטופס פורסם. מה חשוב לדעת על מספר הניסיון:</p>
   <ul>
     <li>זה מספר משותף של <bdi>Kapso</bdi>. הוא שולח רק לטלפון שנרשם לבדיקה, ואי אפשר להשתמש בו עם כמה נמענים.</li>
     <li>הטלפון שלכם הוא הצד של הלקוח בבדיקה. הוא לא הופך למספר של הסוכן.</li>
@@ -434,7 +434,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li><strong><bdi>Bring your own SIM</bdi>:</strong> מספר ייעודי שמקבל קוד ב-<bdi>SMS</bdi> או בשיחה. הוא עובר ל-<bdi>Kapso</bdi>, ולא נשאר פעיל ב-<bdi>WhatsApp Business</bdi>.</li>
     <li><strong><bdi>Instant setup</bdi>:</strong> מספר מ-<bdi>Kapso</bdi>. כברירת מחדל הוא אמריקאי. מספר ראשון במסלול <bdi>Free</bdi> משתחרר אם אין בו הודעות אמיתיות במשך 30 יום. התנאים והתשלום מופיעים בתיעוד.</li>
   </ul>
-  <p><strong>מה משתנה כשמחברים מספר מ-<bdi>WhatsApp Business App</bdi>?</strong> קבוצות לא מסונכרנות. בשיחות אישיות, הודעות נעלמות, הודעות לצפייה חד-פעמית ומיקום חי כבים. רשימות תפוצה קיימות נשארות לקריאה בלבד, ואי אפשר ליצור חדשות. מכשירים מקושרים מתנתקים, ואפשר לקשר שוב את הנתמכים. את הבחירה אם לשתף את היסטוריית השיחות אי אפשר לשנות אחר כך.</p>
+  <p><strong>מה משתנה כשמחברים מספר מ-<bdi>WhatsApp Business App</bdi>?</strong> קבוצות לא מסונכרנות. בשיחות אישיות נכבות שלוש אפשרויות: הודעות שנעלמות, הודעות לצפייה חד-פעמית ומיקום חי. רשימות תפוצה קיימות נשארות לקריאה בלבד, ואי אפשר ליצור חדשות. מכשירים מקושרים מתנתקים, ואפשר לקשר שוב את הנתמכים. את הבחירה אם לשתף את היסטוריית השיחות אי אפשר לשנות אחר כך.</p>
   <p class="note">המקור: <a href="https://docs.kapso.ai/docs/how-to/whatsapp/use-sandbox-for-testing" target="_blank" rel="noopener">מספר הניסיון</a> ו<a href="https://docs.kapso.ai/docs/whatsapp/meta-message-billing#sandbox-service-messages" target="_blank" rel="noopener">החיוב בו</a>, <a href="https://docs.kapso.ai/docs/how-to/whatsapp/connect-whatsapp" target="_blank" rel="noopener">שלוש האפשרויות</a>, <a href="https://docs.kapso.ai/docs/how-to/whatsapp/coexistence-troubleshooting" target="_blank" rel="noopener">האפליקציה לצד <bdi>Kapso</bdi></a>, <a href="https://docs.kapso.ai/docs/platform/phone-numbers/instant-setup" target="_blank" rel="noopener">מספר מ-<bdi>Kapso</bdi></a> ו<a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users" target="_blank" rel="noopener">מה משתנה באפליקציה, לפי מטא</a></p>
 
   <h3 id="business-number">3. מחברים מספר עסקי</h3>
@@ -443,7 +443,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li><strong>מה מכינים:</strong> חשבון פייסבוק. את תיק העסק במטא (<bdi>Business Portfolio</bdi>) ואת חשבון הוואטסאפ העסקי אפשר ליצור בתהליך. אם הם כבר קיימים, צריך גישה אליהם. <bdi>Kapso</bdi> מבקש שבתיק קיים יהיו פרטי עסק מלאים, כולל שם רשמי, כתובת, טלפון ואתר שהכתובת שלו מתחילה ב-<code>https</code>.</li>
     <li><strong>הבדיקות של מטא:</strong> מטא יכולה לבדוק את שם התצוגה, את העסק, את החשבון ואת התשלום. ייתכנו גם מגבלות לפי מדינה או חשבון. הן יכולות לעכב שליחה גם אחרי שהמספר מחובר.</li>
     <li><strong>התשלום למטא:</strong> לכל מספר עסקי יש 1,000 הודעות שירות בחודש בלי חיוב של מטא, והן לא עוברות לחודש הבא. אחריהן מטא מחייבת על כל הודעת שירות שנמסרת. כשמשלמים למטא בלי קרדיט של <bdi>Kapso</bdi>, ואין אמצעי תשלום בחשבון, הודעות שירות מעבר ל-1,000 לא נמסרות. הודעת שירות היא תשובה רגילה ללקוח, גם כשסוכן <bdi>AI</bdi> כותב אותה. המחיר תלוי במדינה של הלקוח. הודעות שנשלחות מאפליקציית <bdi>WhatsApp Business</bdi> עצמה לא מחויבות.</li>
-    <li><strong>איך משלמים:</strong> עם קרדיט של <bdi>Kapso</bdi>, או באמצעי תשלום שמוגדר במטא. הבחירה חלה על כל חשבון הוואטסאפ העסקי. חשבון שהשתמש בקו האשראי של <bdi>Kapso</bdi> לא יכול לעבור לתשלום למטא בכרטיס. בשביל זה צריך חשבון וואטסאפ עסקי חדש ולהעביר אליו את המספר.</li>
+    <li><strong>איך משלמים:</strong> עם קרדיט של <bdi>Kapso</bdi>, או באמצעי תשלום שמוגדר במטא. הבחירה חלה על כל חשבון הוואטסאפ העסקי. חשבון שהשתמש בקו האשראי של <bdi>Kapso</bdi> לא יכול לעבור לתשלום למטא בכרטיס. בשביל זה צריך לפתוח חשבון וואטסאפ עסקי חדש ולהעביר אליו את המספר.</li>
   </ul>
   <p>ב-<bdi>Kapso</bdi> נכנסים ל-<strong><bdi>Connected numbers</bdi></strong>, לוחצים על <strong><bdi>Connect new number</bdi></strong>, בוחרים אחת משלוש האפשרויות וממשיכים במסכים של מטא. ב<a href="https://docs.kapso.ai/docs/how-to/whatsapp/connect-whatsapp" target="_blank" rel="noopener">מדריך הרשמי</a> יש צילום של כל מסך. לפי התיעוד, לא בוחרים ב-<bdi style="white-space:normal">Use a display name with a virtual number instead</bdi>, כי האפשרות הזאת יכולה ליצור מספר אחר ומוגבל.</p>
   <p class="note">המקור: <a href="https://docs.kapso.ai/docs/how-to/whatsapp/connect-whatsapp" target="_blank" rel="noopener">חיבור מספר</a>, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing" target="_blank" rel="noopener">המחירון של מטא</a>, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users" target="_blank" rel="noopener">הודעות מהאפליקציה</a> ו<a href="https://docs.kapso.ai/docs/whatsapp/pricing-faq" target="_blank" rel="noopener">תשלום דרך <bdi>Kapso</bdi></a></p>

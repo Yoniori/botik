@@ -42,10 +42,10 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <thead><tr><th>מה מגביל</th><th>מה עושים</th></tr></thead>
     <tbody>
       <tr><td><a href="#cable">הקישור בכבל נשאר על <bdi>100Mbps</bdi></a></td><td>מחליפים כבל או יציאה. אם היציאה עצמה היא <bdi>100Mbps</bdi>, צריך ציוד אחר</td></tr>
-      <tr><td><a href="#channel">ערוץ <bdi>Wi-Fi</bdi> צר ב-<bdi>5GHz</bdi></a></td><td>בראוטר ובמחשב תומכים, קלוד מראה מה לשנות ואתם פותחים את הערוץ. <a href="#who">מתי קלוד יכול לשנות בעצמו?</a></td></tr>
+      <tr><td><a href="#channel">ערוץ <bdi>Wi-Fi</bdi> צר ב-<bdi>5GHz</bdi></a></td><td>אם הראוטר והמחשב תומכים בערוץ רחב, קלוד מראה מה לשנות ואתם פותחים את הערוץ. <a href="#who">מתי קלוד יכול לשנות בעצמו?</a></td></tr>
       <tr><td><a href="#p5">קליטה חלשה בחלק מהבית</a></td><td>משווים בין חדרים, ומנסים מקום אחר לראוטר</td></tr>
       <tr><td><a href="#upgrade">הציוד הוא התקרה</a></td><td>בודקים איזה רכיב מגביל, ואם שדרוג באמת יעזור</td></tr>
-      <tr><td><a href="#more">משהו אחר</a></td><td>תדר, הגדרת אבטחה ישנה, <bdi>QoS</bdi>, תוכנה או מכשיר שתופס את הרשת</td></tr>
+      <tr><td><a href="#more">משהו אחר</a></td><td>תדר, הגדרת אבטחה ישנה, <bdi>QoS</bdi> (סדר עדיפויות ברשת), תוכנה או מכשיר שתופס את הרשת</td></tr>
     </tbody>
   </table></div>
   <p>הבעיות האלה לא קיימות בכל בית. הבדיקה יכולה למצוא משהו אחר, או לא למצוא פקק ברור. גם החבילה עצמה היא תקרה. אין לכם גישה לראוטר? עוברים ל<a href="#no-access">בדיקה בלי גישה</a>.</p>
@@ -130,7 +130,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
       <tr><td>קרובה לחבילה בשניהם</td><td>ייתכן שהחבילה היא התקרה. אם רק חדר מסוים איטי, עוברים ל<a href="#p5">קליטה</a></td></tr>
     </tbody>
   </table></div>
-  <p>זו נקודת התחלה, ולא הוכחה. גם בקישור של <bdi>1,000Mbps</bdi> בכבל, המדידה יכולה להיות נמוכה מ-<bdi>1,000</bdi>. כדי להשוות, מודדים שלוש פעמים ומשווים את החציון.</p>
+  <p>זו נקודת התחלה, ולא הוכחה. גם בקישור של <bdi>1,000Mbps</bdi> בכבל, המדידה יכולה להיות נמוכה מ-<bdi>1,000</bdi>. כדי להשוות, מודדים שלוש פעמים ומשווים את התוצאה האמצעית (החציון).</p>
   <ul>
     <li><strong>במק:</strong> <code>networkQuality</code> זמין מ-<bdi>macOS Monterey</bdi>. עם <code>-s</code> הוא בודק הורדה והעלאה בזו אחר זו. הוא יכול להציג גם תגובה בזמן עומס. כך אפשר לבדוק אם התגובה איטית גם כשמהירות ההורדה טובה.</li>
     <li><strong>ב-<bdi>Windows</bdi>:</strong> מיקרוסופט כותבת להריץ את פקודת <code>netsh</code> עם הרשאת מנהל. הפרומפט מנסה בלי ההרשאה הזאת, ואם משהו חסר, ממשיך בלעדיו.</li>
@@ -144,7 +144,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li><strong>נכנסים בעצמכם.</strong> כתובת הדף או שם האפליקציה מופיעים במדבקה או במדריך של היצרן.</li>
     <li><strong>רושמים מה שמופיע:</strong>
       <ul>
-        <li>דגם, גרסת חומרה וקושחה.</li>
+        <li>דגם, גרסת חומרה וקושחה (התוכנה של הראוטר).</li>
         <li>מהירות הקישור ביציאות ה-<bdi>WAN</bdi> וה-<bdi>LAN</bdi>. <a href="#cable">איפה רואים אותה</a></li>
         <li>לכל תדר: ערוץ, רוחב ערוץ, מצב, סוג אבטחה ועוצמת שידור.</li>
         <li><bdi>QoS</bdi>, הגבלות מהירות, האצת <bdi>NAT</bdi> ו-<bdi>WMM</bdi>.</li>
@@ -232,14 +232,14 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   </ul>
 
   <h3 id="cable">הקישור בכבל נשאר על <bdi>100Mbps</bdi></h3>
-  <p>יציאת <bdi>WAN</bdi> של <bdi>100Mbps</bdi> לא יכולה לספק יותר מזה, גם אם ה-<bdi>Wi-Fi</bdi> מהיר יותר. יציאת <bdi>Gigabit</bdi> מגיעה לקישור של עד <bdi>1,000Mbps</bdi>. כדי להגיע לזה, <strong>היציאות בשני הצדדים צריכות לתמוך ב-<bdi>Gigabit</bdi>, וגם הכבל צריך להתאים</strong>. בסרטון שני הצדדים תומכים, והכבל הוא הבעיה. לכן קודם בודקים את המהירות עכשיו, ואז מה היציאות, המכשיר בצד השני והכבל תומכים.</p>
+  <p>יציאת <bdi>WAN</bdi> של <bdi>100Mbps</bdi> לא יכולה לספק יותר מזה, גם אם ה-<bdi>Wi-Fi</bdi> מהיר יותר. יציאת <bdi>Gigabit</bdi> מגיעה לקישור של עד <bdi>1,000Mbps</bdi>. כדי להגיע לזה, <strong>היציאות בשני הצדדים צריכות לתמוך ב-<bdi>Gigabit</bdi>, וגם הכבל צריך להתאים</strong>. בסרטון שני הצדדים תומכים, והכבל הוא הבעיה. לכן קודם בודקים את המהירות עכשיו, ואז בודקים באיזו מהירות תומכים היציאות, המכשיר בצד השני והכבל.</p>
   <p>קוראים את המהירות בעצמכם, בדפדפן הרגיל או באפליקציה, ומעבירים לקלוד רק את המספרים. קלוד יכול לפתוח את העמוד הזה רק לפי <a href="#who">האפשרות הנוספת</a>.</p>
   <ul>
     <li><strong>ב-<bdi>TP-Link</bdi>:</strong> פותחים <bdi>Basic &gt; Network Map</bdi>, לוחצים על סמל הראוטר, ובתחתית רואים את המהירות של יציאות ה-<bdi>WAN</bdi> וה-<bdi>LAN</bdi> בחלק <bdi>Ethernet</bdi>.</li>
     <li><strong>ב-<bdi>ASUS</bdi>:</strong> פותחים <bdi>Network Map &gt; Status</bdi>, ורואים את המהירויות ב-<bdi>Ethernet ports</bdi>. באפליקציית <bdi>ASUS Router</bdi> פותחים <bdi>Settings</bdi> ולוחצים על שם הראוטר.</li>
-    <li><strong>לא מופיע אצלכם?</strong> המסכים תלויים בדגם. קלוד בודק במפרט מה היציאות תומכות, אבל מהירות הקישור הנוכחית נשארת "לא ידוע". לא מסיקים אותה מצבע הנורית.</li>
+    <li><strong>לא מופיע אצלכם?</strong> המסכים תלויים בדגם. קלוד בודק במפרט באיזו מהירות היציאות תומכות, אבל מהירות הקישור הנוכחית נשארת "לא ידוע". לא מסיקים אותה מצבע הנורית.</li>
     <li><strong>שני הצדדים תומכים ב-<bdi>Gigabit</bdi>?</strong> משאירים את הקישור על <bdi>Auto Negotiation</bdi>, אם ההגדרה מופיעה, ומנסים כבל תקין או יציאה אחרת. הסוג מודפס על הכבל. לפי <bdi>ASUS</bdi>, התקרה התיאורטית היא <bdi>100Mbps</bdi> ב-<bdi>CAT-5</bdi>, ו-<bdi>1,000Mbps</bdi> ב-<bdi>CAT-5e</bdi>. ב-<bdi>CAT-6</bdi> היא גבוהה יותר. גם כבל פגום יכול להגביל את הקישור.</li>
-    <li><strong>היציאה עצמה היא <bdi>100Mbps</bdi>?</strong> כבל חדש לא יעלה את התקרה. אם יש יציאה מתאימה ומהירה יותר, אפשר לבדוק אותה לפי הוראות היצרן. אחרת צריך ציוד אחר, רק אם <a href="#upgrade">הבדיקה מראה שזה הפקק</a>.</li>
+    <li><strong>היציאה עצמה היא <bdi>100Mbps</bdi>?</strong> כבל חדש לא יעלה את התקרה. אם יש יציאה מתאימה ומהירה יותר, אפשר לבדוק אותה לפי הוראות היצרן. אחרת צריך ציוד אחר, אבל רק אם <a href="#upgrade">הבדיקה מראה שזה הפקק</a>.</li>
     <li><strong>לפני שמחליפים:</strong> החלפת כבל מנתקת את החיבור לזמן קצר. כבל או יציאה של ציוד הספק בודקים לפי ההוראות שלו.</li>
   </ul>
   <p>במדריך למתאמי <bdi>Killer</bdi> של <bdi>Intel</bdi> כתוב שאם המתאם כבר על <bdi>Auto Negotiation</bdi> והקישור עדיין <bdi>100Mbps</bdi>, כמעט בכל המקרים זו בעיה בכבל. זה נכון למתאמים שבדף, ולא מסקנה לכל מחשב.</p>
@@ -259,7 +259,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <p class="note">המקור: <a href="https://support.apple.com/en-us/102766" target="_blank" rel="noopener">ההמלצות של אפל</a>, <a href="https://www.asus.com/us/support/faq/1011431/" target="_blank" rel="noopener">רוחב הערוץ ב-<bdi>ASUS</bdi></a>, <a href="https://www.intel.com/content/www/us/en/support/articles/000005799/network-and-i-o/wireless.html" target="_blank" rel="noopener">איך מחברים ערוצים, לפי <bdi>Intel</bdi></a> ו-<a href="https://edc.intel.com/content/www/us/en/products/performance/benchmarks/wi-fi/" target="_blank" rel="noopener"><bdi>160MHz</bdi> ו-<bdi>DFS</bdi> ב-<bdi>Intel</bdi></a></p>
 
   <h2 id="p4">4. מתקנים ומודדים שוב</h2>
-  <p>קלוד מראה צעד אחד: איפה משנים, הערך היום, הערך החדש ואיך מחזירים. אתם לוחצים בדפדפן הרגיל או באפליקציה, והוא מודד שוב. גם את מה שפיזי עושים אתם. קלוד משנה בעצמו רק לפי <a href="#who">האפשרות הנוספת</a>.</p>
+  <p>קלוד מראה צעד אחד: איפה משנים, הערך היום, הערך החדש ואיך מחזירים. אתם לוחצים בדפדפן הרגיל או באפליקציה, והוא מודד שוב. גם פעולות פיזיות, כמו החלפת כבל, אתם עושים בעצמכם. קלוד משנה בעצמו רק לפי <a href="#who">האפשרות הנוספת</a>.</p>
   <ol>
     <li><strong>שומרים גיבוי של הגדרות הראוטר,</strong> אם יש אפשרות כזאת. אפל ממליצה לעשות את זה לפני שינוי. שומרים את הקובץ בעצמכם, מחוץ לתיקייה של קלוד, ולא מעבירים לו אותו. ייתכן שיש בו סיסמאות.</li>
     <li><strong>עוברים על התוכנית:</strong> מה הערך היום, מה הערך החדש, למה, מה יכול להיפגע ואיך מחזירים.</li>
@@ -338,7 +338,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <div class="table-wrap" tabindex="0"><table>
     <thead><tr><th>מה משנים</th><th>מה זה עושה</th></tr></thead>
     <tbody>
-      <tr><td><bdi>Transmit Power</bdi></td><td><strong>משנה את הספק השידור.</strong> ב-<bdi>Netgear</bdi> ברירת המחדל היא <bdi>100%</bdi>, ואפשר לשנות אותה בצעדים של <bdi>25%</bdi>. אם היא הונמכה, קלוד מראה מה אפשר להחזיר, ואתם משנים אחרי שאישרתם. לא משנים אזור כדי לקבל יותר. זה לא מגביר את השידור מהטלפון או מהמחשב לראוטר</td></tr>
+      <tr><td><bdi>Transmit Power</bdi></td><td><strong>משנה את הספק השידור.</strong> ב-<bdi>Netgear</bdi> ברירת המחדל היא <bdi>100%</bdi>, ואפשר לשנות אותה בצעדים של <bdi>25%</bdi>. אם היא הונמכה, קלוד מראה מה אפשר להחזיר, ואתם משנים אחרי שאישרתם. לא משנים את הגדרת האזור (המדינה) בראוטר כדי לקבל הספק גבוה יותר. הספק גבוה יותר בראוטר לא מגביר את השידור מהטלפון או מהמחשב לראוטר</td></tr>
       <tr><td>מקום הראוטר</td><td><strong>יכול לשפר את הקליטה,</strong> בלי לשנות את הספק השידור</td></tr>
       <tr><td>אנטנות שאפשר לכוון</td><td><strong>משנות את כיוון הכיסוי.</strong> לפי <bdi>TP-Link</bdi>: בקומה אחת אנטנות זקופות, ובכמה קומות בערך 30 מעלות. ב-<bdi>Netgear</bdi> מציעים כיוונים שונים בכמה קומות. פועלים לפי הדגם</td></tr>
       <tr><td><bdi>mesh</bdi> או <bdi>Access Point</bdi></td><td><strong>מוסיפים נקודת שידור,</strong> ולא מעלים את ההספק של הראוטר הקיים. <a href="#upgrade">מתי זה יכול לעזור</a></td></tr>
@@ -379,7 +379,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <p>דוגמה מאפל: ב-<bdi>MacBook Air</bdi> עם <bdi>M1</bdi> או <bdi>M2</bdi>, קצב החיבור המרבי התיאורטי הוא <bdi>195Mbps</bdi> ב-<bdi>2.4GHz</bdi>, ו-<bdi>1,200Mbps</bdi> ב-<bdi>5GHz</bdi> עם <bdi>80MHz</bdi>. אלה לא מהירויות הורדה.</p>
   <p class="note">המקור: <a href="https://support.microsoft.com/en-us/windows/experience/connectivity-networking/wi-fi-and-your-home-layout" target="_blank" rel="noopener">תדרים, לפי מיקרוסופט</a> ו<a href="https://support.apple.com/guide/deployment/wi-fi-ethernet-specifications-apple-devices-dep268652e6c/web" target="_blank" rel="noopener">המפרט של אפל</a></p>
 
-  <h3><bdi>WEP</bdi> או <bdi>TKIP</bdi></h3>
+  <h3>אבטחה ישנה: <bdi>WEP</bdi> או <bdi>TKIP</bdi></h3>
   <p>לפי <bdi>Intel</bdi>, במתאמים שבדף שלה, <bdi>WEP</bdi> או <bdi>TKIP</bdi> מגבילים את קצב הנתונים ב-<bdi>Wi-Fi</bdi> ל-<bdi>54Mbps</bdi>. אפל ממליצה על <bdi>WPA3 Personal</bdi>, או על <bdi>WPA2/WPA3 Transitional</bdi> כשצריך לתמוך במכשירים ישנים. שינוי האבטחה דורש אישור נפרד, וייתכן שצריך לחבר מכשירים מחדש. אם צריך להקליד סיסמה, רק אתם מקלידים אותה.</p>
   <p class="note">המקור: <a href="https://www.intel.com/content/www/us/en/support/articles/000006697/wireless.html" target="_blank" rel="noopener">התקרה ב-<bdi>Intel</bdi></a> ו<a href="https://support.apple.com/en-us/102766" target="_blank" rel="noopener">האבטחה שאפל ממליצה עליה</a></p>
 
@@ -412,7 +412,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
 אם אין נתון כזה, כתוב את זה. אם אי אפשר לזהות מכשיר, כתוב "לא מזוהה". שם, יצרן או כתובת <bdi dir="ltr">MAC</bdi> הם רמז ולא הוכחה.
 
 אם יש הגבלת מהירות, בדוק מה עוד היא משנה, כולל <bdi dir="ltr">QoS</bdi> והאצת <bdi dir="ltr">NAT</bdi>. לפני שתציע מספר, שאל אותי אם אני מזהה את המכשיר ומה מהירות החבילה. הוסף הגבלה לתוכנית כצעד נפרד, עם הערך היום, הערך החדש, איפה משנים, ואיך מחזירים. כתוב שאני משנה, אלא אם העמוד והדרך אליו ברשימה. אל תציע להגביל את המחשב שעובדים ממנו או מכשיר שמחבר מכשירים אחרים לרשת. אל תחסום מכשיר. חכה לאישור שלי.</pre></div>
-  <p><strong>לא מזהים את המכשיר?</strong> הוא יכול להיות שלכם. מכשירים יכולים להתחבר עם כתובת פרטית או מתחלפת, ולהופיע כחדשים או כ-<bdi>Unknown</bdi>. מכבים מכשיר אחד בכל פעם, מחכים שהרשימה תתעדכן ובודקים איזו שורה נעלמה או עברה ל-<bdi>Offline</bdi>. מצלמה, אזעקה או מכשיר אחר שצריך להישאר פעיל לא מכבים, ומשווים לפרטים באפליקציה שלו. אם הכתובת מתחלפת, הגבלת המהירות יכולה להפסיק לפעול.</p>
+  <p><strong>לא מזהים את המכשיר?</strong> הוא יכול להיות שלכם. מכשירים יכולים להתחבר עם כתובת פרטית או מתחלפת, ולהופיע כחדשים או כ-<bdi>Unknown</bdi>. מכבים מכשיר אחד בכל פעם, מחכים שהרשימה תתעדכן ובודקים איזו שורה נעלמה או עברה ל-<bdi>Offline</bdi>. מצלמה, אזעקה או מכשיר אחר שצריך להישאר פעיל, לא מכבים אלא משווים לפרטים באפליקציה שלו. אם הכתובת מתחלפת, הגבלת המהירות יכולה להפסיק לפעול.</p>
   <p class="note">המקור: <a href="https://www.tp-link.com/us/support/faq/3299/" target="_blank" rel="noopener"><bdi>Speed Limit</bdi> ב-<bdi>TP-Link</bdi></a>, <a href="https://www.asus.com/us/support/faq/1013333/" target="_blank" rel="noopener">הגבלה והאצת <bdi>NAT</bdi> ב-<bdi>ASUS</bdi></a>, <a href="https://support.apple.com/en-us/102509" target="_blank" rel="noopener">כתובות פרטיות באפל</a>, <a href="https://www.asus.com/us/support/faq/1044277/" target="_blank" rel="noopener">מכשיר <bdi>Unknown</bdi> ב-<bdi>ASUS</bdi></a> ו<a href="https://support.keenetic.com/titan/kn-1811/en/14191-managing-clients-with-random-mac-addresses.html" target="_blank" rel="noopener">הגבלה וכתובת מתחלפת ב-<bdi>Keenetic</bdi></a></p>
 
   <h2 id="no-access">אין גישה לראוטר?</h2>
@@ -439,7 +439,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <ul>
     <li>בודקים שהמחשב ברשת הנכונה ושאין <bdi>VPN</bdi> פעיל. במק בודקים גם את ההרשאה לרשת המקומית, לפי <a href="#start">ההכנה</a>.</li>
     <li><strong>יש כמה ראוטרים או מערכת <bdi>mesh</bdi>?</strong> ייתכן שמנהלים את ההגדרות בראוטר אחר או באפליקציה. בודקים במדריך של היצרן.</li>
-    <li><strong>הדף נפתח רק בדפדפן הרגיל?</strong> זה מספיק ל<a href="#p2">מסלול הראשי</a>. לאפשרות הנוספת אפשר להשתמש גם ב-<a href="https://code.claude.com/docs/en/chrome" target="_blank" rel="noopener"><bdi>Claude in Chrome</bdi></a>, בהתקנה של תוסף. כשהוא מגיע למסך כניסה, הוא עוצר כדי שתיכנסו בעצמכם. גם שם קלוד פותח רק עמודים שבדקתם שלא מוצגת בהם סיסמה, וזה תלוי בראוטר.</li>
+    <li><strong>הדף נפתח רק בדפדפן הרגיל?</strong> זה מספיק ל<a href="#p2">מסלול הראשי</a>. לאפשרות הנוספת אפשר להשתמש גם ב-<a href="https://code.claude.com/docs/en/chrome" target="_blank" rel="noopener"><bdi>Claude in Chrome</bdi></a>, שמתקינים כתוסף לדפדפן. כשהוא מגיע למסך כניסה, הוא עוצר כדי שתיכנסו בעצמכם. גם שם קלוד פותח רק עמודים שבדקתם שלא מוצגת בהם סיסמה, וזה תלוי בראוטר.</li>
     <li><strong>מופיעה הודעה על אישור אבטחה?</strong> עוצרים. בודקים מול היצרן או הספק מה הכתובת הנכונה ואיך נכנסים.</li>
   </ul>
   <h3>לא יודעים את סיסמת הניהול</h3>

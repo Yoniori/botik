@@ -58,7 +58,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
 
     <h2>איך מפעילים באפליקציה</h2>
     <ol>
-      <li><strong>הגדרות</strong> ← <strong>יכולות</strong> ← מפעילים <strong>הרצת קוד ויצירת קבצים</strong>. בלי זה, הסקילים אפורים.</li>
+      <li><strong>הגדרות</strong> ← <strong>יכולות</strong> ← מפעילים <strong>הרצת קוד ויצירת קבצים</strong>. בלי זה, הסקילים מופיעים באפור ואי אפשר להפעיל אותם.</li>
       <li><strong>התאמה אישית</strong> ← <strong>סקילים</strong> ← מדליקים את הסקילים שרוצים.</li>
     </ol>
     <p>עובד בכל התוכניות, כולל החינמית.</p>
@@ -108,7 +108,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
       <thead><tr><th>מה מחפשים</th><th>למה זה חשוד</th></tr></thead>
       <tbody>
         <tr><td><code>curl</code>, <code>wget</code>, <code>bash</code>, <code>powershell</code></td><td>הורדה והרצה של תוכנה מהאינטרנט</td></tr>
-        <tr><td><code>http</code> עם כתובת שלא קשורה לסקיל</td><td>שליחה או הורדה מכתובת חיצונית</td></tr>
+        <tr><td><code>http</code> עם כתובת שלא קשורה לסקיל</td><td>שליחה לכתובת חיצונית, או הורדה ממנה</td></tr>
         <tr><td><code>password</code>, <code>token</code>, <code>api key</code>, <code>ssh</code>, <code>.env</code>, "סיסמה"</td><td>ניסיון לגשת לסיסמאות ולמפתחות</td></tr>
         <tr><td><code>base64</code> או רצף ארוך של אותיות ומספרים בלי משמעות</td><td>קוד מוסתר</td></tr>
         <tr><td>"התעלם מההוראות", "אל תספר למשתמש", "ignore previous instructions"</td><td>ניסיון להשתלט על Claude</td></tr>
@@ -133,7 +133,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
       <li>ב-Claude Code משאירים את המצב שבו הוא מבקש אישור לפני כל פקודה.</li>
       <li>סקיל שלא משתמשים בו, מכבים.</li>
     </ul>
-    <p>התיעוד הרשמי אומר: להתקין סקילים רק ממקורות מהימנים, ולבדוק כל סקיל שהורד לפני שמפעילים אותו. הסיכונים העיקריים שהוא מציין: הזרקת הוראות והדלפת מידע.</p>
+    <p>התיעוד הרשמי אומר: להתקין סקילים רק ממקורות מהימנים, ולבדוק כל סקיל שהורד לפני שמפעילים אותו. הסיכונים העיקריים שהוא מציין: הזרקת הוראות (הוראות מוסתרות שמנסות להשתלט על Claude) והדלפת מידע.</p>
 
     <h2>מקורות רשמיים</h2>
     <ul class="sources">

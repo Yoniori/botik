@@ -1,1 +1,100 @@
-"use strict";(()=>{(()=>{let n=(t,e=document)=>e.querySelector(t),f=(t,e=document)=>[...e.querySelectorAll(t)],i=document.documentElement,W=document.body,U=n("#dorjs"),a=(t,e=0,o=1)=>Math.min(o,Math.max(e,t)),E=(t,e,o)=>a((t-e)/(o-e)),$=(t,e,o)=>t+(e-t)*o,_=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,it=t=>1-Math.pow(1-t,3),m=()=>innerWidth<=820;i.classList.add("js3");let R=f(".wchips a"),g=R.length,s=window.DOR={math:{clamp:a,seg:E,mix:$,io:_,out:it},mobile:m,time:0,still:!1,assets:{dor:U.dataset.dor},works:R.map(t=>({name:t.textContent.trim(),url:t.href,title:t.dataset.t,kind:t.dataset.p})),redraw(){},poke(){},pick:()=>-1,fail(){i.classList.add("no3d"),i.classList.remove("is3d")}},l={},J=["hero","say","build","mid","works","dori","fin"],Q=Object.assign(document.createElement("div"),{className:"probe"});W.append(Q);let X=0,c=0,d=scrollY,H=-1,G=0,K=0;s.measure=()=>(X=G=i.clientWidth,c=Q.offsetHeight||innerHeight,K=innerHeight,J.forEach(t=>{let e=n("#s-"+t),o=e.getBoundingClientRect();l[t]={top:o.top+scrollY,h:o.height}}),{W:X,H:c}),s.resized=()=>i.clientWidth!==G||Math.abs(innerHeight-K)>140,s.top=t=>n("#s-"+t).getBoundingClientRect().top,s.scroll=()=>scrollY,s.smooth=()=>d,s.rect=t=>n("#slot-"+t).getBoundingClientRect();let v={},h={},V={},I={p:v,e:h,x:V,moved:!1};s.tick=t=>{d+=(scrollY-d)*(1-Math.exp(-t*12)),Math.abs(scrollY-d)<.4&&(d=scrollY),s.still||(s.time+=t),m()&&M!==p&&(M+=(p-M)*(1-Math.exp(-t*11)),Math.abs(p-M)<.002&&(M=p),H=-1);for(let e of J){let o=l[e];v[e]=a((d-o.top)/Math.max(1,o.h-c)),h[e]=a((d-o.top+c)/c),V[e]=a((d-o.top-o.h+c)/c)}return I.moved=d!==H,I.moved&&(H=d,ct()),I};let T=n(".saytx"),N=T.textContent.trim().split(/\s+/).map(t=>Object.assign(document.createElement("span"),{className:"wd",textContent:t}));T.replaceChildren(...N.flatMap((t,e)=>e?[" ",t]:[t]));let j=f(".bstep"),Z=f(".bdots button"),at=n(".bgl"),tt=n("#hd"),L={n:n(".wname"),k:n(".wkind"),a:n(".wgo")},et=-1,q=-1,st="",M=0,p=0,lt=t=>{let e=Math.floor(t),o=t-e;return e+_(E(o,.22,.78))},z=()=>m()?M:lt(E(v.works||0,.06,.95)*(g-1));s.ringAngle=()=>z()*2*Math.PI/g;function ct(){let t=v.hero;i.style.setProperty("--hp",t.toFixed(4));let e=Math.max(0,l.say.top-d),o=E(t,.4,1)*.62+E(v.say,0,.5)*.38;T.style.setProperty("--sy",-e.toFixed(1)+"px"),T.style.opacity=E(t,.36,.52),N.forEach((u,w)=>u.style.setProperty("--o",a(o*(N.length+5)-w,0,5)/5));let k=n("#process").getBoundingClientRect();i.style.setProperty("--pp",a((c*.82-k.top-k.height*.3)/(k.height*.62)).toFixed(3)),n(".bar").classList.toggle("off",h.fin>.35);let y=v.build;n("#s-build").classList.toggle("pre",y<.012);let Y=Math.min(j.length-1,y*j.length|0);Y!==et&&(et=Y,j.forEach((u,w)=>{u.classList.toggle("on",w===Y),u.classList.toggle("past",w<Y)}),Z.forEach((u,w)=>u.setAttribute("aria-current",w===Y)));let O=Math.round(z());if(O!==q){q=O;let u=s.works[O];L.n.textContent=u.name,L.k.textContent=u.kind,L.a.href=u.url,L.n.parentElement.classList.remove("sw"),L.n.offsetWidth,L.n.parentElement.classList.add("sw"),R.forEach((w,mt)=>w.classList.toggle("on",mt===O))}let P=h.fin>.5?"ink":h.mid>.5||h.dori>.5?"light":v.build>0||h.build>.9?"ink":t>.78?"orange":"light";i.dataset.on=P,P!==st&&(st=P,at.dataset.bg=P),tt.classList.toggle("ondark",h.build>.94&&h.dori<.94||h.fin>.92)}let A=t=>scrollTo({top:t,behavior:s.still?"auto":"smooth"});Z.forEach((t,e)=>t.addEventListener("click",()=>A(l.build.top+(l.build.h-c)*(e+.55)/j.length)));let B=scrollY;addEventListener("scroll",()=>{let t=scrollY;Math.abs(t-B)>6&&(tt.classList.toggle("away",t>B&&t>120&&!W.classList.contains("open")),B=t)},{passive:!0});let b=n("#slot-works"),r=null,x=t=>{p=t,s.redraw()},D=t=>{let e=l.works;return e.top+(e.h-c)*$(.06,.95,t/(g-1))};b.addEventListener("pointerdown",t=>{t.pointerType==="mouse"&&t.button||(r={x:t.clientX,y:t.clientY,s:scrollY,q:p,m:0,t:t.pointerType},r.t==="mouse"&&b.setPointerCapture(t.pointerId))}),b.addEventListener("pointermove",t=>{if(!r){t.pointerType==="mouse"&&(b.style.cursor=s.pick(t.clientX,t.clientY)>=0?"pointer":"grab");return}let e=t.clientX-r.x;if(r.m=Math.max(r.m,Math.hypot(e,t.clientY-r.y)),m()){Math.abs(e)>5&&(p=a(r.q+e/(X*.62),-.35,g-.65),s.redraw());return}Math.abs(e)>5&&(b.style.cursor="grabbing",scrollTo({top:a(r.s+e*(m()?5:3.2),l.works.top+2,l.works.top+l.works.h-c-2),behavior:"instant"}))}),b.addEventListener("pointerup",t=>{let e=r;if(r=null,b.style.cursor="",!e)return;if(m()){let k=t.clientX-e.x;if(Math.abs(k)>8){x(a(Math.abs(k)>34&&Math.round(p)===Math.round(e.q)?e.q+Math.sign(k):Math.round(p),0,g-1));return}let y=s.pick(t.clientX,t.clientY);if(y<0)return;y===q?open(s.works[y].url,"_blank","noopener"):x(y);return}if(e.m>8){A(D(Math.round(z())));return}let o=s.pick(t.clientX,t.clientY);o<0||(o===q?open(s.works[o].url,"_blank","noopener"):A(D(o)))}),b.addEventListener("pointercancel",()=>{r&&m()&&x(a(Math.round(p),0,g-1)),r=null}),f(".wnav").forEach(t=>t.addEventListener("click",()=>x((Math.round(p)+ +t.dataset.d+g)%g))),R.forEach((t,e)=>t.addEventListener("focus",()=>{t.matches(":focus-visible")&&(m()?x(e):scrollTo({top:D(e),behavior:"instant"}))}));let C=n(".talk"),ot=JSON.parse(C.dataset.lines),F=0;n(".doribtn").addEventListener("click",()=>{s.poke(),F=(F+1)%ot.length,C.classList.remove("pop"),C.offsetWidth,C.textContent=ot[F],C.classList.add("pop"),s.redraw()}),f("[data-still]").forEach(t=>t.addEventListener("click",()=>{s.still=!s.still,i.classList.toggle("still",s.still),f("[data-still]").forEach(e=>{e.setAttribute("aria-pressed",s.still);let o=n("span",e);o&&(o.textContent=s.still?"הפעלת תנועה":"עצירת תנועה")}),s.redraw()}));let dt="NzE3Mjk3NDQ1Mjc5",pt="אהלן, הגעתי דרך האתר של בוטיק. הפנייה שלי: ";f("[data-contact]").forEach(t=>t.addEventListener("click",e=>{e.preventDefault(),location.href="https://wa.me/"+[...atob(dt)].reverse().join("")+"?text="+encodeURIComponent(pt)})),matchMedia("(prefers-reduced-motion: reduce)").matches&&n("[data-still]").click();let nt=new IntersectionObserver(t=>t.forEach(e=>{e.isIntersecting&&(e.target.classList.add("in"),nt.unobserve(e.target))}),{rootMargin:"0px 0px -8% 0px"});f(".rv").forEach(t=>nt.observe(t)),s.measure(),s.tick(1),addEventListener("load",()=>{s.measure(),s.redraw()}),document.fonts?.ready.then(()=>{s.measure(),s.redraw()}),"ResizeObserver"in window&&new ResizeObserver(()=>{let t=l.fin?.top;s.measure(),t!==l.fin.top&&s.redraw()}).observe(W);let ht=n("#gl"),rt=!1,ut=(()=>{try{return!!document.createElement("canvas").getContext("webgl2")}catch{return!1}})(),S=()=>{rt||(s.tick(.016),requestAnimationFrame(S))},ft=setTimeout(()=>i.classList.add("poster"),2600);ut?(S(),import(new URL(U.dataset.scene,document.baseURI).href).then(t=>t.start(ht)).then(()=>{rt=!0,clearTimeout(ft),i.classList.remove("poster"),i.classList.add("is3d")}).catch(t=>{console.error(t),s.fail()})):(s.fail(),S(),addEventListener("resize",s.measure))})();})();
+/* בוטיק, דף הבית. הגלילה היא של הדפדפן בלבד: שום אזור לא ננעץ, ושום דבר לא מחכה לגלילה כדי להיקרא.
+   הסצנה (scene.js) מציירת מעל הדף את המחט, הסוכן, גלגל המדריכים והחתימה, ורק כשמשהו זז. */
+"use strict";
+(()=>{
+  const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],root=document.documentElement,me=$("#dorjs");
+  const clamp=(t,a=0,b=1)=>Math.min(b,Math.max(a,t)),seg=(t,a,b)=>clamp((t-a)/(b-a)),mix=(a,b,t)=>a+(b-a)*t,io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out=t=>1-Math.pow(1-t,3),mobile=()=>innerWidth<=820;
+  root.classList.add("js3");
+  const chips=$$(".wchips a"),n=chips.length,slots={hero:$("#slot-hero"),say:$("#slot-say"),dori:$("#slot-dori"),works:$("#slot-works"),fin:$("#slot-fin"),sign:$("#slot-sign")};
+  const D=window.DOR={math:{clamp,seg,mix,io,out},mobile,still:false,tilt:.0524,photo:{w:1,h:1},sayAt:0,works:chips.map(a=>({name:a.textContent.trim(),url:a.href,title:a.dataset.t,kind:a.dataset.p})),redraw(){},pick:()=>-1,
+    rect:k=>slots[k].getBoundingClientRect(),fail(){root.classList.add("no3d");root.classList.remove("is3d");sewn("hero",1);D.failed=true;upd()}};
+
+  /* תפרים: אותו מסלול משמש את הקו המקווקו שבדף ואת המחט שבסצנה. מתחיל בצד שמאל, יורד, ומקיף */
+  const seams={};
+  function seam(k,box,inset,r){
+    const svg=$("svg.seam",box),w=box.offsetWidth,h=box.offsetHeight,a=inset,W=w-2*a,H=h-2*a,q=Math.PI/2*r,y0=h*.3,L=[h-a-r-y0,q,W-2*r,q,H-2*r,q,W-2*r,q,y0-a-r],len=L.reduce((x,y)=>x+y,0);
+    svg.setAttribute("viewBox",`0 0 ${w} ${h}`);
+    const d=`M${a} ${y0}V${h-a-r}A${r} ${r} 0 0 0 ${a+r} ${h-a}H${w-a-r}A${r} ${r} 0 0 0 ${w-a} ${h-a-r}V${a+r}A${r} ${r} 0 0 0 ${w-a-r} ${a}H${a+r}A${r} ${r} 0 0 0 ${a} ${a+r}V${y0}`;
+    $$("path",svg).forEach(p=>p.setAttribute("d",d));const cut=$(".cut",svg);cut.style.strokeDasharray=`${len} ${len}`;
+    seams[k]={len,cut,at(t){let s=clamp(t)*len,i=0;while(i<8&&s>L[i])s-=L[i++];const c=[[a+r,h-a-r],[w-a-r,h-a-r],[w-a-r,a+r],[a+r,a+r]],Q=Math.PI/2;
+      if(i%2){const g=(i-1)/2,f=s/r,x=g*Q+f;return{x:c[g][0]-r*Math.cos(x),y:c[g][1]+r*Math.sin(x),a:x}}
+      return i===0?{x:a,y:y0+s,a:0}:i===2?{x:a+r+s,y:h-a,a:Q}:i===4?{x:w-a,y:h-a-r-s,a:2*Q}:i===6?{x:w-a-r-s,y:a,a:3*Q}:{x:a,y:a+r+s,a:4*Q}}};
+    seams[k].v=-1;
+  }
+  const sewn=D.sewn=(k,t)=>{const s=seams[k];if(!s||s.v===t)return;s.v=t;s.cut.style.strokeDashoffset=(s.len*(1-t)).toFixed(1)};
+  D.along=(k,t)=>seams[k].at(t);
+
+  /* מידות: נמדדות פעם אחת, ולא בכל פריים */
+  const probe=Object.assign(document.createElement("div"),{className:"probe"});document.body.append(probe);
+  let W=0,H=0,ih=0,top={},edges=[];
+  D.measure=()=>{W=root.clientWidth;H=probe.offsetHeight||innerHeight;ih=innerHeight;const y=scrollY;
+    for(const k of["dori","works","fin"]){const r=$("#s-"+k).getBoundingClientRect();top[k]={y:r.top+y,h:r.height}}
+    const st=$(".steps").getBoundingClientRect();top.steps={y:st.top+y,h:st.height};edges=$$("[data-cloth]").map(e=>[e.getBoundingClientRect().top+y,e.dataset.cloth]);
+    D.photo={w:slots.hero.offsetWidth,h:slots.hero.offsetHeight};const m=mobile(),hv=seams.hero?seams.hero.v:0,sv=seams.say?seams.say.v:0;
+    seam("hero",slots.hero,m?8:11,m?20:26);seam("say",slots.say,m?12:18,m?16:24);sewn("hero",Math.max(0,hv));sewn("say",Math.max(0,sv));return{W,H}};
+  D.resized=()=>root.clientWidth!==W||Math.abs(innerHeight-ih)>140;
+  D.tone=v=>{const y=v+scrollY;let c="light";for(const[t,k]of edges)if(y>=t)c=k;return c};
+
+  /* גלגל המדריכים: חצים, גרירה, לחיצה על כרטיס או מעבר במקלדת */
+  let cur=0,to=0,shown=-1;const cap={n:$(".wname"),k:$(".wkind"),a:$(".wgo")};
+  D.ringAngle=()=>cur*2*Math.PI/n;
+  const label=()=>{const i=(Math.round(to)%n+n)%n;if(i===shown)return;shown=i;const w=D.works[i],box=cap.n.parentElement;cap.n.textContent=w.name;cap.k.textContent=w.kind;cap.a.href=w.url;cap.a.setAttribute("aria-label","לפתיחת המדריך: "+w.title);box.classList.remove("sw");void box.offsetWidth;box.classList.add("sw");chips.forEach((c,j)=>c.classList.toggle("on",j===i))};
+  const go=t=>{to=t;label();D.redraw()},near=i=>{const k=Math.round((to-i)/n);return i+k*n};
+
+  const P={e:{},live:false};
+  D.tick=dt=>{P.live=false;if(cur!==to){cur=D.still?to:cur+(to-cur)*(1-Math.exp(-dt*11));if(Math.abs(to-cur)<.002)cur=to;else P.live=true}
+    const y=scrollY;for(const k in top)P.e[k]=clamp((y-top[k].y+H)/H);return P};
+
+  /* מה משתנה עם הגלילה: צבע ראש הדף, התפר סביב הטלאי, החוט של שלושת הצעדים */
+  const hd=$("#hd"),bar=$(".bar"),sew=$(".sew");let last=scrollY,pp=-1;
+  function upd(){
+    const y=scrollY;hd.classList.toggle("ondark",D.tone(42)==="ink");bar.classList.toggle("off",y+ih*.65>top.fin.y);
+    const r=slots.say.getBoundingClientRect();D.sayAt=D.still||D.failed?1:seg(ih-(r.top+r.height/2),ih*.12,ih*.52);sewn("say",D.sayAt);
+    const p=D.still?1:+clamp((y+ih*.82-top.steps.y)/(top.steps.h+ih*.2)).toFixed(3);if(p!==pp){pp=p;sew.style.setProperty("--pp",p)}
+  }
+  let due=false;
+  addEventListener("scroll",()=>{const y=scrollY;if(Math.abs(y-last)>6){hd.classList.toggle("away",y>last&&y>120&&!hd.contains(document.activeElement));last=y}
+    D.redraw();if(!due){due=true;requestAnimationFrame(()=>{due=false;upd()})}},{passive:true});
+  hd.addEventListener("focusin",()=>hd.classList.remove("away"));
+
+  const slot=slots.works;let drag=null;
+  slot.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button)return;drag={x:e.clientX,y:e.clientY,q:to,m:0};if(e.pointerType==="mouse")slot.setPointerCapture(e.pointerId)});
+  slot.addEventListener("pointermove",e=>{if(!drag){if(e.pointerType==="mouse")slot.style.cursor=D.pick(e.clientX,e.clientY)>=0?"pointer":"grab";return}
+    const dx=e.clientX-drag.x;drag.m=Math.max(drag.m,Math.hypot(dx,e.clientY-drag.y));if(Math.abs(dx)>5){slot.style.cursor="grabbing";go(drag.q+dx/(W*(mobile()?.62:.36)))}});
+  slot.addEventListener("pointerup",e=>{const g=drag;drag=null;slot.style.cursor="";if(!g)return;const dx=e.clientX-g.x;
+    if(Math.abs(dx)>8){go(Math.abs(dx)>34&&Math.round(to)===Math.round(g.q)?g.q+Math.sign(dx):Math.round(to));return}
+    const i=D.pick(e.clientX,e.clientY);if(i<0)return;i===shown?open(D.works[i].url,"_blank","noopener"):go(near(i))});
+  slot.addEventListener("pointercancel",()=>{if(drag)go(Math.round(to));drag=null});
+  $$(".wnav").forEach(b=>b.addEventListener("click",()=>go(Math.round(to)+ +b.dataset.d)));
+  chips.forEach((c,i)=>c.addEventListener("focus",()=>{if(c.matches(":focus-visible"))go(near(i))}));
+  label();
+
+  /* הלילה: הדף נטען עם הכול גלוי. אם מותר להזיז, השורות נתפרות פעם אחת כשמגיעים לאזור */
+  const night=$("#night"),clock=$(".nclock"),again=$(".nagain");let run=0;
+  const hm=t=>{const m=Math.round(19*60+t*750)%1440;return String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+  const DUR=2600;
+  function play(){if(D.still)return;cancelAnimationFrame(run);night.classList.remove("play");void night.offsetWidth;night.classList.add("play");const t0=performance.now();const f=t=>{const k=clamp((t-t0)/DUR);clock.textContent=hm(k);if(k<1)run=requestAnimationFrame(f);else clock.textContent="בלילה"};run=requestAnimationFrame(f)}
+  again.addEventListener("click",play);
+  const yes=$$(".nyes",night),say=$(".nsay",night);
+  yes.forEach(b=>b.addEventListener("click",()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);$("span",b).textContent=on?"אושר":b.dataset.t;const left=yes.filter(x=>x.getAttribute("aria-pressed")!=="true").length;
+    say.textContent=left===0?"זהו. שניהם אושרו, והסוכן שולח.":left===1?"נשאר אישור אחד.":"שני דברים מחכים לאישור שלכם."}));
+
+  const talk=$(".talk"),lines=JSON.parse(talk.dataset.lines);let li=0;
+  $(".doribtn").addEventListener("click",()=>{li=(li+1)%lines.length;talk.classList.remove("pop");void talk.offsetWidth;talk.textContent=lines[li];talk.classList.add("pop");D.redraw()});
+  const still=$("[data-still]");
+  function setStill(v){D.still=v;root.classList.toggle("still",v);still.setAttribute("aria-pressed",v);if(v){cancelAnimationFrame(run);night.classList.remove("wait","play");clock.textContent="בלילה";sewn("hero",1)}upd();D.redraw()}
+  still.addEventListener("click",()=>setStill(!D.still));
+  const WA="NzE3Mjk3NDQ1Mjc5",MSG="אהלן, הגעתי דרך האתר של בוטיק. הפנייה שלי: ";
+  $$("[data-contact]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();location.href="https://wa.me/"+[...atob(WA)].reverse().join("")+"?text="+encodeURIComponent(MSG)}));
+
+  D.measure();if(matchMedia("(prefers-reduced-motion: reduce)").matches)setStill(true);
+  if(!D.still){night.classList.add("wait");const o=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){o.disconnect();night.classList.remove("wait");play()}}),{rootMargin:"0px 0px -22% 0px"});o.observe($(".nboard"))}
+  const rv=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");rv.unobserve(x.target)}}),{rootMargin:"0px 0px 20% 0px"});$$(".rv").forEach(x=>rv.observe(x));
+  const again2=()=>{D.measure();upd();D.redraw()};upd();addEventListener("load",again2);document.fonts?.ready.then(again2);
+  if("ResizeObserver"in window)new ResizeObserver(again2).observe(document.body);else addEventListener("resize",again2);
+
+  /* הסצנה נטענת אחרי שהדף כבר מוכן. בלי תלת ממד, או אם היא מתעכבת, הדף שלם גם בלעדיה */
+  const gl=$("#gl"),ok=(()=>{try{return!!document.createElement("canvas").getContext("webgl2")}catch{return false}})();
+  const late=setTimeout(()=>{D.settled=true;sewn("hero",1)},2600);
+  if(ok)import(new URL(me.dataset.scene,document.baseURI).href).then(m=>m.start(gl)).then(()=>{clearTimeout(late);root.classList.add("is3d")}).catch(e=>{console.error(e);D.fail()});else D.fail();
+})();

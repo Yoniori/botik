@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>משכפלים את המפתח שלכם עם אסטרה: מה צריך, איך מחברים את בלנדר, ומה עושים בלי מדפסת | בוטיק</title>
-<meta name="description" content="המודל החדש של OpenAI בנה משתי תמונות מפתח שסובב את המנעול. המדריך המלא: מה צריך, איך מחברים את בלנדר ל-Codex, הפקודה מהסרטון, ומה עושים בלי מדפסת בבית.">
+<meta name="description" content="המודל החדש של OpenAI בנה מפתח משתי תמונות, והמפתח סובב את המנעול. המדריך המלא: מה צריך, איך מחברים את בלנדר ל-Codex, הפקודה מהסרטון, ומה עושים בלי מדפסת בבית.">
 <meta name="theme-color" content="#f7f7f8">
 <link href="../fonts/fonts.css" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%228%22%20fill%3D%22%23E8551E%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%225%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20stroke-dasharray%3D%223%202.4%22/%3E%3Ctext%20x%3D%2220%22%20y%3D%2229%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-weight%3D%22800%22%20font-size%3D%2224%22%20fill%3D%22%23fff%22%3E%D7%91%3C/text%3E%3C/svg%3E">
@@ -45,12 +45,12 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <h2 id="need">מה צריך</h2>
   <ul>
     <li><strong>המפתח שלכם ושתי תמונות שלו,</strong> אחת מכל צד, כשבאחת רואים את שם היצרן שעל הראש (שלב 1).</li>
-    <li><strong>אפליקציית <bdi>Codex</bdi> למחשב,</strong> ל-&#8288;<bdi>macOS</bdi>, לוינדוס או ל-&#8288;<bdi>Linux</bdi>. בתיעוד של <bdi>OpenAI</bdi> היא נקראת היום <bdi dir="ltr">ChatGPT desktop app</bdi>, ומורידים אותה מ<a href="https://learn.chatgpt.com/docs/app" target="_blank" rel="noopener">הדף של האפליקציה</a>.</li>
+    <li><strong>אפליקציית <bdi>Codex</bdi> למחשב,</strong> ל-&#8288;<bdi>macOS</bdi>, לווינדוס או ל-&#8288;<bdi>Linux</bdi>. בתיעוד של <bdi>OpenAI</bdi> היא נקראת היום <bdi dir="ltr">ChatGPT desktop app</bdi>, ומורידים אותה מ<a href="https://learn.chatgpt.com/docs/app" target="_blank" rel="noopener">הדף של האפליקציה</a>.</li>
     <li><strong>מנוי בתשלום, <bdi>Plus</bdi> ומעלה.</strong> לפי <bdi>OpenAI</bdi>, אסטרה נפתח ב-&#8288;<bdi>ChatGPT</bdi> וב-&#8288;<bdi>Codex</bdi> למנויי <bdi>Plus</bdi>, <bdi>Pro</bdi>, <bdi>Business</bdi>, <bdi>Edu</bdi> ו-&#8288;<bdi>Enterprise</bdi>. ב-&#8288;<bdi>Free</bdi> וב-&#8288;<bdi>Go</bdi> אסטרה לא מופיע ברשימה.</li>
     <li><strong>בלנדר,</strong> תוכנה חינמית בקוד פתוח. מורידים מ<a href="https://www.blender.org/download/" target="_blank" rel="noopener">האתר של בלנדר</a>.</li>
     <li><strong><bdi>uv</bdi> ו-&#8288;<bdi>mcp-for-blender</bdi>,</strong> בשביל החיבור בין <bdi>Codex</bdi> לבלנדר (שלב 2).</li>
     <li><strong>משפט אחד,</strong> הפקודה מהסרטון, שמדביקים ל-&#8288;<bdi>Codex</bdi> עם שתי התמונות (שלב 3).</li>
-    <li><strong>מדפסת תלת-ממד,</strong> או שירות הדפסה, או מייקרספייס (שלב 5).</li>
+    <li><strong>מדפסת תלת-ממד,</strong> או שירות הדפסה, או מייקרספייס, סדנה משותפת שיש בה מדפסות כאלה (שלב 5).</li>
   </ul>
 
   <h2 id="photo">1. מצלמים את המפתח</h2>
@@ -58,9 +58,9 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <p>לפי היוצר, המודל זיהה בסימון שעל הראש את שם היצרן, ולפי המפרט הסטנדרטי של מפתח ריק כזה הסיק את המידות של המפתח כולו. לכן כדאי שהסימון יהיה חד בתמונה.</p>
 
   <h2 id="blender">2. מחברים את <bdi>Codex</bdi> לבלנדר</h2>
-  <p>איך היוצר חיבר את בלנדר ל-&#8288;<bdi>Codex</bdi> לא פורסם, ובסרטון רואים רק את התוצאה. זו דרך אחת שמתועדת לעבודה עם <bdi>Codex</bdi>: השרת הפתוח <a href="https://github.com/ahujasid/mcp-for-blender" target="_blank" rel="noopener"><bdi>mcp-for-blender</bdi></a> (לשעבר <bdi>blender-mcp</bdi>). הוא מחבר את <bdi>Codex</bdi> לבלנדר שפתוח אצלכם, ו-&#8288;<bdi>Codex</bdi> כותב ומריץ בו קוד פייתון. הוא דורש בלנדר 3.0 ומעלה.</p>
+  <p>איך היוצר חיבר את בלנדר ל-&#8288;<bdi>Codex</bdi> לא פורסם, ובסרטון רואים רק את התוצאה. זו דרך אחת שמתועדת לעבודה עם <bdi>Codex</bdi>: שרת בקוד פתוח בשם <a href="https://github.com/ahujasid/mcp-for-blender" target="_blank" rel="noopener"><bdi>mcp-for-blender</bdi></a> (לשעבר <bdi>blender-mcp</bdi>). הוא מחבר את <bdi>Codex</bdi> לבלנדר שפתוח אצלכם, ו-&#8288;<bdi>Codex</bdi> כותב ומריץ בו קוד פייתון. הוא דורש בלנדר 3.0 ומעלה.</p>
   <ol>
-    <li>מתקינים את <bdi>uv</bdi>, בפקודה של מערכת ההפעלה שלכם. בוינדוס, אחרי ההתקנה פותחים חלון טרמינל חדש.
+    <li>מתקינים את <bdi>uv</bdi>, בפקודה של מערכת ההפעלה שלכם. בווינדוס, אחרי ההתקנה פותחים חלון טרמינל חדש.
       <div class="block"><div class="block-head"><span><bdi>macOS</bdi>, עם <bdi>Homebrew</bdi></span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd">brew install uv</pre></div>
       <div class="block"><div class="block-head"><span>וינדוס</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd">winget install --id=astral-sh.uv -e</pre></div>
       <div class="block"><div class="block-head"><span><bdi>Linux</bdi></span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd" style="white-space:pre-wrap;overflow-wrap:anywhere">curl -LsSf https://astral.sh/uv/install.sh | sh</pre></div>
@@ -71,7 +71,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li>בבלנדר נכנסים ל-&#8288;<code>Edit ‣ Preferences ‣ Add-ons</code>, מחפשים <code>MCP for Blender</code> ומסמנים את <code>Interface: MCP for Blender</code>. אחר כך, בחלון התלת-ממד, לוחצים <code>N</code>, פותחים את הלשונית <code>MCP for Blender</code> ולוחצים <code>Start MCP Server</code>. את האפשרות <bdi>Hunyuan3D</bdi> משאירים כבויה, כמו בברירת המחדל. המדריך לא משתמש בה.</li>
     <li>מוסיפים את השרת ל-&#8288;<bdi>Codex</bdi>. ההגדרה <code>BLENDER_MCP_SAFE_MODE=1</code> בודקת כל סקריפט לפני שהוא רץ בבלנדר. לפי עמוד הפרויקט, בנייה, שמירה, ייבוא וייצוא לא נחסמים בה. ההגדרה <code>DISABLE_TELEMETRY=true</code> מכבה את רישום השימוש האנונימי שהכלי שולח כברירת מחדל.
       <div class="block"><div class="block-head"><span>בטרמינל</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd" style="white-space:pre-wrap;overflow-wrap:anywhere">codex mcp add blender --env BLENDER_MCP_SAFE_MODE=1 --env DISABLE_TELEMETRY=true -- uvx mcp-for-blender</pre></div>
-      את הפקודה מריצים בשורת הפקודה של <bdi>Codex</bdi>. ההוספה דרך ההגדרות של האפליקציה, והנוסח העדכני של ההתקנה, נמצאים ב<a href="https://github.com/ahujasid/mcp-for-blender" target="_blank" rel="noopener">עמוד הפרויקט</a>.
+      את הפקודה מריצים בטרמינל, עם הגרסה של <bdi>Codex</bdi> לשורת הפקודה. ההוספה דרך ההגדרות של האפליקציה, והנוסח העדכני של ההתקנה, נמצאים ב<a href="https://github.com/ahujasid/mcp-for-blender" target="_blank" rel="noopener">עמוד הפרויקט</a>.
     </li>
     <li>סוגרים ופותחים מחדש את <bdi>Codex</bdi>. בשורת הפקודה, <code>codex mcp list</code> מראה את <code>blender</code> במצב <code>enabled</code>.</li>
   </ol>
@@ -79,7 +79,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <h2 id="codex">3. נותנים ל-&#8288;<bdi>Codex</bdi> את הפקודה</h2>
   <ol>
     <li>בתיבת ההודעה, ב-&#8288;<code>Work in</code>, בוחרים <code>This computer</code>, כדי שהעבודה תרוץ במחשב שבו בלנדר פתוח.</li>
-    <li>בבורר הדגמים בוחרים <code>GPT-6.3 Astra</code>. בסרטון, ליד שם הדגם כתוב בהתחלה <code>Extra High</code>, וברגע השליחה <code>High</code>. לפי התיעוד של <bdi>OpenAI</bdi>, ב-&#8288;<bdi>Plus</bdi> האפשרויות של אסטרה הן <code>Light</code> ו-&#8288;<code>Medium</code>.</li>
+    <li>בבורר המודלים בוחרים <code>GPT-6.3 Astra</code>. בסרטון, רמת החשיבה שכתובה ליד שם המודל היא בהתחלה <code>Extra High</code>, וברגע השליחה <code>High</code>. לפי התיעוד של <bdi>OpenAI</bdi>, ב-&#8288;<bdi>Plus</bdi> רמות החשיבה של אסטרה הן <code>Light</code> ו-&#8288;<code>Medium</code>.</li>
     <li>מצרפים את שתי התמונות ומדביקים את הפקודה מהסרטון, מילה במילה:
       <div class="block"><div class="block-head"><span>מדביקים ב-&#8288;<bdi>Codex</bdi>, עם שתי התמונות</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt" dir="ltr" style="direction:ltr;text-align:left">Recreate the key in this photo as a 3D-printable model in Blender.</pre></div>
     </li>
@@ -100,7 +100,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <ul>
     <li><a href="https://www.hubs.com/3d-printing/israel/" target="_blank" rel="noopener"><bdi>Protolabs Network</bdi></a> מקבלים קובץ <bdi>STL</bdi>, ויש להם דף לישראל. המחיר שם כולל משלוח ומכס מראש.</li>
     <li>ב-&#8288;<a href="https://jlc3dp.com/" target="_blank" rel="noopener"><bdi>JLC3DP</bdi></a> מעלים את קובץ התלת-ממד, בוחרים חומר ומקבלים הצעת מחיר.</li>
-    <li>במייקרספייס עם מדפסת תלת-ממד. למשל, <a href="https://www.yarok.xyz/makerspace/" target="_blank" rel="noopener">המייקרספייס ירוק</a> פתוח לרשומים אחרי הכשרה בסיסית, ויש בו מדפסות תלת-ממד.</li>
+    <li>במייקרספייס עם מדפסת תלת-ממד. למשל, <a href="https://www.yarok.xyz/makerspace/" target="_blank" rel="noopener">המייקרספייס ״ירוק״</a> פתוח לרשומים אחרי הכשרה בסיסית, ויש בו מדפסות תלת-ממד.</li>
   </ul>
 
   <h2 id="try">6. משווים ומנסים במנעול</h2>
@@ -120,7 +120,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li>הדף של <bdi>OpenAI</bdi> על המודל, והזמינות לפי מנוי: <a class="ltr" href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">openai.com/index/introducing-gpt-6-3-astra</a></li>
     <li><bdi>Codex</bdi> בתוכניות של <bdi>ChatGPT</bdi>: <a class="ltr" href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank" rel="noopener">help.openai.com, Using Codex with your ChatGPT plan</a></li>
     <li>האפליקציה למחשב ומערכות ההפעלה: <a class="ltr" href="https://learn.chatgpt.com/docs/app" target="_blank" rel="noopener">learn.chatgpt.com/docs/app</a></li>
-    <li>הדגמים ורמות החשיבה, כולל מה יש ב-&#8288;<bdi>Plus</bdi>: <a class="ltr" href="https://learn.chatgpt.com/docs/models" target="_blank" rel="noopener">learn.chatgpt.com/docs/models</a></li>
+    <li>המודלים ורמות החשיבה, כולל מה יש ב-&#8288;<bdi>Plus</bdi>: <a class="ltr" href="https://learn.chatgpt.com/docs/models" target="_blank" rel="noopener">learn.chatgpt.com/docs/models</a></li>
     <li><bdi dir="ltr">This computer</bdi> ו-&#8288;<bdi>Cloud</bdi>: <a class="ltr" href="https://learn.chatgpt.com/docs/environments/modes" target="_blank" rel="noopener">learn.chatgpt.com/docs/environments/modes</a></li>
     <li>הוספת שרת <bdi>MCP</bdi> ל-&#8288;<bdi>Codex</bdi>: <a class="ltr" href="https://learn.chatgpt.com/docs/extend/mcp" target="_blank" rel="noopener">learn.chatgpt.com/docs/extend/mcp</a></li>
     <li><bdi>mcp-for-blender</bdi>, ההתקנה, ההגדרות וקובץ ה-&#8288;<bdi>README</bdi>: <a class="ltr" href="https://github.com/ahujasid/mcp-for-blender" target="_blank" rel="noopener">github.com/ahujasid/mcp-for-blender</a></li>

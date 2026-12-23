@@ -46,7 +46,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li>מקלידים <bdi dir="ltr">/</bdi> בתחילת ההודעה, ומתחילים לכתוב את השם. התפריט מסנן לבד, ו-<bdi>Enter</bdi> מפעיל את הפקודה המסומנת.</li>
     <li>מה שכותבים אחרי שם הפקודה עובר אליה. למשל <bdi dir="ltr">/plan</bdi> ואחריו מה רוצים לתכנן.</li>
     <li>לא כל פקודה מופיעה אצל כולם. זה תלוי במחשב, בתוכנית ובסביבה. מה שלא זמין לכם פשוט לא יופיע בתפריט.</li>
-    <li><strong>חלק מהפקודות עובדות רק בטרמינל.</strong> פקודה שפותחת חלון הגדרות בטרמינל ואין לה צורה עם טקסט, כמו <bdi dir="ltr">/permissions</bdi>, לא זמינה בלשונית <bdi>Code</bdi> של האפליקציה. <bdi dir="ltr">/config</bdi> שם פותחת את ההגדרות של האפליקציה. ויש גם הפך: <bdi dir="ltr">/motion</bdi> עובדת באפליקציה ובענן, ולא בטרמינל.</li>
+    <li><strong>חלק מהפקודות עובדות רק בטרמינל.</strong> פקודה שרק פותחת חלון הגדרות בטרמינל, כמו <bdi dir="ltr">/permissions</bdi>, לא זמינה בלשונית <bdi>Code</bdi> של האפליקציה. הפקודה <bdi dir="ltr">/config</bdi> פותחת שם את ההגדרות של האפליקציה. ויש גם מקרה הפוך: <bdi dir="ltr">/motion</bdi> עובדת באפליקציה ובענן, ולא בטרמינל.</li>
     <li>הרשימה משתנה עם הגרסאות. בכל רגע אפשר להקליד <bdi dir="ltr">/help</bdi> ולראות מה זמין אצלכם.</li>
   </ul>
   <p>מהסרטון: <a href="#c-claude-in-chrome"><bdi dir="ltr">/claude-in-chrome</bdi></a> · <a href="#c-schedule"><bdi dir="ltr">/schedule</bdi></a> · <a href="#c-goal"><bdi dir="ltr">/goal</bdi></a> · <a href="#c-deep-research"><bdi dir="ltr">/deep-research</bdi></a> · <a href="#c-remote-control"><bdi dir="ltr">/remote-control</bdi></a> · <a href="#hituch"><bdi dir="ltr">/חיתוך</bdi></a></p>
@@ -60,13 +60,13 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li id="c-goal"><strong><bdi dir="ltr">/goal</bdi></strong> קובעת יעד, וקלוד ממשיך לעבוד עד שהיעד מתקיים. <span class="ex">לדוגמה: <bdi dir="ltr">/goal</bdi> כל הבדיקות עוברות</span></li>
     <li id="c-deep-research"><strong><bdi dir="ltr">/deep-research</bdi></strong> מחקר עמוק: הרבה חיפושים ברשת, בדיקה של המקורות זה מול זה, ודוח עם הפניות. <span class="ex">לדוגמה: <bdi dir="ltr">/deep-research</bdi> מה המתחרים שלי גובים על משלוח</span></li>
     <li><strong><bdi dir="ltr">/background</bdi></strong> מעבירה את כל השיחה לעבוד ברקע, ומשחררת את הטרמינל. <span class="ex">לדוגמה: <bdi dir="ltr">/background</bdi> תסיים את התיקון ותריץ את הבדיקות</span></li>
-    <li><strong><bdi dir="ltr">/fork</bdi></strong> מעתיקה את השיחה לסשן חדש שעובד ברקע, ואתם ממשיכים כאן. <span class="ex">לדוגמה: <bdi dir="ltr">/fork</bdi> תנסה גרסה כהה של הדף</span></li>
+    <li><strong><bdi dir="ltr">/fork</bdi></strong> מעתיקה את השיחה לסשן חדש, כלומר שיחה נפרדת, שעובד ברקע, ואתם ממשיכים כאן. <span class="ex">לדוגמה: <bdi dir="ltr">/fork</bdi> תנסה גרסה כהה של הדף</span></li>
     <li id="c-subtask"><strong><bdi dir="ltr">/subtask</bdi></strong> שולחת משימה צדדית לסוכן שעובד ברקע, והתשובה חוזרת לשיחה הזאת. <span class="ex">לדוגמה: <bdi dir="ltr">/subtask</bdi> תמצא איפה בקוד נשלח המייל ללקוח</span></li>
     <li><strong><bdi dir="ltr">/tasks</bdi></strong> מראה את כל מה שרץ ברקע בשיחה הזאת. <span class="ex">לדוגמה: <bdi dir="ltr">/tasks</bdi></span></li>
     <li><strong><bdi dir="ltr">/stop</bdi></strong> עוצרת סשן שרץ ברקע, ושומרת את מה שנעשה. <span class="ex">לדוגמה: <bdi dir="ltr">/stop</bdi></span></li>
     <li><strong><bdi dir="ltr">/batch</bdi></strong> מפרקת שינוי גדול בקוד לחלקים, ומריצה כל חלק בנפרד במקביל. <span class="ex">לדוגמה: <bdi dir="ltr">/batch</bdi> תעביר את כל הקבצים בתיקייה <bdi dir="ltr">src</bdi> ל-<bdi>TypeScript</bdi></span></li>
     <li><strong><bdi dir="ltr">/workflows</bdi></strong> מראה את ההתקדמות של תהליכים גדולים שרצים ברקע, ומאפשרת לעצור ולהמשיך אותם. <span class="ex">לדוגמה: <bdi dir="ltr">/workflows</bdi></span></li>
-    <li><strong><bdi dir="ltr">/autofix-pr</bdi></strong> פותחת סשן בענן ששומר על בקשת המיזוג בגיטהאב, ומתקן כשבדיקה נופלת או כשמגיעה הערה. <span class="ex">לדוגמה: <bdi dir="ltr">/autofix-pr</bdi> תתקן רק שגיאות עיצוב קוד</span></li>
+    <li><strong><bdi dir="ltr">/autofix-pr</bdi></strong> פותחת סשן בענן שעוקב אחרי בקשת המיזוג בגיטהאב, ומתקן כשבדיקה נופלת או כשמגיעה הערה. <span class="ex">לדוגמה: <bdi dir="ltr">/autofix-pr</bdi> תתקן רק שגיאות עיצוב קוד</span></li>
     <li><strong><bdi dir="ltr">/teleport</bdi></strong> מושכת סשן שרץ בענן אל הטרמינל שלכם. <span class="ex">לדוגמה: <bdi dir="ltr">/teleport</bdi></span></li>
     <li><strong><bdi dir="ltr">/remote-env</bdi></strong> בוחרת את סביבת הענן שבה ירוצו סשנים שתפתחו מהטרמינל. <span class="ex">לדוגמה: <bdi dir="ltr">/remote-env</bdi></span></li>
     <li><strong><bdi dir="ltr">/web-setup</bdi></strong> מחברת את חשבון הגיטהאב שלכם לסשנים בענן. <span class="ex">לדוגמה: <bdi dir="ltr">/web-setup</bdi></span></li>
@@ -81,8 +81,8 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li><strong><bdi dir="ltr">/motion</bdi></strong> יוצרת אנימציה לפי תיאור. רק בחשבון <bdi>Team</bdi> או <bdi>Enterprise</bdi>, באפליקציה או בענן. <span class="ex">לדוגמה: <bdi dir="ltr">/motion</bdi> הסבר קצר איך עובד המנוי שלנו</span></li>
     <li><strong><bdi dir="ltr">/dataviz</bdi></strong> נותנת לקלוד כללים לגרפים ולדשבורדים ברורים, עם צבעים שגם עיוורי צבעים רואים. <span class="ex">לדוגמה: <bdi dir="ltr">/dataviz</bdi> גרף של המכירות לפי חודש</span></li>
     <li><strong><bdi dir="ltr">/artifacts</bdi></strong> מראה את הדפים שיצרתם או ששיתפו אתכם, ומאפשרת לצרף אחד לשיחה או לפתוח אותו. <span class="ex">לדוגמה: <bdi dir="ltr">/artifacts</bdi></span></li>
-    <li><strong><bdi dir="ltr">/artifact-capabilities</bdi></strong> טוענת לקלוד את מה שדף שהוא מפרסם יכול לעשות, כמו לקרוא מהחיבורים שלכם. <span class="ex">לדוגמה: <bdi dir="ltr">/artifact-capabilities</bdi></span></li>
-    <li><strong><bdi dir="ltr">/artifact-diagramming</bdi></strong> טוענת לקלוד כללים לתרשימים ברורים בתוך דפים. <span class="ex">לדוגמה: <bdi dir="ltr">/artifact-diagramming</bdi></span></li>
+    <li><strong><bdi dir="ltr">/artifact-capabilities</bdi></strong> מסבירה לקלוד מה דף שהוא מפרסם יכול לעשות, כמו לקרוא מידע מהחיבורים שלכם. <span class="ex">לדוגמה: <bdi dir="ltr">/artifact-capabilities</bdi></span></li>
+    <li><strong><bdi dir="ltr">/artifact-diagramming</bdi></strong> נותנת לקלוד כללים לתרשימים ברורים בתוך דפים. <span class="ex">לדוגמה: <bdi dir="ltr">/artifact-diagramming</bdi></span></li>
     <li><strong><bdi dir="ltr">/design-sync</bdi></strong> מעלה את מערכת העיצוב של הפרויקט, ברכיבי <bdi>React</bdi>, ל-<bdi>claude.ai</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/design-sync</bdi></span></li>
     <li><strong><bdi dir="ltr">/design consent</bdi></strong> נותנת לקלוד גישה ל-<bdi>Claude Design</bdi>, ו-<bdi dir="ltr">/design revoke</bdi> מבטלת אותה. <span class="ex">לדוגמה: <bdi dir="ltr">/design consent</bdi></span></li>
     <li><strong><bdi dir="ltr">/design-login</bdi></strong> מתחברת לאתר הנפרד של <bdi>Claude Design</bdi>, כשהפקודות של העיצוב מבקשות. האתר הנפרד נסגר עד 14 בדצמבר 2026. <span class="ex">לדוגמה: <bdi dir="ltr">/design-login</bdi></span></li>
@@ -130,7 +130,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li><strong><bdi dir="ltr">/verify</bdi></strong> בונה ומפעילה את האפליקציה, ובודקת שהשינוי עושה את מה שהוא צריך. <span class="ex">לדוגמה: <bdi dir="ltr">/verify</bdi></span></li>
     <li><strong><bdi dir="ltr">/run-skill-generator</bdi></strong> מלמדת את <bdi dir="ltr">/run</bdi> ואת <bdi dir="ltr">/verify</bdi> איך מפעילים את הפרויקט שלכם. <span class="ex">לדוגמה: <bdi dir="ltr">/run-skill-generator</bdi></span></li>
     <li><strong><bdi dir="ltr">/ship</bdi></strong> שומרת ומעלה את העבודה, פותחת בקשת מיזוג בגיטהאב, בודקת אותה ומתקנת לפי ההערות. <span class="ex">לדוגמה: <bdi dir="ltr">/ship</bdi></span></li>
-    <li><strong><bdi dir="ltr">/steward</bdi></strong> שומרת על בקשת מיזוג פתוחה ומתקנת לפי הערות ובדיקות, בלי הבדיקה ש-<bdi dir="ltr">/ship</bdi> עושה קודם. <span class="ex">לדוגמה: <bdi dir="ltr">/steward</bdi></span></li>
+    <li><strong><bdi dir="ltr">/steward</bdi></strong> עוקבת אחרי בקשת מיזוג פתוחה ומתקנת לפי הערות ובדיקות, בלי הבדיקה ש-<bdi dir="ltr">/ship</bdi> עושה קודם. <span class="ex">לדוגמה: <bdi dir="ltr">/steward</bdi></span></li>
     <li><strong><bdi dir="ltr">/install-github-app</bdi></strong> מתקינה את האפליקציה של קלוד במאגר בגיטהאב. <span class="ex">לדוגמה: <bdi dir="ltr">/install-github-app</bdi></span></li>
   </ul>
   <p class="note">המקור: <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">רשימת הפקודות</a></p>
@@ -153,10 +153,10 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li><strong><bdi dir="ltr">/hooks</bdi></strong> מראה את הפעולות האוטומטיות שמוגדרות לרוץ לפני או אחרי פעולות של קלוד. <span class="ex">לדוגמה: <bdi dir="ltr">/hooks</bdi></span></li>
     <li><strong><bdi dir="ltr">/update-config</bdi></strong> מתארים במילים שינוי בהגדרות, וקלוד עורך את הקובץ. <span class="ex">לדוגמה: <bdi dir="ltr">/update-config</bdi> תאשר תמיד הרצה של <bdi dir="ltr">npm test</bdi></span></li>
     <li><strong><bdi dir="ltr">/fewer-permission-prompts</bdi></strong> עוברת על השיחות הקודמות, ומאשרת מראש פעולות קריאה שחוזרות, כדי שיהיו פחות שאלות. <span class="ex">לדוגמה: <bdi dir="ltr">/fewer-permission-prompts</bdi></span></li>
-    <li><strong><bdi dir="ltr">/claude-api</bdi></strong> טוענת לקלוד חומר עזר על ה-<bdi>API</bdi> של קלוד, לפי שפת הפרויקט. <span class="ex">לדוגמה: <bdi dir="ltr">/claude-api cost-optimize</bdi></span></li>
+    <li><strong><bdi dir="ltr">/claude-api</bdi></strong> נותנת לקלוד חומר עזר על ה-<bdi>API</bdi> של קלוד, לפי שפת הפרויקט. <span class="ex">לדוגמה: <bdi dir="ltr">/claude-api cost-optimize</bdi></span></li>
     <li><strong><bdi dir="ltr">/claude-approvals</bdi></strong> עורכת או מסבירה את חוקי האישור של <bdi>Claude Approvals</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/claude-approvals</bdi> תסביר מה נבדק לפני מיזוג</span></li>
-    <li><strong><bdi dir="ltr">/plugin-authoring</bdi></strong> טוענת לקלוד את ההוראות לכתיבת שינוי בממשק או בהתנהגות של קלוד קוד. <span class="ex">לדוגמה: <bdi dir="ltr">/plugin-authoring</bdi></span></li>
-    <li><strong><bdi dir="ltr">/workflow-authoring</bdi></strong> טוענת לקלוד את ההוראות לכתיבת תהליכים גדולים שמחלקים עבודה להרבה סוכנים. <span class="ex">לדוגמה: <bdi dir="ltr">/workflow-authoring</bdi></span></li>
+    <li><strong><bdi dir="ltr">/plugin-authoring</bdi></strong> נותנת לקלוד את ההוראות לכתיבת שינוי בממשק או בהתנהגות של קלוד קוד. <span class="ex">לדוגמה: <bdi dir="ltr">/plugin-authoring</bdi></span></li>
+    <li><strong><bdi dir="ltr">/workflow-authoring</bdi></strong> נותנת לקלוד את ההוראות לכתיבת תהליכים גדולים שמחלקים עבודה להרבה סוכנים. <span class="ex">לדוגמה: <bdi dir="ltr">/workflow-authoring</bdi></span></li>
   </ul>
   <p class="note">המקור: <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">רשימת הפקודות</a></p>
 
@@ -165,7 +165,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li id="c-remote-control"><strong><bdi dir="ltr">/remote-control</bdi></strong> ממשיכים את השיחה הזאת ממכשיר אחר, דרך <bdi>claude.ai</bdi>. צריך מנוי ל-<bdi>claude.ai</bdi>. גם <bdi dir="ltr">/rc</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/remote-control</bdi></span></li>
     <li><strong><bdi dir="ltr">/mobile</bdi></strong> מציגה קוד <bdi>QR</bdi> להורדת האפליקציה של קלוד לטלפון. <span class="ex">לדוגמה: <bdi dir="ltr">/mobile</bdi></span></li>
     <li><strong><bdi dir="ltr">/desktop</bdi></strong> ממשיכה את השיחה באפליקציה של קלוד במחשב. גם <bdi dir="ltr">/app</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/desktop</bdi></span></li>
-    <li id="c-voice"><strong><bdi dir="ltr">/voice</bdi></strong> מדליקה הכתבה בקול. צריך חשבון <bdi>claude.ai</bdi> ומיקרופון במחשב, ולא עובדת בסשן בענן. עברית לא ברשימת השפות שלה, אז מכתיבים בשפה אחרת, כמו אנגלית. <span class="ex">לדוגמה: <bdi dir="ltr">/voice hold</bdi></span></li>
+    <li id="c-voice"><strong><bdi dir="ltr">/voice</bdi></strong> מדליקה הכתבה בקול. צריך חשבון <bdi>claude.ai</bdi> ומיקרופון במחשב, והיא לא עובדת בסשן בענן. עברית לא ברשימת השפות שלה, אז מכתיבים בשפה אחרת, כמו אנגלית. <span class="ex">לדוגמה: <bdi dir="ltr">/voice hold</bdi></span></li>
     <li><strong><bdi dir="ltr">/cd</bdi></strong> מעבירה את השיחה לתיקייה אחרת, בלי לאבד אותה. <span class="ex">לדוגמה: <bdi dir="ltr">/cd ~/projects/site</bdi></span></li>
     <li><strong><bdi dir="ltr">/add-dir</bdi></strong> נותנת לקלוד גישה לעוד תיקייה. <span class="ex">לדוגמה: <bdi dir="ltr">/add-dir ~/Documents/invoices</bdi></span></li>
   </ul>
@@ -201,7 +201,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li><strong><bdi dir="ltr">/upgrade</bdi></strong> פותחת את הדף לשדרוג התוכנית. <span class="ex">לדוגמה: <bdi dir="ltr">/upgrade</bdi></span></li>
     <li><strong><bdi dir="ltr">/login</bdi></strong> ו-<strong><bdi dir="ltr">/logout</bdi></strong> מתחברות לחשבון ומתנתקות ממנו. <span class="ex">לדוגמה: <bdi dir="ltr">/login</bdi></span></li>
     <li><strong><bdi dir="ltr">/access</bdi></strong> מראה לאילו תוכניות אימות החשבון שלכם שייך. <span class="ex">לדוגמה: <bdi dir="ltr">/access</bdi></span></li>
-    <li><strong><bdi dir="ltr">/passes</bdi></strong> משתפת שבוע של קלוד קוד עם חברים, אם החשבון שלכם זכאי. <span class="ex">לדוגמה: <bdi dir="ltr">/passes</bdi></span></li>
+    <li><strong><bdi dir="ltr">/passes</bdi></strong> נותנת לחברים שלכם שבוע של קלוד קוד, אם החשבון שלכם זכאי. <span class="ex">לדוגמה: <bdi dir="ltr">/passes</bdi></span></li>
   </ul>
   <p class="note">המקור: <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">רשימת הפקודות</a></p>
 
@@ -215,7 +215,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li><strong><bdi dir="ltr">/restart</bdi></strong> מפעילה מחדש את קלוד קוד וחוזרת לשיחה, כדי שעדכון ייכנס. גם <bdi dir="ltr">/update</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/restart</bdi></span></li>
     <li><strong><bdi dir="ltr">/bug</bdi></strong> מדווחת על תקלה. אתם בוחרים כמה מהשיחה לצרף, ומאשרים לפני שליחה. גם <bdi dir="ltr">/share</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/bug</bdi> ההעתקה לא עובדת</span></li>
     <li><strong><bdi dir="ltr">/feedback</bdi></strong> שולחת משוב על קלוד קוד. <span class="ex">לדוגמה: <bdi dir="ltr">/feedback</bdi> הייתי שמח לעוד ערכות צבע</span></li>
-    <li><strong><bdi dir="ltr">/heapdump</bdi></strong> שומרת תמונה של הזיכרון, כשקלוד קוד צורך יותר מדי. לא מופיעה בתפריט, כותבים אותה במלואה. <span class="ex">לדוגמה: <bdi dir="ltr">/heapdump</bdi></span></li>
+    <li><strong><bdi dir="ltr">/heapdump</bdi></strong> שומרת תמונת מצב של הזיכרון, כשקלוד קוד צורך יותר מדי ממנו. לא מופיעה בתפריט, כותבים אותה במלואה. <span class="ex">לדוגמה: <bdi dir="ltr">/heapdump</bdi></span></li>
     <li><strong><bdi dir="ltr">/setup-bedrock</bdi></strong> ו-<strong><bdi dir="ltr">/setup-vertex</bdi></strong> מגדירות עבודה דרך הענן של אמזון או של גוגל. <span class="ex">לדוגמה: <bdi dir="ltr">/setup-bedrock</bdi></span></li>
     <li><strong><bdi dir="ltr">/radio</bdi></strong> פותחת רדיו לו-פיי בדפדפן. <span class="ex">לדוגמה: <bdi dir="ltr">/radio</bdi></span></li>
     <li><strong><bdi dir="ltr">/stickers</bdi></strong> בודקת אם יש מדבקות של קלוד קוד. <span class="ex">לדוגמה: <bdi dir="ltr">/stickers</bdi></span></li>
@@ -246,9 +246,9 @@ disable-model-invocation: true
   </ol>
 
   <h3 id="hituch">דוגמה מתקדמת: <bdi dir="ltr">/חיתוך</bdi></h3>
-  <p>נותנים לה סרטון, והיא חותכת ממנו את השתיקות ואת הטייקים הכפולים, ושומרת קובץ חדש ליד המקור. היא מתמללת בעברית, ומחפשת גם ״אממ״ ומילים דומות: אותן היא רק מסמנת בתוכנית, וחותכת אם מאשרים. היא בנויה למק.</p>
+  <p>נותנים לה סרטון, והיא חותכת ממנו את השתיקות ואת הטייקים הכפולים, ושומרת קובץ חדש ליד המקור. היא מתמללת בעברית, ומחפשת גם ״אממ״ ומילים דומות: אותן היא רק מסמנת בתוכנית החיתוך שהיא מראה לכם, וחותכת אם מאשרים. היא בנויה למק.</p>
   <ol>
-    <li><strong>מתקינים את הכלים שהיא צריכה.</strong> השורה הראשונה מתקינה את <bdi>ffmpeg</bdi>, שחותך וידאו, ואת <bdi>whisper-cli</bdi>, שמתמלל. השנייה מורידה מודל תמלול לעברית של <bdi>ivrit.ai</bdi>, כ-1.6 ג׳יגה. צריך <bdi>Homebrew</bdi>.
+    <li><strong>מתקינים את הכלים שהיא צריכה.</strong> השורה הראשונה מתקינה את <bdi>ffmpeg</bdi>, שחותך וידאו, ואת <bdi>whisper-cli</bdi>, שמתמלל. השנייה מורידה מודל תמלול לעברית של <bdi>ivrit.ai</bdi>, כ-1.6 ג׳יגה. צריך <bdi>Homebrew</bdi>, תוכנה שמתקינה כלים במק דרך הטרמינל.
       <div class="block"><div class="block-head"><span>מדביקים בטרמינל</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd">brew install ffmpeg whisper.cpp
 mkdir -p ~/models/whisper && curl -L -o ~/models/whisper/ivrit-large-v3-turbo.bin https://huggingface.co/ivrit-ai/whisper-large-v3-turbo-ggml/resolve/main/ggml-model.bin</pre></div></li>
     <li><strong>יוצרים את הסקיל:</strong>
@@ -282,7 +282,7 @@ disable-model-invocation: true
     <li>מתחת לקווים כותבים את ההוראות, בעברית רגילה, כמו שהייתם מסבירים לעובד.</li>
     <li>בשם התיקייה לא משתמשים ב-<bdi dir="ltr">&lt;</bdi>, ב-<bdi dir="ltr">&gt;</bdi>, בשני רווחים רצופים, או ברווח בהתחלה או בסוף. אחרת הפקודה לא נטענת.</li>
   </ul>
-  <p class="note">המקור: <a href="https://code.claude.com/docs/en/skills#create-your-first-skill" target="_blank" rel="noopener">יצירת סקיל ראשון</a>, <a href="https://code.claude.com/docs/en/skills#characters-a-skill-name-cant-hold" target="_blank" rel="noopener">תווים שאסור בשם</a>, <a href="https://code.claude.com/docs/en/skills#pass-arguments-to-skills" target="_blank" rel="noopener">העברת טקסט לפקודה</a>, <a href="https://code.claude.com/docs/en/skills#live-change-detection" target="_blank" rel="noopener">סקיל חדש בלי הפעלה מחדש</a>, <a href="https://formulae.brew.sh/formula/whisper.cpp" target="_blank" rel="noopener"><bdi>whisper.cpp</bdi> ב-<bdi>Homebrew</bdi></a>, <a href="https://github.com/ggml-org/whisper.cpp#word-level-timestamp-experimental" target="_blank" rel="noopener">זמן לכל מילה ב-<bdi>whisper-cli</bdi></a>, <a href="https://huggingface.co/ivrit-ai/whisper-large-v3-turbo-ggml" target="_blank" rel="noopener">המודל העברי של <bdi>ivrit.ai</bdi></a>, <a href="https://ffmpeg.org/ffmpeg-filters.html#silencedetect" target="_blank" rel="noopener"><bdi>silencedetect</bdi></a> ו<a href="https://ffmpeg.org/ffmpeg-filters.html#concat" target="_blank" rel="noopener"><bdi>concat</bdi></a></p>
+  <p class="note">המקור: <a href="https://code.claude.com/docs/en/skills#create-your-first-skill" target="_blank" rel="noopener">יצירת סקיל ראשון</a>, <a href="https://code.claude.com/docs/en/skills#characters-a-skill-name-cant-hold" target="_blank" rel="noopener">תווים שאסור בשם</a>, <a href="https://code.claude.com/docs/en/skills#pass-arguments-to-skills" target="_blank" rel="noopener">העברת טקסט לפקודה</a>, <a href="https://code.claude.com/docs/en/skills#live-change-detection" target="_blank" rel="noopener">סקיל חדש בלי הפעלה מחדש</a>, <a href="https://formulae.brew.sh/formula/whisper.cpp" target="_blank" rel="noopener"><bdi>whisper.cpp</bdi> ב-<bdi>Homebrew</bdi></a>, <a href="https://github.com/ggml-org/whisper.cpp#word-level-timestamp-experimental" target="_blank" rel="noopener">זמן לכל מילה ב-<bdi>whisper-cli</bdi></a>, <a href="https://huggingface.co/ivrit-ai/whisper-large-v3-turbo-ggml" target="_blank" rel="noopener">המודל העברי של <bdi>ivrit.ai</bdi></a>, <a href="https://ffmpeg.org/ffmpeg-filters.html#silencedetect" target="_blank" rel="noopener"><bdi>silencedetect</bdi></a> ו-<a href="https://ffmpeg.org/ffmpeg-filters.html#concat" target="_blank" rel="noopener"><bdi>concat</bdi></a></p>
 
   <h2 id="sources">המקורות העיקריים</h2>
   <ul class="sources">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>חמישה דברים ב-Vibe Coding | בוטיק</title>
+<title>חמישה דברים שצריך לדעת ב-Vibe Coding | בוטיק</title>
 <meta name="description" content="למה קישור של localhost לא נפתח אצל חבר, וחמישה כלים ל-Vibe Coding עם קלוד קוד: איך מתקינים, ופרומפט לכל שלב.">
 <meta name="theme-color" content="#f7f7f8">
 <link href="../fonts/fonts.css" rel="stylesheet">
@@ -29,14 +29,14 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <div class="wrap">
     <span class="kw" style="--n:6.0">תוספים</span>
     <h1>חמישה דברים שצריך לדעת ב-<bdi>Vibe Coding</bdi></h1>
-    <p>חמישה דברים שצריך לדעת כשבונים עם קלוד קוד, והכלי שעוזר בכל אחד מהם. הם מסודרים לפי שלבי הבנייה, ולכל שלב יש פרומפט להעתקה. מחליפים את [סוג האפליקציה] במה שאתם בונים.</p>
+    <p><bdi>Vibe Coding</bdi> זה לבנות אפליקציה בשיחה עם <bdi>AI</bdi>. הנה חמישה דברים שצריך לדעת כשבונים ככה עם קלוד קוד, והכלי שעוזר בכל אחד מהם. הם מסודרים לפי שלבי הבנייה, ולכל שלב יש פרומפט להעתקה. מחליפים את [סוג האפליקציה] במה שאתם בונים.</p>
     <span class="checked">נבדק מול התיעוד הרשמי ב-29.11.2026. את הכלים לא התקנתי, ואת הפרומפטים לא הרצתי.</span>
   </div>
 </div>
 
 <main class="wrap" id="main">
   <h2 id="localhost">למה הקישור לא נפתח אצל חבר?</h2>
-  <p><code>localhost</code> פירושו "המכשיר הזה". כשאתם פותחים <code>localhost:3000</code>, הדפדפן פונה לאפליקציה שרצה במחשב שלכם. כשחבר פותח את אותו קישור, הדפדפן שלו מחפש אותה במכשיר שלו (מחשב או טלפון), והיא לא שם. המספר 3000 הוא ה"דלת" שהאפליקציה מקשיבה בה, והוא יכול להיות אחר.</p>
+  <p><code>localhost</code> פירושו "המכשיר הזה". כשאתם פותחים <code>localhost:3000</code>, הדפדפן פונה לאפליקציה שרצה במחשב שלכם. כשחבר פותח את אותו קישור, הדפדפן שלו מחפש אותה במכשיר שלו (מחשב או טלפון), והיא לא שם. המספר 3000 הוא ה"דלת" שדרכה נכנסים לאפליקציה, והוא יכול להיות אחר.</p>
   <p>כדי שחבר יוכל לפתוח, מעלים את האפליקציה לשרת באינטרנט ושולחים את הקישור החדש. זה <a href="#part-5">הדבר החמישי</a>. ארבעת הכלים הראשונים עוזרים לבנות ולבדוק, אבל לא פותחים את הקישור.</p>
 
   <div class="needs">
@@ -46,7 +46,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
       <li><strong>תיקייה חדשה לפרויקט,</strong> ונתונים מומצאים כל עוד בונים.</li>
       <li><strong>חשבון <bdi>Supabase</bdi> וחשבון <bdi>Vercel</bdi>.</strong> מתחברים אליהם בדפדפן.</li>
       <li><strong>בשביל <bdi>playwright</bdi> ו-<bdi>vercel</bdi>:</strong> <bdi>Node.js</bdi> גרסה 20 ומעלה. ל-<bdi>playwright</bdi> צריך גם דפדפן מתאים, ול-<bdi>vercel</bdi> גם <bdi>Bun</bdi>.</li>
-      <li><strong>בשביל <bdi>security-guidance</bdi>:</strong> <bdi>git</bdi> ו-<bdi>Python</bdi> גרסה 3.7 ומעלה. לבדיקה המעמיקה צריך 3.10 ומעלה. בהפעלה הראשונה התוסף מוריד רכיב נוסף, ולכן צריך גם <bdi>pip</bdi> וחיבור לאינטרנט.</li>
+      <li><strong>בשביל <bdi>security-guidance</bdi>:</strong> <bdi>git</bdi> (כלי ששומר גרסאות של הקוד) ו-<bdi>Python</bdi> גרסה 3.7 ומעלה. לבדיקה המעמיקה צריך 3.10 ומעלה. בהפעלה הראשונה התוסף מוריד רכיב נוסף, ולכן צריך גם <bdi>pip</bdi> וחיבור לאינטרנט.</li>
     </ul>
   </div>
 
@@ -81,7 +81,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   </ul>
 
   <h2 id="install">התקנה מהאפליקציה למחשב</h2>
-  <p>כולם בשוק התוספים הרשמי של אנתרופיק, ואת כולם מתקינים כתוספים, גם כשיש בפנים סקיל או חיבור. אנתרופיק כתבה את <bdi>frontend-design</bdi> ואת <bdi>security-guidance</bdi>. את <bdi>playwright</bdi> כתבה <bdi>Microsoft</bdi>, ואת השניים האחרים כתבו <bdi>Supabase</bdi> ו-<bdi>Vercel</bdi>.</p>
+  <p>כל חמשת הכלים נמצאים בשוק התוספים הרשמי של אנתרופיק, ואת כולם מתקינים כתוספים, גם כשיש בפנים סקיל או חיבור. אנתרופיק כתבה את <bdi>frontend-design</bdi> ואת <bdi>security-guidance</bdi>. את <bdi>playwright</bdi> כתבה <bdi>Microsoft</bdi>, ואת השניים האחרים כתבו <bdi>Supabase</bdi> ו-<bdi>Vercel</bdi>.</p>
   <ol>
     <li>באפליקציה של קלוד למחשב פותחים את הלשונית <strong><bdi>Code</bdi></strong>, ומתחילים סשן מקומי בתיקייה של הפרויקט.</li>
     <li>לוחצים על <strong>+</strong> ליד תיבת הכתיבה, ואז על <strong><bdi>Add plugins</bdi></strong>. אם כתוב שם <strong><bdi>Plugins</bdi></strong>, לוחצים עליו ואז על <strong><bdi>Browse plugins</bdi></strong>. אם אין, על <strong><bdi>Manage plugins</bdi></strong>.</li>
@@ -138,7 +138,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
 אל תתקן עדיין. תציג לי את הבעיות, ותחכה לאישור. אחרי התיקון תחזור על אותן בדיקות.</pre></div>
 
   <h3 id="part-4">4. אבטחה: <bdi>security-guidance</bdi></h3>
-  <p><strong>תוסף.</strong> גם בקוד שעובד יכולות להיות פרצות. התוסף מחפש בעיות נפוצות בשינויים שקלוד עושה בקוד, ומחזיר לו אותן לתיקון. הוא עובד לבד, לא חוסם כתיבה, ויכול גם לפספס. הבדיקות שמשתמשות במודל שולחות אליו את השינויים ואת תוכן הקבצים הרלוונטיים, כברירת מחדל לאנתרופיק. הן רצות על <bdi>Opus</bdi> כברירת מחדל, ונספרות במכסה שלכם.</p>
+  <p><strong>תוסף.</strong> גם בקוד שעובד יכולות להיות פרצות. התוסף מחפש בעיות נפוצות בשינויים שקלוד עושה בקוד, ומחזיר לו אותן לתיקון. הוא עובד לבד, לא חוסם כתיבה, ויכול גם לפספס. הבדיקות שמשתמשות במודל שולחות אליו את השינויים ואת תוכן הקבצים הרלוונטיים. כברירת מחדל המידע נשלח לאנתרופיק. הבדיקות רצות על <bdi>Opus</bdi> כברירת מחדל, ונספרות במכסה שלכם.</p>
   <p>הפרומפט לא מפעיל את התוסף. הוא מבקש מקלוד בדיקה נוספת, של כל התיקייה:</p>
   <div class="block"><div class="block-head"><span>פרומפט 4: אבטחה</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">לפני שמעלים לאוויר, תבדוק את כל הקוד בתיקייה, ולא רק את השינוי האחרון:
 1. האם סיסמה או מפתח סודי כתובים בקוד או נשלחים לדפדפן?
@@ -168,7 +168,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <h2 id="phone">בודקים לפני ששולחים לחבר</h2>
   <ol>
     <li>משתמשים ב-<bdi>production domain</bdi> שקלוד מצא אחרי ההעלאה, ולא בקישור שפקודת ההעלאה החזירה. בודקים שהוא לא מתחיל ב-<code>localhost</code> או ב-<code>127.0.0.1</code>, גם אם לפניהם כתוב <code>http://</code>.</li>
-    <li>פותחים אותו בחלון פרטי, בלי להתחבר ל-<bdi>Vercel</bdi>, וממשיכים רק אם הוא נפתח. אם מופיע מסך התחברות של <bdi>Vercel</bdi>, מבקשים מקלוד להסביר מה מוגדר, בלי לשנות הרשאות בלי אישור. מסך התחברות של האפליקציה עצמה יכול להיות תקין.</li>
+    <li>פותחים אותו בחלון פרטי, בלי להתחבר ל-<bdi>Vercel</bdi>, וממשיכים רק אם הוא נפתח. אם מופיע מסך התחברות של <bdi>Vercel</bdi>, מבקשים מקלוד להסביר מה מוגדר, ולא לשנות הרשאות בלי אישור. מסך התחברות של האפליקציה עצמה יכול להיות תקין.</li>
     <li>מוסיפים פריט מומצא, מרעננים ורואים שהוא נשאר.</li>
     <li>אם יש מידע פרטי, בודקים שאי אפשר לראות אותו בלי להתחבר, וגם לא ממשתמש מומצא אחר.</li>
     <li>שולחים לחבר ושואלים: "נפתח לך?"</li>

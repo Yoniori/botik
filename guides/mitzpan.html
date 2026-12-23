@@ -44,14 +44,14 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li><strong>שאלות מתוך קלוד:</strong> קלוד יכול לשאול את המפה איפה לחפש. גם כשיש מפה, הוא עדיין יכול לקרוא קבצים.</li>
   </ul>
   <h3>למי זה מתאים?</h3>
-  <p>כך כתוב בהוראות ש-<bdi>Graphify</bdi> נותן למודל. לא מדדתי את זה.</p>
+  <p>הרשימה כאן לקוחה מההוראות ש-<bdi>Graphify</bdi> נותן למודל. לא מדדתי את זה.</p>
   <ul>
     <li><strong>מתאים</strong> כשיש הרבה שאלות על אותו פרויקט, כשהפרויקט גדול או לא מוכר, או כשצריך להבין קשרים שחיפוש טקסט לא מראה.</li>
     <li><strong>פחות מתאים</strong> לשאלה אחת, כמו "איפה הפונקציה הזאת מוגדרת?", בפרויקט בגודל רגיל. לפי ההוראות, שם חיפוש רגיל מהיר יותר.</li>
   </ul>
 
   <h2 id="guide">המדריך</h2>
-  <p>הפקודות לפי התיעוד הרשמי של <bdi>Graphify</bdi> ושל <bdi>uv</bdi>, נקרא ב-30.11.2026. קיבוע הגרסה הוא בחירה שלנו.</p>
+  <p>הפקודות הן לפי התיעוד הרשמי של <bdi>Graphify</bdi> ושל <bdi>uv</bdi>, נכון ל-30.11.2026. הבחירה להתקין גרסה מסוימת היא שלנו.</p>
   <h3>מה צריך לפני שמתחילים</h3>
   <ul>
     <li><strong>קלוד קוד:</strong> אם עוד אין לכם, מתחילים מ<a href="hatkana.html">מדריך ההתקנה</a>. ב<a href="matkon.html">מדריך הסקילים</a> מוסבר מה זה סקיל.</li>
@@ -71,7 +71,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
 
   <h3>2. מתקינים את <bdi>Graphify</bdi></h3>
   <ul>
-    <li><strong>שם החבילה:</strong> <code>graphifyy</code>, עם שתי <bdi>y</bdi> בסוף. לפי ה-<bdi>README</bdi>, חבילות אחרות ב-<bdi>PyPI</bdi> ששמן מתחיל ב-<code>graphify</code> לא קשורות לפרויקט. יחד עם החבילה יורדים גם רכיבים נוספים שהיא צריכה.</li>
+    <li><strong>שם החבילה:</strong> <code>graphifyy</code>, עם שתי <bdi>y</bdi> בסוף. לפי ה-<bdi>README</bdi>, חבילות אחרות ב-<bdi>PyPI</bdi> (המאגר של תוכנות <bdi>Python</bdi>) ששמן מתחיל ב-<code>graphify</code> לא קשורות לפרויקט. יחד עם החבילה יורדים גם רכיבים נוספים שהיא צריכה.</li>
     <li><strong>הגרסה:</strong> הפקודה מתקינה את <bdi>0.9.123</bdi>. קראתי חלק מהתיעוד ומהקוד של הגרסה הזאת. לא מתקינים גרסה לפני <bdi>0.9.115</bdi>. בגרסאות ישנות יותר היו שתי פרצות שמאגר זדוני יכול היה לנצל. אחת, במיפוי של קוד <bdi>Fortran</bdi>, אפשרה לקרוא קבצים אחרים מהמחשב ותוקנה ב-<bdi>0.9.70</bdi>. השנייה, בווינדוס, יכלה בתנאים מסוימים לגרום למחשב לשלוח פרטי אימות לשרת של התוקף, ותוקנה ב-<bdi>0.9.115</bdi>. <a href="https://github.com/Graphify-Labs/graphify/security/advisories" target="_blank" rel="noopener">עמוד האבטחה של <bdi>Graphify</bdi></a>.</li>
   </ul>
   <div class="block"><div class="block-head"><span>בטרמינל</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd">uv tool install graphifyy==0.9.123</pre></div>
@@ -103,7 +103,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <p>פותחים את קלוד קוד בתוך תיקיית הפרויקט. הנקודה בפקודה היא התיקייה הנוכחית. המפה נשמרת בפרויקט, בתיקייה <code>graphify-out/</code>, ויש בה שמות מהקוד.</p>
   <div class="block"><div class="block-head"><span>בתוך קלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="cmd">/graphify .</pre></div>
   <p class="note">המקור: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/README.md" target="_blank" rel="noopener">README של <bdi>Graphify</bdi></a>. מה קורה בבנייה: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/skill.md" target="_blank" rel="noopener">הסקיל של <bdi>Graphify</bdi></a>. סוגי הקבצים והסינון: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/detect.py" target="_blank" rel="noopener">הקוד שבודק את הקבצים</a>. התמלול: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/skills/claude/references/transcribe.md" target="_blank" rel="noopener">הוראות התמלול</a></p>
-  <p>בפרויקט עם יותר מ-5,000 מילים, הסקיל מבקש מקלוד להציג מספר של הכלי. המספר משווה את תשובות המפה להערכה של כל הטקסט בפרויקט, ולא לעבודה רגילה של קלוד קוד.</p>
+  <p>בפרויקט עם יותר מ-5,000 מילים, הסקיל מבקש מקלוד להציג מספר שהכלי מחשב. המספר משווה את תשובות המפה להערכה של כל הטקסט בפרויקט, ולא לעבודה רגילה של קלוד קוד.</p>
   <p class="note">המקור: <a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/skills/claude/references/exports.md" target="_blank" rel="noopener">הוראות הסקיל</a> ו<a href="https://github.com/Graphify-Labs/graphify/blob/v0.9.123/graphify/benchmark.py" target="_blank" rel="noopener">קוד החישוב</a></p>
 
   <h3>6. פותחים את המפה</h3>
@@ -132,7 +132,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <p>התיקייה <code>graphify-out/</code> נשארת בכל פרויקט שבו נבנתה מפה. לפני שמוחקים אותה ידנית, בודקים שזו התיקייה הנכונה ושאין בה משהו שרוצים לשמור. היא יכולה לכלול גם את השאלות והתשובות. ייתכן שיישארו גם קבצים אחרים.</p>
 
   <h2 id="privacy">מה נשאר במחשב, ומה נשלח למודל?</h2>
-  <p>לפי התיעוד, הסקיל והקוד של <bdi>Graphify</bdi> בגרסה <bdi>0.9.123</bdi>.</p>
+  <p>הרשימה כאן היא לפי התיעוד, הסקיל והקוד של <bdi>Graphify</bdi> בגרסה <bdi>0.9.123</bdi>.</p>
   <ul>
     <li><strong>קוד וקובצי אתר:</strong> חילוץ מבנה הקוד נעשה במחשב. גם קובצי <bdi>HTML</bdi>, טקסט ו-<bdi>Markdown</bdi> נחשבים כאן מסמכים, והתוכן שלהם יכול להגיע למודל. שמות מהקוד ותשובות מהמפה יכולים להגיע לקלוד. בסקיל, קלוד מתבקש לקרוא שמות מהמפה ולתת שם לכל קבוצה, גם בפרויקט של קוד בלבד.</li>
     <li><strong>מסמכים, <bdi>PDF</bdi> ותמונות:</strong> הסקיל מעביר אותם למודל כדי להבין את התוכן. אם במחשב מוגדר מפתח <code>GEMINI_API_KEY</code> או <code>GOOGLE_API_KEY</code>, הוא משתמש ב-<bdi>Gemini</bdi>. בקלוד קוד, בלי מפתח כזה, הסקיל משתמש בסוכני משנה של קלוד.</li>
@@ -144,8 +144,8 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li><strong>המפה בדפדפן:</strong> כשפותחים את <code>graph.html</code>, הוא טוען סקריפט מאתר אחר. גם דפי <bdi>HTML</bdi> אחרים שהכלי יוצר יכולים לטעון סקריפטים כאלה. לא בדקתי את כל הפניות של הכלי לרשת.</li>
   </ul>
 
-  <h2 id="ask">תוספת: איך מבקשים, בלי להתקין כלום</h2>
-  <p>כדי להבין מה ביקשתם, קלוד קוד מחפש קבצים רלוונטיים וקורא כמה מהם. ככל שהוא מעבד יותר טקסט וקוד, הוא משתמש ביותר טוקנים. בקשה כללית גורמת לו לסרוק חלק רחב מהפרויקט, ובבקשה ממוקדת הוא צריך לקרוא פחות קבצים.</p>
+  <h2 id="ask">תוספת: איך מבקשים שינוי מקלוד, בלי להתקין כלום</h2>
+  <p>כדי להבין מה ביקשתם, קלוד קוד מחפש קבצים רלוונטיים וקורא כמה מהם. ככל שהוא מעבד יותר טקסט וקוד, הוא משתמש ביותר טוקנים (יחידות הטקסט שלפיהן נמדד השימוש). בקשה כללית גורמת לו לסרוק חלק רחב מהפרויקט, ובבקשה ממוקדת הוא צריך לקרוא פחות קבצים.</p>
   <h3>בקשה כללית מול בקשה ממוקדת</h3>
   <ul>
     <li><strong>כללית:</strong> "תשפר את האתר".</li>
