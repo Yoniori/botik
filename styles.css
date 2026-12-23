@@ -73,9 +73,9 @@ main{position:relative;z-index:2}.sx{position:relative}
 .nfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px;margin-block-start:56px}.note{font-size:16px;line-height:1.5;color:#c0c0c8;max-inline-size:46em}
 .nagain{display:none;align-items:center;gap:10px;min-block-size:46px;padding:9px 20px;border-radius:99px;border:2px dashed #6b6b74;background:none;color:#fff;font-weight:500;font-size:16px;cursor:pointer}.js3:not(.still) .nagain{display:inline-flex}.nagain svg{inline-size:20px;block-size:20px;transform:scaleX(-1)}.nagain:hover{border-color:var(--or)}
 /* התנועה: שורה אחרי שורה, פעם אחת. לפניה מצב הערב כבר קריא */
-.wait .nw p,.wait .nw time,.wait .nm>*{opacity:.16}.wait .run{clip-path:inset(0 0 0 100%)}
-.play .nw p,.play .nw time,.play .nm>*{animation:nin .45s calc(var(--i)*.58s + .28s) both}.play .nm>*{animation-delay:calc(var(--i)*.58s + .55s)}.play .run{animation:nrun .55s calc(var(--i)*.58s) linear both}
-@keyframes nin{from{opacity:.16}}@keyframes nrun{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.wait .nw p,.wait .nw time,.wait .nm>*{opacity:.5}.wait .run{clip-path:inset(0 0 0 100%)}
+.play .nw p,.play .nw time,.play .nm>*{animation:nin .35s calc(var(--i)*.38s + .18s) both}.play .nm>*{animation-delay:calc(var(--i)*.38s + .36s)}.play .run{animation:nrun .38s calc(var(--i)*.38s) linear both}
+@keyframes nin{from{opacity:.5}}@keyframes nrun{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
 
 /* מה זה סוכן */
 #s-dori{min-block-size:112vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:6vw;padding:16vh var(--x) 12vh}
@@ -163,5 +163,6 @@ html:not(.js3) :is(.nyes,.nsay){display:none}
 @media print{#gl,.hd,.bar{display:none}}
 .k{font-style:normal;letter-spacing:-.115em}
 
+.talk{inset-block-end:94%;inset-inline-start:0;max-inline-size:12em}.talk::after{block-size:22px}@media(max-width:820px){.talk{inset-block-end:calc(100% + 8px);inset-inline-start:6%;max-inline-size:90%}.talk::after{block-size:28px}.herotx h1{font-size:min(13.7vw,8.4svh)}}
 .still .rv{opacity:1;transform:none;transition:none}@media(min-width:560px) and (max-width:820px){.ph{inline-size:min(100%,560px);margin-inline:auto}}@media(max-width:820px){html:is(.a11y-t1,.a11y-t2) .ncols b{font-size:min(6.2vw,27px)}}
 html.a11y-contrast :is(.nhead p,.nw p,.ncols p:nth-child(-n+2)){color:#fff}html.a11y-contrast :is(.nm p,.nsay){color:#0b0b0d}

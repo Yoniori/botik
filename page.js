@@ -72,12 +72,12 @@
   /* הלילה: הדף נטען עם הכול גלוי. אם מותר להזיז, השורות נתפרות פעם אחת כשמגיעים לאזור */
   const night=$("#night"),clock=$(".nclock"),again=$(".nagain");let run=0;
   const hm=t=>{const m=Math.round(19*60+t*750)%1440;return String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
-  const DUR=2600;
+  const DUR=1800;
   function play(){if(D.still)return;cancelAnimationFrame(run);night.classList.remove("play");void night.offsetWidth;night.classList.add("play");const t0=performance.now();const f=t=>{const k=clamp((t-t0)/DUR);clock.textContent=hm(k);if(k<1)run=requestAnimationFrame(f);else clock.textContent="בלילה"};run=requestAnimationFrame(f)}
   again.addEventListener("click",play);
   const yes=$$(".nyes",night),say=$(".nsay",night);
   yes.forEach(b=>b.addEventListener("click",()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);$("span",b).textContent=on?"אושר":b.dataset.t;const left=yes.filter(x=>x.getAttribute("aria-pressed")!=="true").length;
-    say.textContent=left===0?"זהו. שניהם אושרו, והסוכן שולח.":left===1?"נשאר אישור אחד.":"שני דברים מחכים לאישור שלכם."}));
+    say.textContent=left===0?"זהו. שניהם אושרו, והסוכן שולח.":left===1?"נשאר אישור אחד.":"שני אישורים מחכים לכם.";$(".nleft",night).textContent=left?`${4-left} טופלו, ${left} לאישור`:"הכול טופל."}));
 
   const talk=$(".talk"),lines=JSON.parse(talk.dataset.lines);let li=0;
   $(".doribtn").addEventListener("click",()=>{li=(li+1)%lines.length;talk.classList.remove("pop");void talk.offsetWidth;talk.textContent=lines[li];talk.classList.add("pop");D.redraw()});
