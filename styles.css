@@ -23,12 +23,14 @@ body{position:relative}.gw{position:absolute;inset:0;z-index:3;overflow:hidden;o
 
 .hd{position:fixed;inset-inline:0;inset-block-start:0;z-index:50;display:flex;align-items:center;gap:18px;block-size:84px;padding-inline:var(--x);transition:transform .5s var(--ease),color .3s}
 .hd.away{transform:translateY(-110%)}.hd.ondark{color:#fff}.hd.ondark .btn{background:#fff;color:var(--ink)}
+/* אחרי שגוללים, הסרגל הוא רצועה אטומה מהבד של האזור שמתחתיו, כדי שהלוגו והתפריט ייקראו מעל כל דבר */
+.hd.scrolled{transition:transform .5s var(--ease);background:var(--bg) url(img/cloth-light.webp) 0 0/150px;box-shadow:0 1px 0 rgba(11,11,13,.1),0 14px 22px -18px rgba(0,0,0,.45)}.hd.scrolled.onor{background-color:var(--or);background-image:url(img/cloth-orange.webp)}.hd.scrolled.ondark{background-color:var(--ink);background-image:url(img/cloth-ink.webp);box-shadow:0 1px 0 rgba(255,255,255,.14),0 14px 22px -18px #000}html:not(.js3) .hd{position:absolute}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:25px;font-weight:700;letter-spacing:-.03em}.logo svg{inline-size:42px;block-size:42px}
 .nav{display:flex;gap:2px;margin-inline-start:auto}.nav a{padding:10px 15px;border-radius:99px;font-size:17px;text-decoration:none}.nav a:hover{text-decoration:underline;text-decoration-style:dashed;text-decoration-thickness:2px;text-underline-offset:7px}
 .hd .btn{min-block-size:46px;padding:8px 22px;font-size:16px}
 .stillb{inline-size:44px;block-size:44px;border-radius:50%;border:0;background:none;cursor:pointer;display:grid;place-items:center;flex:none}.stillb svg{inline-size:20px;block-size:20px}.stillb .pl,[aria-pressed=true].stillb .pa{display:none}[aria-pressed=true].stillb .pl{display:block}
 
-main{position:relative;z-index:2}.sx{position:relative}
+main{position:relative;z-index:2}main :is(a,button,summary){scroll-margin-block-start:96px}.sx{position:relative}
 .slot{position:absolute;pointer-events:none}
 
 /* פתיחה */
@@ -41,7 +43,7 @@ main{position:relative;z-index:2}.sx{position:relative}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-block-start:clamp(20px,3.6svh,36px)}
 .fact{font-size:17px;color:var(--mut)}.fact::before{content:"";display:inline-block;inline-size:8px;block-size:8px;background:var(--or);margin-inline-end:10px;vertical-align:.08em}
 .ph{position:absolute;margin:0;inset-inline-end:clamp(30px,3.6vw,72px);inset-block-start:calc(50svh + 26px);translate:0 -50%;inline-size:min(45vw,104svh);padding:22px;border-radius:32px;rotate:-3deg;background:var(--or) url(img/cloth-orange.webp) 0 0/150px;box-shadow:0 34px 60px -26px rgba(0,0,0,.55),0 4px 10px -4px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.14)}
-.ph img{inline-size:100%;block-size:auto;aspect-ratio:1400/910;border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.ph img{inline-size:100%;block-size:auto;aspect-ratio:1400/854;border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 
 /* מי אני: טלאי תפור על בד כתום */
 #s-say{padding:clamp(110px,17vh,190px) var(--x) 0;display:grid;justify-items:center}
@@ -92,7 +94,7 @@ main{position:relative;z-index:2}.sx{position:relative}
 .svc li{display:grid;grid-template-columns:clamp(84px,9vw,150px) minmax(0,6fr) minmax(0,6fr);gap:4vw;align-items:center;padding-block:clamp(26px,4.4vh,46px);border-block-start:2px dashed #c3c3ca}.svc li:last-child{border-block-end:2px dashed #c3c3ca}
 .svc svg{inline-size:100%;block-size:auto;color:var(--or);transition:transform .5s steps(4)}.svc li:hover svg{transform:translateY(-10px)}
 .svc h3{font-size:clamp(32px,4.1vw,70px);letter-spacing:-.04em}.svc p{font-size:clamp(18px,1.4vw,22px);line-height:1.5;color:#3d3d43}
-.proc{margin-block-start:var(--sec)}
+.proc{margin-block-start:var(--sec)}#services,#process{scroll-margin-block-start:120px}#guides,#s-works{scroll-margin-block-start:60px}
 .steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;padding-block-start:96px}
 .sew{position:absolute;inset-inline:0;inset-block-start:58px;block-size:5px;background:repeating-linear-gradient(90deg,#c9c9d0 0 16px,transparent 16px 27px);border-radius:4px}.sew i{position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--or) 0 16px,transparent 16px 27px);clip-path:inset(-2px 0 -2px calc(100% - var(--pp,0)*100%))}.sew svg{position:absolute;inset-inline-start:calc(var(--pp,0)*(100% - 66px));inset-block-end:5px;inline-size:66px;block-size:auto;color:var(--or)}
 .steps b{display:block;font:400 19px/1 Cousine,monospace;color:#b53a0b;margin-block-end:16px}.steps h3{font-size:clamp(28px,2.7vw,46px);line-height:1.08}.steps p{margin-block-start:14px;font-size:clamp(18px,1.4vw,22px);line-height:1.5;color:#3d3d43;max-inline-size:21em}
@@ -104,7 +106,7 @@ main{position:relative;z-index:2}.sx{position:relative}
 .wtop{padding-inline:var(--x);text-align:center}.wtop h2{font-size:clamp(42px,5.6vw,96px);letter-spacing:-.045em}.wtop p{margin-block-start:14px;font-size:clamp(17px,1.3vw,20px);color:var(--mut)}
 #slot-works{position:relative;margin-block-start:4vh;block-size:clamp(300px,45svh,520px);pointer-events:auto;touch-action:pan-y;cursor:grab}
 .wbot{padding-inline:var(--x);margin-block-start:26px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.wcap{display:flex;align-items:center;gap:8px 24px;justify-content:center}.wname{font-size:clamp(26px,2.3vw,38px);font-weight:600;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}.wkind{font-size:17px;line-height:1.4;color:var(--mut);max-inline-size:36em;text-align:start}
+.wcap{display:flex;align-items:center;gap:8px 24px;justify-content:center}/* רוחב קבוע לשם ולתיאור, כדי שהחצים לא יזוזו מתחת לעכבר */.wname{inline-size:3.65em;text-align:start;font-size:clamp(26px,2.3vw,38px);font-weight:600;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}.wkind{font-size:17px;line-height:1.4;color:var(--mut);inline-size:27em;text-align:start;text-wrap:balance}
 .wgo{min-block-size:50px;padding:8px 26px;font-size:16px}.wnav{display:grid;flex:none;transition:background .3s;inline-size:52px;block-size:52px;border-radius:50%;border:0;background:var(--ink);color:#fff;place-items:center;cursor:pointer}.wnav svg{inline-size:20px;block-size:20px}.wnav:hover{background:var(--or);color:#0b0b0d}.wnav.pv{grid-area:p}.wnav.nx{grid-area:x}
 .wchips{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px}.wchips a{display:block;padding:9px 16px;border-radius:99px;text-decoration:none;font-size:16px;color:var(--mut);transition:background .3s,color .3s}.wchips a:hover{color:var(--ink)}.wchips a.on{background:var(--or);color:#0b0b0d;font-weight:600}
 .all{padding:4vh var(--x) var(--sec)}
@@ -122,14 +124,16 @@ main{position:relative;z-index:2}.sx{position:relative}
 .bar{display:none}
 
 
-@media(max-width:1080px) and (min-width:821px){.nav{display:none}.stillb{margin-inline-start:auto}.wkind{display:none}}
-@media(max-width:820px){
+@media(max-width:1080px) and (min-width:821px){.nav{display:none}.stillb{margin-inline-start:auto}.wkind{display:none}.wname{text-align:center}}
+/* הפריסה הצרה: טלפון וטאבלט, וגם מסך מחשב שהגדילו בו את הדפדפן */
+@media(max-width:820px),(max-width:980px) and (max-height:640px) and (hover:hover) and (pointer:fine){
+ html{scroll-padding-block-end:110px}
  body{font-size:17px}
  .hd{block-size:66px;padding-inline:20px}.nav,.hd .btn{display:none}.stillb{margin-inline-start:auto;margin-inline-end:-10px}.logo{font-size:23px;gap:9px}.logo svg{inline-size:36px;block-size:36px}
  .bar{position:fixed;inset-inline:12px;inset-block-end:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:12px;block-size:66px;padding:7px;border-radius:99px;background:#0b0b0d;color:#fff;text-decoration:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.2),0 18px 34px -12px rgba(0,0,0,.55);transition:transform .45s var(--ease)}
- .bar.off{transform:translateY(160%)}.bar img{inline-size:52px;block-size:52px;border-radius:50%;border:2px solid var(--or)}.bar span{flex:1;font-size:16.5px;font-weight:600;line-height:1.2}.bar small{display:block;font-size:13.5px;font-weight:400;color:#c9c9d0;margin-block-start:3px}.bar i{inline-size:52px;block-size:52px;flex:none;border-radius:50%;background:var(--or);color:#0b0b0d;display:grid;place-items:center}.bar i svg{inline-size:27px;block-size:27px}
+ .bar.off{transform:translateY(160%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}.bar img{inline-size:52px;block-size:52px;border-radius:50%;border:2px solid var(--or)}.bar span{flex:1;font-size:16.5px;font-weight:600;line-height:1.2}.bar small{display:block;font-size:13.5px;font-weight:400;color:#c9c9d0;margin-block-start:3px}.bar i{inline-size:52px;block-size:52px;flex:none;border-radius:50%;background:var(--or);color:#0b0b0d;display:grid;place-items:center}.bar i svg{inline-size:27px;block-size:27px}
  #s-hero{min-block-size:0;--fs:min(14.6vw,8.8svh);padding:calc(66px + 1.6svh) 20px 150px}
- .herotx{position:static;inline-size:auto;translate:none}.herotx h1{font-size:var(--fs);line-height:1}.sub{font-size:min(18px,2.5svh);line-height:1.4;margin-block-start:1.7svh}.herotx .row{display:none}
+ .herotx{position:static;inline-size:auto;translate:none}.herotx h1{font-size:var(--fs);line-height:1}.sub{font-size:max(16px,min(18px,2.5svh));line-height:1.4;margin-block-start:1.7svh}.herotx .row{display:none}
  .ph{position:relative;inset:auto;translate:none;inline-size:auto;margin:34px -6px 0 4px;padding:15px;border-radius:26px}.ph img{border-radius:12px}
  #s-say{padding:92px 20px 0;padding-inline-end:34px}.patch{padding:54px 30px;border-radius:26px;inline-size:100%}.saytx{font-size:clamp(30px,9.3vw,72px)}
  #s-bio{padding:56px 20px 90px;padding-inline-end:40px}.bio{grid-template-columns:minmax(0,1fr);gap:22px}.bio p{font-size:20px;line-height:1.45}.with{margin-block-start:36px;gap:12px}.with>span:first-child{inline-size:100%}.with .lg{flex:1;justify-content:center;padding:10px 14px;font-size:18px;min-block-size:62px}.with img{block-size:30px}
@@ -145,8 +149,8 @@ main{position:relative;z-index:2}.sx{position:relative}
  .proc{margin-block-start:100px}.steps{grid-template-columns:minmax(0,1fr);gap:46px;padding-block:6px;padding-inline-start:62px}.steps h3{font-size:30px}.steps b{margin-block-end:10px}
  .sew{inset-block:0;inset-inline:18px auto;inline-size:5px;block-size:auto;background:repeating-linear-gradient(#c9c9d0 0 14px,transparent 14px 24px)}.sew i{background:repeating-linear-gradient(var(--or) 0 14px,transparent 14px 24px);clip-path:inset(0 -2px calc(100% - var(--pp,0)*100%) -2px)}.sew svg{inline-size:44px;inset-inline-start:-19px;inset-block:calc(var(--pp,0)*(100% - 38px)) auto}
  .proc .btn{inline-size:100%}
- #s-works{margin-block-start:80px;padding-block:20px}.wtop,.wbot{padding-inline:36px}.wtop p{font-size:17px}#slot-works{block-size:70vw;margin-block:10px 0}.wbot{margin-block-start:0}
- .wcap{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;grid-template-areas:"p n x" "k k k" "g g g";gap:14px 10px;inline-size:100%}.wname{grid-area:n;font-size:28px}.wkind{grid-area:k;text-align:center;min-block-size:4.3em;text-wrap:balance}.wgo{grid-area:g;min-block-size:56px}
+ #s-works{margin-block-start:80px;padding-block:20px}#guides,#s-works{scroll-margin-block-start:80px}#services,#process{scroll-margin-block-start:100px}.wtop,.wbot{padding-inline:36px}.wtop p{font-size:17px}#slot-works{block-size:70vw;margin-block:10px 0}.wbot{margin-block-start:0}
+ .wcap{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;grid-template-areas:"p n x" "k k k" "g g g";gap:14px 10px;inline-size:100%}.wname{grid-area:n;inline-size:auto;text-align:center;font-size:28px}.wkind{grid-area:k;display:block;inline-size:auto;text-align:center;min-block-size:4.3em;text-wrap:balance}.wgo{grid-area:g;min-block-size:56px}
  .wbot:has(.wchips a:focus-visible) .wname{outline:3px solid var(--or);outline-offset:6px;border-radius:6px}
  .js3:not(.no3d) .wchips{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
  .all{padding:50px 20px 100px;padding-inline-end:40px}.all ul{columns:1}
@@ -156,7 +160,7 @@ main{position:relative;z-index:2}.sx{position:relative}
 /* הסרגל לא יעלה על תוכן במסך נמוך */
 @media(max-width:350px){.fintx .btn{font-size:16px;padding-inline:14px}.bar span{font-size:14.5px}.bar small{font-size:12.5px}}
 @media(max-width:820px) and (max-height:640px){.bar{block-size:58px}.bar img,.bar i{inline-size:44px;block-size:44px}}
-@media(max-width:820px) and (min-aspect-ratio:8/10){.herotx h1 span{display:inline}}
+@media(max-width:820px) and (min-aspect-ratio:8/10),(max-width:980px) and (max-height:640px) and (hover:hover) and (pointer:fine){.herotx h1 span{display:inline}}
 /* בלי תלת ממד או בלי סקריפט: הכול נשאר קריא */
 .no3d #gl,html:not(.js3) #gl,.no3d :is(.wcap,#slot-works,.doriw),html:not(.js3) :is(.wcap,#slot-works,.doriw){display:none}
 html:not(.js3) :is(.nyes,.nsay){display:none}
@@ -179,4 +183,16 @@ html.a11y-contrast :is(.nhead p,.nw p,.ncols p:nth-child(-n+2)){color:#fff}html.
  .nw{align-items:baseline;gap:14px;margin-block-start:16px}.nw time{font-size:25px}.nw p{font-size:18px}.run{inset-block-start:-46px}.nq+.nw .run{display:none}
  .nm,.nrows li:first-child .nm{position:relative;margin:16px 0 0;padding:18px 20px 18px;border:0;border-radius:18px;background:#e4d9c6 url(img/cord.webp) 0 0/140px;outline:2.5px dashed var(--or);outline-offset:-8px;gap:10px;padding-block-start:20px}.nin{display:block;font-size:14.5px;font-weight:600;color:#8c2c08}.nm b{font-size:20px}.nyes{inline-size:100%;justify-content:center}
  .nsay{margin:0;padding:0;color:#fff;font-size:17px}.nfoot{margin-block-start:34px}
+}
+/* הגדלה בדפדפן: במסך מחשב שהוגדל, כל גודל שנקבע לפי רוחב המסך מוכפל, כדי שההגדלה תגיע גם לכותרות */
+@media(max-width:980px) and (max-height:640px) and (hover:hover) and (pointer:fine){
+ body{font-size:18px}.logo{font-size:25px}
+ #s-hero{padding-block-start:calc(66px + 3svh)}.herotx h1{font-size:min(13vw,27.2svh,126px)}.sub{font-size:clamp(19px,3.2vw,25px);max-inline-size:none}.ph{inline-size:min(100%,640px);margin-inline:auto}
+ .saytx{font-size:clamp(40px,11.4vw,100px)}.bio p{font-size:clamp(20px,3.9vw,31px)}.with .lg{font-size:21px}
+ .big{font-size:clamp(46px,12.8vw,112px)}.nhead p,.hh p,.fintx p{font-size:clamp(18px,3vw,23px)}
+ .ncols p{font-size:clamp(17px,2.3vw,21px)}.ncols b{font-size:clamp(34px,6.2vw,54px)}.nq h3{font-size:clamp(23px,3.2vw,30px)}.nw time{font-size:clamp(25px,3.8vw,32px)}.nw p{font-size:clamp(18px,2.9vw,26px)}.nm p{font-size:clamp(17px,2.2vw,20px)}.nm b{font-size:clamp(20px,3vw,27px)}
+ .doriw{inline-size:min(74vw,108svh)}.lead{font-size:clamp(20px,3.3vw,26px)}.diff h3{font-size:clamp(23px,3.8vw,30px)}.diff li,.svc p,.steps p{font-size:clamp(18px,2.8vw,22px)}.talk{font-size:clamp(17px,2.6vw,20px)}
+ .svc h3{font-size:clamp(32px,8.2vw,70px)}.steps h3{font-size:clamp(28px,5.4vw,46px)}
+ #slot-works{block-size:min(70vw,96svh)}.wtop h2{font-size:clamp(42px,11.2vw,96px)}.wtop p{font-size:clamp(17px,2.6vw,20px)}.wname{font-size:clamp(26px,4.6vw,38px)}.all summary{font-size:clamp(26px,6vw,48px)}
+ .fintx h2{font-size:clamp(44px,min(14.8vw,24svh),126px)}
 }

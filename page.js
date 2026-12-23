@@ -3,7 +3,7 @@
 "use strict";
 (()=>{
   const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],root=document.documentElement,me=$("#dorjs");
-  const clamp=(t,a=0,b=1)=>Math.min(b,Math.max(a,t)),seg=(t,a,b)=>clamp((t-a)/(b-a)),mix=(a,b,t)=>a+(b-a)*t,io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out=t=>1-Math.pow(1-t,3),mobile=()=>innerWidth<=820;
+  const clamp=(t,a=0,b=1)=>Math.min(b,Math.max(a,t)),seg=(t,a,b)=>clamp((t-a)/(b-a)),mix=(a,b,t)=>a+(b-a)*t,io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out=t=>1-Math.pow(1-t,3),narrow=matchMedia("(max-width:820px),(max-width:980px) and (max-height:640px) and (hover:hover) and (pointer:fine)"),mobile=()=>narrow.matches;
   root.classList.add("js3");
   const chips=$$(".wchips a"),n=chips.length,slots={hero:$("#slot-hero"),say:$("#slot-say"),dori:$("#slot-dori"),works:$("#slot-works"),fin:$("#slot-fin"),sign:$("#slot-sign")};
   const D=window.DOR={math:{clamp,seg,mix,io,out},mobile,still:false,tilt:.0524,photo:{w:1,h:1},sayAt:0,works:chips.map(a=>({name:a.textContent.trim(),url:a.href,title:a.dataset.t,kind:a.dataset.p})),redraw(){},pick:()=>-1,
@@ -49,7 +49,7 @@
   /* מה משתנה עם הגלילה: צבע ראש הדף, התפר סביב הטלאי, החוט של שלושת הצעדים */
   const hd=$("#hd"),bar=$(".bar"),sew=$(".sew");let last=scrollY,pp=-1;
   function upd(){
-    const y=scrollY;hd.classList.toggle("ondark",D.tone(42)==="ink");bar.classList.toggle("off",y+ih*.65>top.fin.y);
+    const y=scrollY;const c=D.tone(42);hd.classList.toggle("scrolled",y>8);hd.classList.toggle("onor",c==="orange");hd.classList.toggle("ondark",c==="ink");bar.classList.toggle("off",y+ih*.65>top.fin.y);
     const r=slots.say.getBoundingClientRect();D.sayAt=D.still||D.failed?1:seg(ih-(r.top+r.height/2),ih*.12,ih*.52);sewn("say",D.sayAt);
     const p=D.still?1:+clamp((y+ih*.82-top.steps.y)/(top.steps.h+ih*.2)).toFixed(3);if(p!==pp){pp=p;sew.style.setProperty("--pp",p)}
   }
@@ -76,20 +76,29 @@
   const hm=t=>{const m=Math.round(19*60+t*750)%1440;return String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
   const DUR=1800;
   function play(){if(D.still)return;cancelAnimationFrame(run);night.classList.remove("play");void night.offsetWidth;night.classList.add("play");const t0=performance.now();const f=t=>{const k=clamp((t-t0)/DUR);clock.textContent=hm(k);if(k<1)run=requestAnimationFrame(f);else clock.textContent="בלילה"};run=requestAnimationFrame(f)}
-  again.addEventListener("click",play);
+  again.addEventListener("click",()=>{yes.forEach(b=>mark(b,false));sum();play()});
   const yes=$$(".nyes",night),say=$(".nsay",night);
-  yes.forEach(b=>b.addEventListener("click",()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",(on?"אושר: ":"לאשר ולשלוח את ")+b.dataset.w);$("span",b).textContent=on?"אושר":b.dataset.t;const left=yes.filter(x=>x.getAttribute("aria-pressed")!=="true").length;
-    say.textContent=left===0?"זהו. שניהם אושרו, והסוכן שולח.":left===1?"נשאר אישור אחד.":"שני אישורים מחכים לכם.";$(".nleft",night).textContent=left===2?"2 משימות טופלו, 2 מחכות לאישור":left?"3 משימות טופלו, אחת מחכה לאישור":"כל המשימות טופלו."}));
+  const mark=(b,on)=>{b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",(on?"אושר: ":"לאשר ולשלוח את ")+b.dataset.w);$("span",b).textContent=on?"אושר":b.dataset.t};
+  const sum=()=>{const left=yes.filter(x=>x.getAttribute("aria-pressed")!=="true").length;
+    say.textContent=left===0?"זהו. שניהם אושרו, והסוכן שולח.":left===1?"נשאר אישור אחד.":"שני אישורים מחכים לכם.";$(".nleft",night).textContent=left===2?"2 משימות טופלו, 2 מחכות לאישור":left?"3 משימות טופלו, אחת מחכה לאישור":"כל המשימות טופלו."};
+  yes.forEach(b=>b.addEventListener("click",()=>{mark(b,b.getAttribute("aria-pressed")!=="true");sum()}));
 
   const talk=$(".talk"),lines=JSON.parse(talk.dataset.lines);let li=0;
   $(".doribtn").addEventListener("click",()=>{li=(li+1)%lines.length;talk.classList.remove("pop");void talk.offsetWidth;talk.textContent=lines[li];talk.classList.add("pop");D.redraw()});
   const still=$("[data-still]");
   function setStill(v){D.still=v;root.classList.toggle("still",v);still.setAttribute("aria-pressed",v);if(v){cancelAnimationFrame(run);night.classList.remove("wait","play");clock.textContent="בלילה";sewn("hero",1)}upd();D.redraw()}
-  still.addEventListener("click",()=>setStill(!D.still));
+  /* הכפתור בראש הדף ו"עצירת אנימציות" בתפריט הנגישות הם אותה בחירה. a11y.js שומר אותה ומודיע כאן */
+  addEventListener("botik-still",e=>{if(e.detail!==D.still)setStill(e.detail)});
+  still.addEventListener("click",()=>window.botikStill?botikStill(!D.still):setStill(!D.still));
   const WA="NzE3Mjk3NDQ1Mjc5",MSG="אהלן, הגעתי דרך האתר של בוטיק. הפנייה שלי: ";
-  $$("[data-contact]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();location.href="https://wa.me/"+[...atob(WA)].reverse().join("")+"?text="+encodeURIComponent(MSG)}));
+  $$("[data-contact]").forEach(a=>a.href="https://wa.me/"+[...atob(WA)].reverse().join("")+"?text="+encodeURIComponent(MSG));
 
-  D.measure();if(matchMedia("(prefers-reduced-motion: reduce)").matches)setStill(true);
+  /* הרשימה המלאה: מי שנכנס למדריך וחוזר אחורה מוצא אותה פתוחה, באותו מקום */
+  const all=$("#s-all details"),was=history.state,mem=()=>{try{history.replaceState({...history.state,all:all.open,y:scrollY},"")}catch{}};
+  if(was&&was.all){all.open=true;if((performance.getEntriesByType("navigation")[0]||{}).type!=="navigate"){let own=false;["wheel","touchstart","keydown","pointerdown"].forEach(t=>addEventListener(t,()=>own=true,{passive:true,once:true}));const back=()=>{if(!own&&Math.abs(scrollY-was.y)>2)scrollTo({top:was.y,behavior:"instant"})};addEventListener("load",()=>{back();requestAnimationFrame(back);setTimeout(back,250)})}}
+  let mt=0;addEventListener("scroll",()=>{if(all.open){clearTimeout(mt);mt=setTimeout(mem,400)}},{passive:true});all.addEventListener("toggle",mem);all.addEventListener("click",e=>{if(e.target.closest("li a"))mem()});
+
+  D.measure();{let p={};try{p=JSON.parse(localStorage.getItem("botik-a11y")||"{}")}catch{}if(p.s||(!p.m&&!matchMedia("(prefers-reduced-motion: no-preference)").matches))setStill(true)}
   if(!D.still){night.classList.add("wait");const o=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){o.disconnect();night.classList.remove("wait");play()}}),{rootMargin:"0px 0px -22% 0px"});o.observe($(".nboard"))}
   const again2=()=>{D.measure();upd();D.redraw()};upd();addEventListener("load",again2);document.fonts?.ready.then(again2);
   if("ResizeObserver"in window)new ResizeObserver(again2).observe(document.body);else addEventListener("resize",again2);
