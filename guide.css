@@ -37,6 +37,8 @@ code,.ltr{direction:ltr;unicode-bidi:isolate}
 .thr::before,.thr i{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#b9b9c1 0 3px,transparent 3px 20px)}
 .thr i{background:repeating-linear-gradient(var(--or) 0 14px,transparent 14px 20px);border-radius:3px;clip-path:inset(0 0 calc(100% - var(--p,0)*100%) 0)}
 .thr svg{position:absolute;inline-size:26px;block-size:78px;inset-inline-end:-11px;inset-block-start:calc(var(--p,0)*(100% - 62px) - 12px);filter:drop-shadow(5px 8px 5px rgba(0,0,0,.28))}
+/* guide.js מצייר כאן את המחט שתופרת. בלי סקריפט נשאר הציור הקבוע */
+.thr canvas{position:fixed;inset-block-start:0;left:0;pointer-events:none}.thr.on::before,.thr.on>:not(canvas){display:none}
 .thr b{position:absolute;inset-block-start:calc(100% + 8px);inset-inline-end:-5px;inline-size:15px;block-size:15px;background:linear-gradient(45deg,transparent 40%,#8b8b93 40% 60%,transparent 60%),linear-gradient(-45deg,transparent 40%,#8b8b93 40% 60%,transparent 60%)}
 
 /* פתיחה: כותרת ולידה הטלאי, כמו הכרטיסים בגלגל המדריכים */

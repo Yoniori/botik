@@ -19,7 +19,7 @@ a{color:inherit}img,svg{display:block}button{font:inherit;color:inherit}
 .cl+.cl::after{content:"";position:absolute;inset-inline:0;inset-block-end:100%;block-size:44px;background:linear-gradient(#0000,rgba(0,0,0,.26));pointer-events:none}
 body{position:relative}.gw{position:absolute;inset:0;z-index:3;overflow:hidden;overflow:clip;pointer-events:none}#gl{position:absolute;inset-block-start:0;inset-inline:0;inline-size:100%;block-size:100lvh;will-change:transform;opacity:0}.is3d #gl{opacity:1;transition:opacity .3s}
 /* תפר: נחשף לאורך המסלול לפי --off שהסקריפט קובע */
-.seam{position:absolute;inset:0;inline-size:100%;block-size:100%;overflow:visible;pointer-events:none}.seam path{fill:none;stroke-linecap:round}.seam .cut{stroke:#fff;stroke-width:16;stroke-linecap:butt}.seam .st{stroke:var(--th,#f7f1e8);stroke-width:4.5;stroke-dasharray:12 11}.seam .sh{stroke:rgba(0,0,0,.4);stroke-width:4.5;stroke-dasharray:12 11;translate:1px 2px}
+.seam{position:absolute;inset:0;inline-size:100%;block-size:100%;overflow:visible;pointer-events:none}.seam path{fill:none;stroke-linecap:round}.seam .cut{stroke:#fff;stroke-width:16;stroke-linecap:butt}.seam .st{stroke:var(--th,#f7f1e8);stroke-width:4.5}.seam .sh{stroke:rgba(0,0,0,.4);stroke-width:4.5;translate:1px 2px}
 
 .hd{position:fixed;inset-inline:0;inset-block-start:0;z-index:50;display:flex;align-items:center;gap:18px;block-size:84px;padding-inline:var(--x);transition:transform .5s var(--ease),color .3s}
 .hd.away{transform:translateY(-110%)}.hd.ondark{color:#fff}.hd.ondark .btn{background:#fff;color:var(--ink)}

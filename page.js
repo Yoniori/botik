@@ -6,23 +6,26 @@
   const clamp=(t,a=0,b=1)=>Math.min(b,Math.max(a,t)),seg=(t,a,b)=>clamp((t-a)/(b-a)),mix=(a,b,t)=>a+(b-a)*t,io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out=t=>1-Math.pow(1-t,3),narrow=matchMedia("(max-width:820px)"),mobile=()=>narrow.matches||root.classList.contains("zoom");
   root.classList.add("js3");
   const chips=$$(".wchips a"),n=chips.length,slots={hero:$("#slot-hero"),say:$("#slot-say"),dori:$("#slot-dori"),works:$("#slot-works"),fin:$("#slot-fin"),sign:$("#slot-sign")};
-  const D=window.DOR={math:{clamp,seg,mix,io,out},mobile,still:false,tilt:.0524,photo:{w:1,h:1},sayAt:0,works:chips.map(a=>({name:a.textContent.trim(),url:a.href,title:a.dataset.t,kind:a.dataset.p})),redraw(){},pick:()=>-1,
-    rect:k=>slots[k].getBoundingClientRect(),fail(){root.classList.add("no3d");root.classList.remove("is3d");sewn("hero",1);D.failed=true;upd()}};
+  const D=window.DOR={math:{clamp,seg,mix,io,out},mobile,still:false,tilt:.0524,photo:{w:1,h:1},works:chips.map(a=>({name:a.textContent.trim(),url:a.href,title:a.dataset.t,kind:a.dataset.p})),redraw(){},pick:()=>-1,
+    rect:k=>slots[k].getBoundingClientRect(),fail(){root.classList.add("no3d");root.classList.remove("is3d");D.failed=true;sewn("hero");sewn("say");upd()}};
 
-  /* תפרים: אותו מסלול משמש את הקו המקווקו שבדף ואת המחט שבסצנה. מתחיל בצד שמאל, יורד, ומקיף */
+  /* תפרים: אותו מסלול משמש את הקו המקווקו שבדף ואת המחט שבסצנה. מתחיל בצד שמאל, יורד, ומקיף. n תפרים שווים באורך d, ורווח g מתחת לבד */
   const seams={};
-  function seam(k,box,inset,r){
-    const svg=$("svg.seam",box),w=box.offsetWidth,h=box.offsetHeight,a=inset,W=w-2*a,H=h-2*a,q=Math.PI/2*r,y0=h*.3,L=[h-a-r-y0,q,W-2*r,q,H-2*r,q,W-2*r,q,y0-a-r],len=L.reduce((x,y)=>x+y,0);
+  function seam(k,box,inset,r,d0,g0,sw){
+    const svg=$("svg.seam",box),w=box.offsetWidth,h=box.offsetHeight,a=inset,W=w-2*a,H=h-2*a,q=Math.PI/2*r,y0=h*.3,L=[h-a-r-y0,q,W-2*r,q,H-2*r,q,W-2*r,q,y0-a-r],len=L.reduce((x,y)=>x+y,0),n=Math.round(len/(d0+g0)),P=len/n;
     svg.setAttribute("viewBox",`0 0 ${w} ${h}`);
     const d=`M${a} ${y0}V${h-a-r}A${r} ${r} 0 0 0 ${a+r} ${h-a}H${w-a-r}A${r} ${r} 0 0 0 ${w-a} ${h-a-r}V${a+r}A${r} ${r} 0 0 0 ${w-a-r} ${a}H${a+r}A${r} ${r} 0 0 0 ${a} ${a+r}V${y0}`;
-    $$("path",svg).forEach(p=>p.setAttribute("d",d));const cut=$(".cut",svg);cut.style.strokeDasharray=`${len} ${len}`;
-    seams[k]={len,cut,at(t){let s=clamp(t)*len,i=0;while(i<8&&s>L[i])s-=L[i++];const c=[[a+r,h-a-r],[w-a-r,h-a-r],[w-a-r,a+r],[a+r,a+r]],Q=Math.PI/2;
-      if(i%2){const g=(i-1)/2,f=s/r,x=g*Q+f;return{x:c[g][0]-r*Math.cos(x),y:c[g][1]+r*Math.sin(x),a:x}}
-      return i===0?{x:a,y:y0+s,a:0}:i===2?{x:a+r+s,y:h-a,a:Q}:i===4?{x:w-a,y:h-a-r-s,a:2*Q}:i===6?{x:w-a-r-s,y:a,a:3*Q}:{x:a,y:a+r+s,a:4*Q}}};
+    $$("path",svg).forEach(p=>{p.setAttribute("d",d);if(!p.matches(".cut")){p.style.strokeWidth=sw;p.style.strokeDasharray=`${d0-sw} ${P-d0+sw}`;p.style.strokeDashoffset=-sw/2}});const cut=$(".cut",svg);cut.style.strokeDasharray=`${len} ${len}`;
+    seams[k]={len,cut,n,P,d:d0,g:P-d0,at(s){const o=s>len?4:0;if(o)s-=len;let i=0;while(i<8&&s>L[i])s-=L[i++];const c=[[a+r,h-a-r],[w-a-r,h-a-r],[w-a-r,a+r],[a+r,a+r]],Q=Math.PI/2,z=o*Q;
+      if(i%2){const g=(i-1)/2,f=s/r,x=g*Q+f;return{x:c[g][0]-r*Math.cos(x),y:c[g][1]+r*Math.sin(x),a:x+z}}
+      return i===0?{x:a,y:y0+s,a:z}:i===2?{x:a+r+s,y:h-a,a:Q+z}:i===4?{x:w-a,y:h-a-r-s,a:2*Q+z}:i===6?{x:w-a-r-s,y:a,a:3*Q+z}:{x:a,y:a+r+s,a:4*Q+z}}};
     seams[k].v=-1;
   }
-  const sewn=D.sewn=(k,t)=>{const s=seams[k];if(!s||s.v===t)return;s.v=t;s.cut.style.strokeDashoffset=(s.len*(1-t)).toFixed(1)};
-  D.along=(k,t)=>seams[k].at(t);
+  /* c = כמה תפרים כבר תפורים. בלי מספר: הכול תפור */
+  const sewn=D.sewn=(k,c)=>{const s=seams[k];if(!s)return;if(!(c<s.n))c=s.n;if(s.v===c)return;s.v=c;s.cut.style.strokeDashoffset=(s.len-(c===s.n?s.len:c*s.P-s.g/2)).toFixed(1)};
+  D.seam=k=>seams[k];
+  /* את התפרים האחרונים במסגרת התמונה ובטלאי המחט תופרת מול העיניים, ולכן הדף מגיע בלעדיהם */
+  D.last=k=>mobile()?5:k==="hero"?6:5;
 
   /* מידות: נמדדות פעם אחת, ולא בכל פריים */
   const probe=Object.assign(document.createElement("div"),{className:"probe"});document.body.append(probe);
@@ -30,8 +33,8 @@
   D.measure=()=>{W=root.clientWidth;H=probe.offsetHeight||innerHeight;ih=innerHeight;const y=scrollY;
     for(const k of["dori","works","fin"]){const r=$("#s-"+k).getBoundingClientRect();top[k]={y:r.top+y,h:r.height}}
     const st=$(".steps").getBoundingClientRect();top.steps={y:st.top+y,h:st.height};edges=$$("[data-cloth]").map(e=>[e.getBoundingClientRect().top+y,e.dataset.cloth]);
-    heroB=root.classList.contains("zoom")?$(".herotx").getBoundingClientRect().bottom+y:0;D.photo={w:slots.hero.offsetWidth,h:slots.hero.offsetHeight};const m=mobile(),hv=seams.hero?seams.hero.v:0,sv=seams.say?seams.say.v:0;
-    seam("hero",slots.hero,m?8:11,m?20:26);seam("say",slots.say,m?12:18,m?16:24);sewn("hero",Math.max(0,hv));sewn("say",Math.max(0,sv));return{W,H}};
+    heroB=root.classList.contains("zoom")?$(".herotx").getBoundingClientRect().bottom+y:0;D.photo={w:slots.hero.offsetWidth,h:slots.hero.offsetHeight};const m=mobile(),left=k=>seams[k]?seams[k].n-seams[k].v:k==="hero"&&!D.failed&&!D.settled&&!D.still?D.last(k)+1:0,hl=left("hero"),sl=left("say");
+    seam("hero",slots.hero,m?8:11,m?20:26,m?15:20,m?11:13,m?4.5:5);seam("say",slots.say,m?12:18,m?16:24,m?15:20,m?11:13,m?4.5:5);sewn("hero",seams.hero.n-hl);sewn("say",seams.say.n-sl);return{W,H}};
   /* הסצנה נבנית מחדש רק כשהמידות שהיא צוירה בהן השתנו. גובה המסך הגדול לא זז כשסרגל הדפדפן בטלפון נעלם */
   let fw=0,fh=0;D.fitted=()=>{fw=W;fh=H};D.resized=()=>root.clientWidth!==fw||(probe.offsetHeight||innerHeight)!==fh;
   D.tone=v=>{const y=v+scrollY;let c="light";for(const[t,k]of edges)if(y>=t)c=k;return c};
@@ -46,11 +49,10 @@
   D.tick=dt=>{P.live=false;if(cur!==to){cur=D.still?to:cur+(to-cur)*(1-Math.exp(-dt*11));if(Math.abs(to-cur)<.002)cur=to;else P.live=true}
     const y=scrollY;for(const k in top)P.e[k]=clamp((y-top[k].y+H)/H);return P};
 
-  /* מה משתנה עם הגלילה: צבע ראש הדף, התפר סביב הטלאי, החוט של שלושת הצעדים */
+  /* מה משתנה עם הגלילה: צבע ראש הדף, החוט של שלושת הצעדים */
   const hd=$("#hd"),bar=$(".bar"),sew=$(".sew");let last=scrollY,pp=-1;
   function upd(){
     const y=scrollY;const c=D.tone(42);hd.classList.toggle("scrolled",y>8);hd.classList.toggle("onor",c==="orange");hd.classList.toggle("ondark",c==="ink");/* בהגדלה הפס מחכה שהכותרת וההסבר יעלו מעליו */bar.classList.toggle("off",y+ih*.65>top.fin.y||y+ih-90<heroB);
-    const r=slots.say.getBoundingClientRect();D.sayAt=D.still||D.failed?1:seg(ih-(r.top+r.height/2),ih*.12,ih*.52);sewn("say",D.sayAt);
     const p=D.still?1:+clamp((y+ih*.82-top.steps.y)/(top.steps.h+ih*.2)).toFixed(3);if(p!==pp){pp=p;sew.style.setProperty("--pp",p)}
   }
   let due=false;
@@ -86,7 +88,7 @@
   const talk=$(".talk"),lines=JSON.parse(talk.dataset.lines);let li=0;
   $(".doribtn").addEventListener("click",()=>{li=(li+1)%lines.length;talk.classList.remove("pop");void talk.offsetWidth;talk.textContent=lines[li];talk.classList.add("pop");D.redraw()});
   const still=$("[data-still]");
-  function setStill(v){D.still=v;root.classList.toggle("still",v);still.setAttribute("aria-pressed",v);if(v){cancelAnimationFrame(run);night.classList.remove("wait","play");clock.textContent="בלילה";sewn("hero",1)}upd();D.redraw()}
+  function setStill(v){D.still=v;root.classList.toggle("still",v);still.setAttribute("aria-pressed",v);if(v){cancelAnimationFrame(run);night.classList.remove("wait","play");clock.textContent="בלילה";sewn("hero");sewn("say")}upd();D.redraw()}
   /* הכפתור בראש הדף ו"עצירת אנימציות" בתפריט הנגישות הם אותה בחירה. a11y.js שומר אותה ומודיע כאן */
   addEventListener("botik-still",e=>{if(e.detail!==D.still)setStill(e.detail)});
   still.addEventListener("click",()=>window.botikStill?botikStill(!D.still):setStill(!D.still));
@@ -105,6 +107,6 @@
 
   /* הסצנה נטענת אחרי שהדף כבר מוכן. בלי תלת ממד, או אם היא מתעכבת, הדף שלם גם בלעדיה */
   const gl=$("#gl"),ok=(()=>{try{return!!document.createElement("canvas").getContext("webgl2")}catch{return false}})();
-  const late=setTimeout(()=>{D.settled=true;sewn("hero",1)},2600);
+  const late=setTimeout(()=>{D.settled=true;sewn("hero")},2600);
   if(ok)import(new URL(me.dataset.scene,document.baseURI).href).then(m=>m.start(gl)).then(()=>{clearTimeout(late);root.classList.add("is3d")}).catch(e=>{console.error(e);D.fail()});else D.fail();
 })();
