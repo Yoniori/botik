@@ -33,7 +33,7 @@
   D.measure=()=>{W=root.clientWidth;H=probe.offsetHeight||innerHeight;ih=innerHeight;const y=scrollY;
     for(const k of["dori","works","fin"]){const r=$("#s-"+k).getBoundingClientRect();top[k]={y:r.top+y,h:r.height}}
     const st=$(".steps").getBoundingClientRect();top.steps={y:st.top+y,h:st.height};edges=$$("[data-cloth]").map(e=>[e.getBoundingClientRect().top+y,e.dataset.cloth]);
-    heroB=root.classList.contains("zoom")?$(".herotx").getBoundingClientRect().bottom+y:0;D.photo={w:slots.hero.offsetWidth,h:slots.hero.offsetHeight};const m=mobile(),left=k=>seams[k]?seams[k].n-seams[k].v:k==="hero"&&!D.failed&&!D.settled&&!D.still?D.last(k)+1:0,hl=left("hero"),sl=left("say");
+    heroB=root.classList.contains("zoom")?$(".herotx").getBoundingClientRect().bottom+y:0;D.photo={w:slots.hero.offsetWidth,h:slots.hero.offsetHeight};const m=mobile(),left=k=>seams[k]?seams[k].n-seams[k].v:k==="hero"&&!D.failed&&!D.settled&&!D.still?D.last(k):0,hl=left("hero"),sl=left("say");
     seam("hero",slots.hero,m?8:11,m?20:26,m?15:20,m?11:13,m?4.5:5);seam("say",slots.say,m?12:18,m?16:24,m?15:20,m?11:13,m?4.5:5);sewn("hero",seams.hero.n-hl);sewn("say",seams.say.n-sl);return{W,H}};
   /* הסצנה נבנית מחדש רק כשהמידות שהיא צוירה בהן השתנו. גובה המסך הגדול לא זז כשסרגל הדפדפן בטלפון נעלם */
   let fw=0,fh=0;D.fitted=()=>{fw=W;fh=H};D.resized=()=>root.clientWidth!==fw||(probe.offsetHeight||innerHeight)!==fh;

@@ -33,36 +33,45 @@ fit();addEventListener('resize',fit);addEventListener('load',again);document.add
      h = כמה תפרים כבר נתפרו. מספר שלם הוא מנוחה: המחט תחובה בבד, החוד והקוף בחוץ והאמצע מתחתיו. בגלילה למעלה אותו מחזור רץ הפוך.
      לאורך הקו: d אורך תפר, g הרווח שמתחת לבד, N אורך המחט, B חור הכניסה, C חור היציאה. הסצנה של דף הבית לוקחת מכאן את אותה פונקציה בזמן הבנייה */
   /*<sew>*/function sewAt(h,o,f){
-    var k=Math.floor(h+1e-6),u=Math.max(0,h-k),P=o.d+o.g,a=k*P,B=a+o.d,C=a+P,N=o.N,mix=function(a,b,t){return a+(b-a)*t},ez=function(a,b){var t=Math.max(0,Math.min(1,(u-a)/(b-a)));return t<.5?4*t*t*t:1-Math.pow(2-2*t,3)/2};
-    var pull=ez(0,.34),up=ez(.27,.5),back=ez(.44,.74),down=ez(.72,1),next=u>=.735,lift=up*(1-ez(.55,.78)),c0=C+o.d,t0=N*.36;
-    var len=N*(1-.1*up*(1-down)-.14*back*(1-down)),T=mix(mix(mix(C+t0,C+N+o.g*.4,pull)+up*N*.12,c0,back),C+P+t0,down),th=mix(mix(mix(.13,.03,pull),.4,back),.13,down);
-    var s0=mix(mix(mix(B+o.g/2,C,pull),c0,back),c0+o.g/2,down),c=Math.cos(th),n=Math.sin(th),x=lift*o.d*.42-(T-s0)*n/c,E,early;
+    /* h הוא מספר התפרים. במספר שלם המחט בחוץ, אחרי תפר מהודק, והחוט יוצא מהחור האחרון אל הקוף. בין לבין: חוזרת אל החור הבא, נכנסת, יוצאת, ומושכת */
+    var k=Math.floor(h+1e-6),u=Math.max(0,h-k),P=o.d+o.g,A=k*P,B=A+o.d,C=A+P,N=o.N,mix=function(a,b,t){return a+(b-a)*t},ez=function(a,b){var t=Math.max(0,Math.min(1,(u-a)/(b-a)));return t<.5?4*t*t*t:1-Math.pow(2-2*t,3)/2};
+    var back=ez(0,.32),down=ez(.27,.56),pull=ez(.52,1),end=ez(.84,1),r=N*.3,T0=A+r+N*.9,t0=N*.36;
+    var T=mix(mix(mix(T0,B,back),C+t0,down),T0+P,pull),th=mix(mix(mix(mix(.17,.35,back),.13,down),.05,ez(.5,.75)),.17,end),len=N*(1-.03*(1-down)-.2*back*(1-down)-.03*end);
+    var lift=(.2+.8*Math.sin(Math.PI*Math.min(1,u/.44)))*(1-down)+.2*end,pv=mix(mix(mix(T0,B,back),B+o.g/2,down),T0+P,end),s0=mix(mix(mix(A+r,B,back),B+o.g/2,down),C+r,end);
     /* בגלילה מהירה (f) המחט רצה מעל הבד ולא קופצת הלוך וחזור */
-    if(f>0){T=mix(T,h*P+P+N*.7,f);th=mix(th,.1,f);x=mix(x,2,f);len=mix(len,N*.95,f);lift=mix(lift,.35,f);c=Math.cos(th);n=Math.sin(th)}
-    E=T-len*.915*c;early=u<.5&&E<=B;
-    /* E הקוף. from החור שממנו יוצא החוט, loop כמה הוא רפוי, ten התפר שנמתח עכשיו */
-    return{k:k,T:T,x:x,th:th,len:len,lift:lift,s0:s0,E:E,Ex:x+len*.915*n,B:next?c0:B,C:next?C+P:C,in:(u<=.3||next)&&!(f>.4),done:k+(u>=.5?1:0),from:early?a:C,loop:early?1:E>C||u>=.5?ez(.5,.95):-1,near:early?Math.max(0,Math.min(1,(E-a)/o.d)):0,ten:u<.5&&!early?1-ez(.16,.5):-1}
+    if(f>0){var q=h*P+r+N*.9;T=mix(T,q,f);pv=mix(pv,q,f);s0=mix(s0,h*P+r,f);th=mix(th,.17,f);len=mix(len,N*.97,f);lift=mix(lift,.35,f)}
+    var c=Math.cos(th),n=Math.sin(th),x=-(T-pv)*n/c,E=T-len*.915*c,Ex=x+len*.915*n,on=u<.4||E<=B,out=u>.6&&E>=C,near=u>.4?Math.max(0,Math.min(1,(E-A)/o.d)):0,w=on?back*(1-.45*down):0,q1=N*.3*w,g1=on?1-back:ez(.8,1),d=o.d;
+    /* E הקוף. from החור שממנו יוצא החוט, c1 ו-c2 כיפוף החוט, ten התפר שנמתח עכשיו, loop כמה החוט רפוי */
+    return{k:k,T:T,x:x,th:th,len:len,lift:lift,s0:s0,E:E,Ex:Ex,B:B,C:C,in:!(f>.4)&&T>B&&!out&&u>=.3,done:k,from:on?A:C,loop:on||out?Math.max(w,.25*g1):-1,
+      c1:[mix(q1*1.1+d*.5*g1,d*.55,near),mix(-q1*.15,-d*.3,near)],c2:[mix(q1*.6+d*.15*g1,d*.6,near),mix(-q1*.35-d*.75*g1,-d*.15,near)],ten:!on&&u>.4&&u<1?1-ez(.74,.96):-1}
   }
-  /* הקצב. בזמן גלילה המחט צמודה לגלילה, וכשעוצרים היא מסיימת את התפר ונחה. S.h המצב, q היעד, S.dir הכיוון, mv האם גוללים עכשיו */
-  function sewTo(S,q,n,dt,mv){
-    var h=S.h,to=mv?(S.dir>0?Math.max(q,Math.min(h,Math.ceil(q))):Math.min(q,Math.max(h,Math.floor(q)))):S.dir>0?Math.ceil(q-.12):Math.floor(q+.12),d,a,st;
-    to=Math.max(0,Math.min(n,to));d=to-h;a=Math.abs(d);st=Math.min(a,Math.max(1.3,Math.min(a*9,3+a*1.7))*dt);S.h=Math.abs(d)<1e-4?to:h+(d<0?-st:st);S.rate+=(st/dt-S.rate)*(1-Math.exp(-dt*8));
+  /* מקום המחט לאורך השוליים. בהתחלה התפרים מצטברים מאחוריה, ואחר כך הבד זז מתחתיה כדי שהסוף ייפול בסוף הדף */
+  function sewPos(h,n,P,len){return Math.min(Math.max(0,h)*P,h/n*len+4.5*P*(1-Math.exp(-Math.max(0,h)/4.5))*(1-h/n))}
+  /* הקצב. כל גלילה מזיזה את המחט מיד, וכשעוצרים היא מסיימת את התפר ונחה. S.h המצב, q מקום הגלילה בתפרים, S.g היעד, S.dir הכיוון, mv האם גוללים עכשיו.
+     המחט יכולה להקדים את הגלילה בתפר בערך, וההפרש נסגר בהדרגה תוך כדי גלילה */
+  function sewTo(S,q,n,dt,mv,lo){
+    lo=lo||0;if(S.o!==S.h||S.q==null){S.g=S.h;if(S.q==null)S.q=q}
+    var dq=q-S.q,g,d,a,st;S.q=q;
+    if(dq){g=q+(S.g-q+dq)*Math.exp(-.6*Math.abs(dq));S.g=dq>0?Math.max(S.g,g):Math.min(S.g,g)}
+    S.g=Math.max(q-1.6,Math.min(q+1.6,S.g));if(!mv)S.g=S.dir>0?Math.ceil(S.g-.12):Math.floor(S.g+.12);
+    if(q<=lo+.01)S.g=lo;else if(q>=n-.01)S.g=n;S.g=Math.max(lo,Math.min(n,S.g));
+    var h=S.h,to=S.g;d=to-h;a=Math.abs(d);st=Math.min(a,Math.max(1.3,Math.min(a*9,3+a*1.7))*dt);S.o=S.h=Math.abs(d)<1e-4?to:h+(d<0?-st:st);S.rate+=(st/dt-S.rate)*(1-Math.exp(-dt*8));
     a=Math.max(0,Math.min(1,(S.rate-6)/6));S.f=a*a*(3-2*a);return mv||S.h!==to||S.f>0
   }/*</sew>*/
   function sewer(){
     var cv=document.createElement('canvas'),g=cv.getContext&&cv.getContext('2d');if(!g||!thr)return;
     thr.appendChild(cv);thr.classList.add('on');
-    var O,W,H,X,y0,L,yx,n,S={h:-1,dir:1,rate:0,f:0},lastY=scrollY,moved=-1e9,prev=0,raf=0,off=0,len=0,OR=['#e8551e','#a8340a','#ff9a63'],lone=false;
+    var dpr=1,O,W,H,X,y0,L,yx,n,S={h:-1,dir:1,rate:0,f:0},lastY=scrollY,moved=-1e9,prev=0,raf=0,off=0,len=0,OR=['#e8551e','#a8340a','#ff9a63'],lone=false;
     function size(){
-      var r=thr.getBoundingClientRect(),m=innerWidth<=880,dpr=Math.min(devicePixelRatio||1,3);if(!r.height)return;
+      var r=thr.getBoundingClientRect(),m=innerWidth<=880;dpr=Math.min(devicePixelRatio||1,3);if(!r.height)return;
       O=m?{d:16,g:12,N:62,w:3.8,th:2.4,nw:5.4}:{d:20,g:14,N:90,w:4.6,th:2.8,nw:7};X=r.left+r.width/2;W=Math.ceil(X)+(m?25:50);H=innerHeight;
-      var P=O.d+O.g;y0=r.top+P;yx=r.bottom+(m?16:15);L=Math.max(P*3,yx-y0-P-O.N*.36-14);if(!len)len=L;
+      var P=O.d+O.g;y0=r.top+P;yx=r.bottom+(m?16:15);L=Math.max(P*3,yx-y0-O.N*1.2-(m?16:20));if(!len)len=L;
       var w=Math.round(W*dpr),q=Math.round(H*dpr);if(cv.width!==w||cv.height!==q){cv.width=w;cv.height=q}cv.style.width=W+'px';cv.style.height=H+'px';g.setTransform(dpr,0,0,dpr,0,0);
       var max=document.documentElement.scrollHeight-innerHeight;lone=max<40;n=lone?3:Math.max(Math.floor(L/P),Math.round(max/240));
     }
     function goal(){var max=document.documentElement.scrollHeight-innerHeight;return lone?0:Math.max(0,Math.min(1,scrollY/max))*n}
     function paint(){
-      var h=S.h,p=sewAt(h,O,S.f),P=O.d+O.g,feed=lone?0:h*P-h/n*len,dk=(end||foot).getBoundingClientRect().top,i,a;
+      var h=S.h,p=sewAt(h,O,S.f),P=O.d+O.g,feed=lone?0:h*P-sewPos(h,n,P,len),dk=(end||foot).getBoundingClientRect().top,i,a;
       function mix(a,b,t){return a+(b-a)*t}function Y(s){return y0+s-feed}function dark(s){return Y(s)>dk}
       var cs=Math.cos(p.th),sn=Math.sin(p.th),inn=p['in'];
       g.clearRect(0,0,W,H);g.lineCap='round';g.lineJoin='round';
@@ -72,29 +81,27 @@ fit();addEventListener('resize',fit);addEventListener('load',again);document.add
       /* נקודות סימון לתפרים שעוד לא נתפרו */
       for(i=p.done+(p.ten>=0?1:0);;i++){a=i*P+O.d/2;if(Y(a)>yx-12)break;g.fillStyle=dark(a)?'rgba(255,255,255,.3)':'rgba(60,60,70,.34)';g.beginPath();g.arc(X,Y(a),1.4,0,7);g.fill()}
       /* התפרים שנתפרו. בדף ארוך הבד זז קצת למעלה מתחת למחט, והתפרים הישנים נעלמים בקצה */
-      for(i=p.done-1;i>=-1;i--){a=i*P;if(Y(a)<y0-P-1)break;g.globalAlpha=Math.max(0,Math.min(1,(Y(a)-(y0-P)+(feed<1?99:0))/20));hole(a,.35);hole(a+O.d,.35);cord(function(){g.moveTo(X,Y(a)+O.w*.35);g.lineTo(X,Y(a+O.d)-O.w*.35)},O.w,1.3,dark(a))}
+      for(i=p.done-1;i>=-1;i--){a=i*P;if(Y(a)<y0-P-1)break;g.globalAlpha=Math.max(0,Math.min(1,(Y(a)-(y0-P)+20*Math.max(0,1-feed/12))/20));hole(a,.35);hole(a+O.d,.35);cord(function(){g.moveTo(X,Y(a)+O.w*.35);g.lineTo(X,Y(a+O.d)-O.w*.35)},O.w,1.3,dark(a))}
       g.globalAlpha=1;
-      /* סוף הקו: איקס, שנתפר כשמגיעים לתחתית */
-      g.lineWidth=O.w;g.strokeStyle=h>=n-.4&&!lone?OR[0]:'#8b8b93';g.beginPath();a=O.w*1.35;g.moveTo(X-a,yx-a);g.lineTo(X+a,yx+a);g.moveTo(X+a,yx-a);g.lineTo(X-a,yx+a);g.stroke();
+      /* סוף הקו: כשמגיעים לתחתית הדף נתפר איקס */
+      a=O.w*1.25;if(h>=n-.6&&!lone){g.lineWidth=O.w;g.strokeStyle=OR[0];g.beginPath();g.moveTo(X-a,yx-a);g.lineTo(X+a,yx+a);g.moveTo(X+a,yx-a);g.lineTo(X-a,yx+a);g.stroke()}
       /* התפר שנמתח עכשיו */
-      if(p.ten>=0){var A=p.k*P,b=p.ten*O.d*.8;hole(A,.45);cord(function(){g.moveTo(X,Y(A));g.bezierCurveTo(X+b,Y(A)-b*.5,X+b*1.25,Y(A+O.d)-O.d*.2,X,Y(A+O.d))},mix(O.w,O.th,p.ten),1.3+p.ten*2,dark(A))}
+      if(p.ten>=0){var A=p.k*P,b=p.ten*O.d*.55;hole(A,.45);cord(function(){g.moveTo(X,Y(A));g.bezierCurveTo(X+b,Y(A)-b*.5,X+b*1.25,Y(A+O.d)-O.d*.2,X,Y(A+O.d))},mix(O.w,O.th,p.ten),1.3+p.ten*2,dark(A))}
       if(inn){hole(p.B,.7);if(p.T>p.C)hole(p.C,.7)}hole(p.from,.4);
       function at(t){return[X+p.x+p.len*t*sn,Y(p.T)-p.len*t*cs]}
       function above(){if(inn){g.beginPath();g.rect(0,-99,W,Y(p.B)+99);g.rect(0,Y(p.C),W,H);g.clip()}}
-      /* הצל נוגע בבד ליד החור, ומתרחק ככל שהמחט גבוהה */
-      var t=at(0),e=at(1),d=dark(p.B),l=p.lift*7,j,tb=Math.max(0,Math.min(1,(p.T-p.B)/p.len/cs)),tc=Math.max(0,(p.T-p.C)/p.len/cs),hb=at(tb),hc=at(tc);
-      g.save();above();g.fillStyle='rgba(0,0,0,'+(d?.22:.09)+')';
-      for(j=0;j<3;j++){var w=1.2+j*.9;g.beginPath();if(inn){g.moveTo(hb[0]-.5,hb[1]);g.lineTo(e[0]+6.5-w,e[1]+6);g.lineTo(e[0]+6.5+w,e[1]+6);g.lineTo(hb[0]+1,hb[1]);if(p.T>p.C){g.moveTo(hc[0]-.5,hc[1]);g.lineTo(t[0]+4,t[1]+2.5);g.lineTo(hc[0]+1+w*.5,hc[1])}}else{g.moveTo(t[0]+3+l,t[1]+2+l);g.lineTo(e[0]+3+l-w,e[1]+2+l);g.lineTo(e[0]+3+l+w,e[1]+2+l)}g.fill()}
-      g.restore();
+      var t=at(0),d=dark(p.B),v=O.nw/2*(1+p.lift*.12),z=p.len,tb=Math.min(1,(p.T-p.B)/z/cs),tc=Math.max(0,(p.T-p.C)/z/cs);
       /* החוט, מהחור האחרון אל הקוף */
-      if(p.loop>=0){var q=Math.min(p.loop*O.N*.34,W-X-9),fy=Y(p.from),ex=X+p.Ex,ey=Y(p.E),r=p.near;
-        cord(function(){g.moveTo(X,fy);g.bezierCurveTo(X+mix(q*1.15,O.d*.8,r),fy-mix(q*.15,O.d*.4,r),ex+mix(q*.95,O.d,r),ey-mix(q*1.15,O.d*.2,r),ex,ey)},O.th,1.5+p.loop*2,dark(p.from))}
-      /* המחט */
-      g.save();above();g.translate(t[0],t[1]);g.rotate(p.th);var v=O.nw/2*(1+p.lift*.12),z=p.len,G=g.createLinearGradient(-v,0,v,0);G.addColorStop(0,'#4b4b54');G.addColorStop(.3,'#fff');G.addColorStop(.55,'#c3c5cf');G.addColorStop(1,'#3e3e47');g.fillStyle=G;
-      g.beginPath();g.moveTo(0,0);g.bezierCurveTo(v*.55,-z*.14,v*.9,-z*.34,v,-z*.78);g.bezierCurveTo(v*1.25,-z*.86,v*1.2,-z,0,-z);g.bezierCurveTo(-v*1.2,-z,-v*1.25,-z*.86,-v,-z*.78);g.bezierCurveTo(-v*.9,-z*.34,-v*.55,-z*.14,0,0);g.ellipse(0,-z*.905,v*.46,z*.055,0,0,7);g.fill('evenodd');g.strokeStyle='rgba(20,20,26,.6)';g.lineWidth=.5;g.stroke();g.restore();
-      /* הבד מתרומם מעט מעל המחט שמתחתיו */
-      if(inn&&p.T>p.B){var f=Math.min(1,(p.T-p.B)/O.g)*Math.max(0,Math.min(1,(p.C+4-p.E)/8)),my=(Y(p.B)+Y(p.C))/2;g.save();g.beginPath();g.rect(0,Y(p.B)+1,W,O.g-2);g.clip();
-        [[-O.nw*.28,d?'255,255,255':'255,255,255',d?.17:.95],[O.nw*.5,'0,0,0',d?.5:.17]].forEach(function(c){g.save();g.translate(X+c[0],my);g.scale(O.nw*.62,O.g*.72);var R=g.createRadialGradient(0,0,0,0,0,1);R.addColorStop(0,'rgba('+c[1]+','+c[2]*f+')');R.addColorStop(1,'rgba('+c[1]+',0)');g.fillStyle=R;g.fillRect(-1,-1,2,2);g.restore()});g.restore()}
+      if(p.loop>=0){var fy=Y(p.from),ex=X+p.Ex,ey=Y(p.E),e2=Math.min(ex+p.c2[0],W-4+(ex>W-8?2:0));
+        cord(function(){g.moveTo(X,fy);g.bezierCurveTo(X+p.c1[0],fy+p.c1[1],e2,ey+p.c2[1],ex,ey)},O.th,1.5+p.loop*2,dark(p.from))}
+      /* המחט. הצל שלה מתרחק ומתרכך ככל שהיא גבוהה */
+      function body(){g.translate(t[0],t[1]);g.rotate(p.th);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(v*.55,-z*.14,v*.9,-z*.34,v,-z*.78);g.bezierCurveTo(v*1.25,-z*.86,v*1.2,-z,0,-z);g.bezierCurveTo(-v*1.2,-z,-v*1.25,-z*.86,-v,-z*.78);g.bezierCurveTo(-v*.9,-z*.34,-v*.55,-z*.14,0,0);g.ellipse(0,-z*.905,v*.46,z*.055,0,0,7)}
+      function shade(cy,ch,py,r){g.save();g.beginPath();g.rect(0,cy,W,ch);g.clip();g.shadowColor='rgba(0,0,0,'+(d?.6:.32)+')';g.shadowBlur=(2+p.lift*8)*dpr;var l=inn?.6:1.6+p.lift*6;g.shadowOffsetX=(l+999)*dpr;g.shadowOffsetY=l*dpr;g.translate(X-999,py);g.rotate(r);g.translate(-X,-py);body();g.fillStyle='#000';g.fill('evenodd');g.restore()}
+      if(inn){shade(-99,Y(p.B)+99,Y(p.B),.1);if(p.T>p.C)shade(Y(p.C),H,Y(p.C),-.12)}else shade(-99,H+199,Y(p.T),0);
+      g.save();above();body();
+      var G=g.createLinearGradient(-v,0,v,0);G.addColorStop(0,'#4b4b54');G.addColorStop(.3,'#fff');G.addColorStop(.55,'#c3c5cf');G.addColorStop(1,'#3e3e47');g.fillStyle=G;g.fill('evenodd');g.strokeStyle='rgba(20,20,26,.6)';g.lineWidth=.5;g.stroke();g.restore();
+      /* החלק שמתחת לבד: רואים את הצורה שלו דרך הבד */
+      if(inn){g.save();g.beginPath();g.rect(0,Y(p.B),W,O.g);g.clip();g.save();g.translate(0,.6);body();g.fillStyle=d?'rgba(255,255,255,.3)':'rgba(30,30,40,.4)';g.fill();g.restore();g.beginPath();g.moveTo(at(tc)[0]-v*.35,Y(Math.min(p.C,p.T)));g.lineTo(at(tb)[0]-v*.35,Y(p.B));g.lineWidth=v*.7;g.lineCap='butt';g.strokeStyle=d?'rgba(255,255,255,.2)':'rgba(255,255,255,.7)';g.stroke();g.restore()}
     }
     function run(now){
       raf=0;var dt=Math.min(.034,Math.max(.001,(now-prev)/1000||.016));prev=now;if(document.hidden)return;
