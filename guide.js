@@ -9,7 +9,9 @@ if('MozAppearance' in h.style&&outerHeight>H&&screen.width<=980)z=2}
 var some=z>1.05,big=z>=1.4&&w<=980;h.classList.toggle('zoomf',some);h.classList.toggle('zoom',big);
 if(some){h.style.setProperty('--vw',w/100+'px');h.style.setProperty('--vh',H/100+'px')}else{h.style.removeProperty('--vw');h.style.removeProperty('--vh')}
 if(big!==was){was=big;on.forEach(function(x){x[0].mediaText=big?x[1].replace(/max-width:\s*0(px)?\)/,'max-width:980px)'):x[1]})}}
-fit();addEventListener('resize',fit);['load','visibilitychange'].forEach(function(e){addEventListener(e,function(){var b=was;fit();if(b!==was)dispatchEvent(new Event('resize'))})})}catch(e){}})();
+/* בלשונית חדשה גודל החלון מגיע לפעמים כמה רגעים אחרי הדף, ובלי אירוע */
+var n=0;function again(){var b=was;fit();if(b!==was)dispatchEvent(new Event('resize'));if(!outerWidth&&n++<60)setTimeout(again,50)}
+fit();addEventListener('resize',fit);addEventListener('load',again);document.addEventListener('visibilitychange',again);if(!outerWidth)setTimeout(again,20)}catch(e){}})();
 (function(){
   var $=function(s,e){return (e||document).querySelector(s)},$$=function(s,e){return [].slice.call((e||document).querySelectorAll(s))};
   var WA='NzE3Mjk3NDQ1Mjc5',MSG='אהלן, הגעתי דרך האתר של בוטיק. הפנייה שלי: ';

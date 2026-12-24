@@ -33,7 +33,9 @@ if('MozAppearance' in h.style&&outerHeight>H&&screen.width<=980)z=2}
 var some=z>1.05,big=z>=1.4&&w<=980;h.classList.toggle('zoomf',some);h.classList.toggle('zoom',big);
 if(some){h.style.setProperty('--vw',w/100+'px');h.style.setProperty('--vh',H/100+'px')}else{h.style.removeProperty('--vw');h.style.removeProperty('--vh')}
 if(big!==was){was=big;on.forEach(function(x){x[0].mediaText=big?x[1].replace(/max-width:\s*0(px)?\)/,'max-width:980px)'):x[1]})}}
-fit();addEventListener('resize',fit);['load','visibilitychange'].forEach(function(e){addEventListener(e,function(){var b=was;fit();if(b!==was)dispatchEvent(new Event('resize'))})})}catch(e){}})();</script>
+/* בלשונית חדשה גודל החלון מגיע לפעמים כמה רגעים אחרי הדף, ובלי אירוע */
+var n=0;function again(){var b=was;fit();if(b!==was)dispatchEvent(new Event('resize'));if(!outerWidth&&n++<60)setTimeout(again,50)}
+fit();addEventListener('resize',fit);addEventListener('load',again);document.addEventListener('visibilitychange',again);if(!outerWidth)setTimeout(again,20)}catch(e){}})();</script>
 <script id="a11y-boot">(function(){try{var p=JSON.parse(localStorage.getItem('botik-a11y')||'{}'),h=document.documentElement;
 if(p.t)h.classList.add('a11y-t'+p.t);if(p.c)h.classList.add('a11y-contrast');if(p.l)h.classList.add('a11y-links');
 if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia=function(q){return /prefers-reduced-motion:\s*reduce/.test(q)?{matches:true,media:q,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){}}:mm.call(window,q)}}}catch(e){}})();</script>
