@@ -25,7 +25,7 @@ fit();addEventListener('resize',fit);addEventListener('load',again);document.add
   if(heads.length>2){
     tw=document.createElement('div');tw.className='tocw';var nav=document.createElement('nav');nav.className='toc';nav.setAttribute('aria-label','בדף הזה');var ul=document.createElement('ul');
     heads.forEach(function(h,i){if(!h.id)h.id='s'+(i+1);var li=document.createElement('li'),a=document.createElement('a'),t=document.createElement('span');a.href='#'+h.id;t.innerHTML=h.innerHTML;$$('[id]',t).forEach(function(x){x.removeAttribute('id')});$$('.exp,.idea',t).forEach(function(x){x.remove()});a.appendChild(t);li.appendChild(a);ul.appendChild(li);links.push(a)});
-    nav.appendChild(ul);tw.appendChild(nav);main.appendChild(tw);document.documentElement.classList.add('hastoc');
+    nav.appendChild(ul);tw.appendChild(nav);main.insertBefore(tw,main.firstElementChild);/* ראשון גם במקלדת, כמו שהוא נראה */document.documentElement.classList.add('hastoc');
   }
   function fit(){if(tw){var e=end||null,m=main.getBoundingClientRect();tw.style.height=Math.max(0,(e?e.getBoundingClientRect().top-120:m.bottom-90)-m.top)+'px'}if(sew)sew();upd()}
 

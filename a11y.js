@@ -22,6 +22,8 @@ pn.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)r
  else if(b.hasAttribute('data-a11y-opt')){var k=b.dataset.a11yOpt;if(k==='s'){setStill(!still());return}p[k]=p[k]?0:1}
  else if(b.hasAttribute('data-a11y-reset')){p={};tell()}
  paint();save()});
+/* יוצאים מהתפריט ב-Tab: הוא נסגר, ולא מסתיר את מה שמאחוריו */
+document.addEventListener('focusin',function(e){if(!pn.hidden&&!pn.contains(e.target)&&!btn.contains(e.target))close(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pn.hidden)close(true)});
 document.addEventListener('click',function(e){if(!pn.hidden&&!pn.contains(e.target)&&!btn.contains(e.target))close(false)});
 paint();})();
