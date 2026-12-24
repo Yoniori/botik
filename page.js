@@ -67,7 +67,7 @@
   slot.addEventListener("pointerup",e=>{const g=drag;drag=null;slot.style.cursor="";if(!g)return;const dx=e.clientX-g.x;
     if(Math.abs(dx)>8){go(Math.abs(dx)>34&&Math.round(to)===Math.round(g.q)?g.q+Math.sign(dx):Math.round(to));return}
     if(g.m>8){go(Math.round(to));return}
-    const i=D.pick(e.clientX,e.clientY);if(i<0)return;i===shown?open(D.works[i].url,"_blank","noopener"):go(near(i))});
+    const i=D.pick(e.clientX,e.clientY);if(i<0)return;if(i!==shown)go(near(i));else if(e.metaKey||e.ctrlKey||e.shiftKey)open(D.works[i].url,"_blank","noopener");else{mem();location.href=D.works[i].url}});
   slot.addEventListener("pointercancel",()=>{if(drag)go(Math.round(to));drag=null});
   $$(".wnav").forEach(b=>{b.addEventListener("focus",()=>cap.n.setAttribute("aria-live","polite"));b.addEventListener("click",()=>go(Math.round(to)+ +b.dataset.d))});
   chips.forEach((c,i)=>c.addEventListener("focus",()=>{if(c.matches(":focus-visible"))go(near(i))}));
@@ -78,27 +78,35 @@
   const hm=t=>{const m=Math.round(19*60+t*750)%1440;return String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
   const DUR=1800;
   function play(){if(D.still)return;cancelAnimationFrame(run);night.classList.remove("play");void night.offsetWidth;night.classList.add("play");const t0=performance.now();const f=t=>{const k=clamp((t-t0)/DUR);clock.textContent=hm(k);if(k<1)run=requestAnimationFrame(f);else clock.textContent="בלילה"};run=requestAnimationFrame(f)}
-  again.addEventListener("click",()=>{yes.forEach(b=>mark(b,false));sum();play()});
+  /* בטלפון הכפתור נמצא מסך וחצי מתחת לשעון. קודם עולים לתחילת הלילה, והלילה מתחיל כשרואים אותה */
+  const head=$(".ncols",night);let wait=null;
+  again.addEventListener("click",()=>{yes.forEach(b=>mark(b,false));sum();wait?.disconnect();if(head.getBoundingClientRect().top>=70){play();return}
+    cancelAnimationFrame(run);night.classList.remove("play");night.classList.add("wait");clock.textContent=hm(0);
+    wait=new IntersectionObserver(l=>{if(l.some(x=>x.isIntersecting)){wait.disconnect();night.classList.remove("wait");play()}},{rootMargin:"-70px 0px 0px",threshold:.9});wait.observe(head);head.scrollIntoView({block:"start"})});
   const yes=$$(".nyes",night),say=$(".nsay",night);
   const mark=(b,on)=>{b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",(on?"אושר: ":"לאשר ולשלוח את ")+b.dataset.w);$("span",b).textContent=on?"אושר":b.dataset.t};
   const sum=()=>{const left=yes.filter(x=>x.getAttribute("aria-pressed")!=="true").length;
+    /* כשהכול אושר הסוכן כבר שולח, ואין מה לבטל */yes.forEach(b=>left?b.removeAttribute("aria-disabled"):b.setAttribute("aria-disabled","true"));
     say.textContent=left===0?"זהו. שניהם אושרו, והסוכן שולח.":left===1?"נשאר אישור אחד.":"שני אישורים מחכים לכם.";$(".nleft",night).textContent=left===2?"2 משימות טופלו, 2 מחכות לאישור":left?"3 משימות טופלו, אחת מחכה לאישור":"כל המשימות טופלו."};
-  yes.forEach(b=>b.addEventListener("click",()=>{mark(b,b.getAttribute("aria-pressed")!=="true");sum()}));
+  yes.forEach(b=>b.addEventListener("click",()=>{if(b.getAttribute("aria-disabled")==="true")return;mark(b,b.getAttribute("aria-pressed")!=="true");sum()}));
 
   const talk=$(".talk"),lines=JSON.parse(talk.dataset.lines);let li=0;
   $(".doribtn").addEventListener("click",()=>{li=(li+1)%lines.length;talk.classList.remove("pop");void talk.offsetWidth;talk.textContent=lines[li];talk.classList.add("pop");D.redraw()});
   const still=$("[data-still]");
-  function setStill(v){D.still=v;root.classList.toggle("still",v);still.setAttribute("aria-pressed",v);if(v){cancelAnimationFrame(run);night.classList.remove("wait","play");clock.textContent="בלילה";sewn("hero");sewn("say")}upd();D.redraw()}
+  function setStill(v){D.still=v;root.classList.toggle("still",v);still.setAttribute("aria-pressed",v);if(v){cancelAnimationFrame(run);wait?.disconnect();night.classList.remove("wait","play");clock.textContent="בלילה";sewn("hero");sewn("say")}upd();D.redraw()}
   /* הכפתור בראש הדף ו"עצירת אנימציות" בתפריט הנגישות הם אותה בחירה. a11y.js שומר אותה ומודיע כאן */
   addEventListener("botik-still",e=>{if(e.detail!==D.still)setStill(e.detail)});
   still.addEventListener("click",()=>window.botikStill?botikStill(!D.still):setStill(!D.still));
   const WA="NzE3Mjk3NDQ1Mjc5",MSG="אהלן, הגעתי דרך האתר של בוטיק. הפנייה שלי: ";
-  $$("[data-contact]").forEach(a=>a.href="https://wa.me/"+[...atob(WA)].reverse().join("")+"?text="+encodeURIComponent(MSG));
+  /* במחשב WhatsApp נפתח בלשונית חדשה, והאתר נשאר. בטלפון נפתחת האפליקציה */
+  const pc=matchMedia("(hover:hover) and (pointer:fine)").matches;$$("[data-contact]").forEach(a=>{a.href="https://wa.me/"+[...atob(WA)].reverse().join("")+"?text="+encodeURIComponent(MSG);if(pc){a.target="_blank";a.rel="noopener"}});
 
-  /* הרשימה המלאה: מי שנכנס למדריך וחוזר אחורה מוצא אותה פתוחה, באותו מקום */
-  const all=$("#s-all details"),was=history.state,mem=()=>{try{history.replaceState({...history.state,all:all.open,y:scrollY},"")}catch{}};
-  if(was&&was.all){all.open=true;if((performance.getEntriesByType("navigation")[0]||{}).type!=="navigate"){let own=false;["wheel","touchstart","keydown","pointerdown"].forEach(t=>addEventListener(t,()=>own=true,{passive:true,once:true}));const back=()=>{if(!own&&Math.abs(scrollY-was.y)>2)scrollTo({top:was.y,behavior:"instant"})};addEventListener("load",()=>{back();requestAnimationFrame(back);setTimeout(back,250)})}}
-  let mt=0;addEventListener("scroll",()=>{if(all.open){clearTimeout(mt);mt=setTimeout(mem,400)}},{passive:true});all.addEventListener("toggle",mem);all.addEventListener("click",e=>{if(e.target.closest("li a"))mem()});
+  /* מי שנכנס למדריך וחוזר אחורה חוזר לאותו מקום: הרשימה פתוחה, והגלגל על אותו מדריך */
+  const all=$("#s-all details"),was=history.state,mem=()=>{try{history.replaceState({...history.state,all:all.open,y:scrollY,g:shown},"")}catch{}};
+  /* גם הגלגל חוזר לאותו מדריך. "כל המדריכים" מדף אחר מגיע לרשימה כשהיא פתוחה */
+  if(was&&was.g>0&&was.g<n){cur=to=was.g;label()}[cap.a,...chips].forEach(a=>a.addEventListener("click",mem));if(location.hash==="#s-all"&&!was)all.open=true;
+  if(was&&was.y!=null){if(was.all)all.open=true;if((performance.getEntriesByType("navigation")[0]||{}).type!=="navigate"){let own=false;["wheel","touchstart","keydown","pointerdown"].forEach(t=>addEventListener(t,()=>own=true,{passive:true,once:true}));const back=()=>{if(!own&&Math.abs(scrollY-was.y)>2)scrollTo({top:was.y,behavior:"instant"})};addEventListener("load",()=>{back();requestAnimationFrame(back);setTimeout(back,250)})}}
+  let mt=0;addEventListener("scroll",()=>{if(all.open||history.state?.y!=null){clearTimeout(mt);mt=setTimeout(mem,400)}},{passive:true});all.addEventListener("toggle",mem);all.addEventListener("click",e=>{if(e.target.closest("li a"))mem()});
 
   D.measure();{let p={};try{p=JSON.parse(localStorage.getItem("botik-a11y")||"{}")}catch{}if(p.s||(!p.m&&!matchMedia("(prefers-reduced-motion: no-preference)").matches))setStill(true)}
   if(!D.still){night.classList.add("wait");const o=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){o.disconnect();night.classList.remove("wait");play()}}),{rootMargin:"0px 0px -22% 0px"});o.observe($(".nboard"))}
