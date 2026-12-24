@@ -1,10 +1,21 @@
 /* בוטיק, הדפים הפנימיים: פנייה, ראש הדף, החוט, תוכן עניינים וכפתורי העתקה */
+/* אותו קוד כמו בראש index.html. הגדלה בדפדפן. מזהים אותה באמת, ולא לפי גודל החלון: חלון קטן נשאר כמו שהוא. בהגדלה גדולה הכללים שמסומנים בקבצי העיצוב ב-(max-width:0) נכנסים לתוקף.
+   ספארי מחשב גודל אות שתלוי במסך לפי המסך שלפני ההגדלה. לכן מודדים שם את ההגדלה לפי זה, והמידות לאותיות מגיעות מכאן בפיקסלים */
+(function(){try{var h=document.documentElement,p=document.createElement('i'),on=[],was;p.style.cssText='position:absolute;visibility:hidden;font-size:10vw';document.head.appendChild(p);
+[].forEach.call(document.styleSheets,function(s){try{[].forEach.call(s.cssRules,function(r){var t=r.media&&r.media.mediaText;if(t&&/max-width:\s*0(px)?\)/.test(t))on.push([r.media,t])})}catch(e){}});
+function fit(){var w=innerWidth,H=innerHeight,z=1;
+if(w&&H&&matchMedia('(hover:hover) and (pointer:fine)').matches){z=parseFloat(getComputedStyle(p).fontSize)*10/w;if(!(z>1.05))z=Math.min(outerWidth/w,outerHeight/H)||1;
+if('MozAppearance' in h.style&&outerHeight>H&&screen.width<=980)z=2}
+var some=z>1.05,big=z>=1.4&&w<=980;h.classList.toggle('zoomf',some);h.classList.toggle('zoom',big);
+if(some){h.style.setProperty('--vw',w/100+'px');h.style.setProperty('--vh',H/100+'px')}else{h.style.removeProperty('--vw');h.style.removeProperty('--vh')}
+if(big!==was){was=big;on.forEach(function(x){x[0].mediaText=big?x[1].replace(/max-width:\s*0(px)?\)/,'max-width:980px)'):x[1]})}}
+fit();addEventListener('resize',fit);['load','visibilitychange'].forEach(function(e){addEventListener(e,function(){var b=was;fit();if(b!==was)dispatchEvent(new Event('resize'))})})}catch(e){}})();
 (function(){
   var $=function(s,e){return (e||document).querySelector(s)},$$=function(s,e){return [].slice.call((e||document).querySelectorAll(s))};
   var WA='NzE3Mjk3NDQ1Mjc5',MSG='אהלן, הגעתי דרך האתר של בוטיק. הפנייה שלי: ';
   $$('[data-contact="whatsapp"]').forEach(function(a){a.href='https://wa.me/'+atob(WA).split('').reverse().join('')+'?text='+encodeURIComponent(MSG)});
 
-  var hd=$('.hd'),thr=$('.thr'),bar=$('.bar'),main=$('#main'),end=$('.end'),foot=$('.dfoot'),last=scrollY;
+  var hd=$('.hd'),thr=$('.thr'),bar=$('.bar'),main=$('#main'),end=$('.end'),foot=$('.dfoot'),h1=$('h1'),last=scrollY;
   /* תוכן עניינים מהכותרות של הדף */
   var links=[],heads=$$('h2',main).filter(function(h){return !h.closest('.end,.needs,details')});
   $$('p',main).slice(0,2).forEach(function(p){if(/^\s*קפיצה ל/.test(p.textContent))p.classList.add('jump')});
@@ -20,7 +31,7 @@
     var y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
     thr.style.setProperty('--p',(max>0?Math.max(0,Math.min(1,y/max)):0).toFixed(4));
     var dk=(end||foot).getBoundingClientRect().top;
-    hd.classList.toggle('scrolled',y>8);hd.classList.toggle('ondark',dk<42);if(bar)bar.classList.toggle('off',dk<innerHeight*(end?.65:1));
+    hd.classList.toggle('scrolled',y>8);hd.classList.toggle('ondark',dk<42);if(bar)bar.classList.toggle('off',dk<innerHeight*(end?.65:1)||/* בהגדלה הפס מחכה שהכותרת תעלה מעליו */document.documentElement.classList.contains('zoom')&&!!h1&&h1.getBoundingClientRect().bottom>innerHeight-90);
     var c=-1;heads.forEach(function(h,i){if(h.getBoundingClientRect().top<170)c=i});
     if(c!==cur){cur=c;links.forEach(function(a,i){a.classList.toggle('on',i===c);if(i===c)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
   }

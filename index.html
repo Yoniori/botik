@@ -21,8 +21,19 @@
 
 <link href="fonts/fonts.css" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%228%22%20fill%3D%22%23E8551E%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%225%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20stroke-dasharray%3D%223%202.4%22/%3E%3Ctext%20x%3D%2220%22%20y%3D%2229%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-weight%3D%22800%22%20font-size%3D%2224%22%20fill%3D%22%23fff%22%3E%D7%91%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css?v=de0c3ce5">
+<link rel="stylesheet" href="./styles.css?v=e682d55b">
 <link rel="stylesheet" href="a11y.css?v=b7e1c17c">
+<script id="zoom-boot">/* הגדלה בדפדפן. מזהים אותה באמת, ולא לפי גודל החלון: חלון קטן נשאר כמו שהוא. בהגדלה גדולה הכללים שמסומנים בקבצי העיצוב ב-(max-width:0) נכנסים לתוקף.
+   ספארי מחשב גודל אות שתלוי במסך לפי המסך שלפני ההגדלה. לכן מודדים שם את ההגדלה לפי זה, והמידות לאותיות מגיעות מכאן בפיקסלים */
+(function(){try{var h=document.documentElement,p=document.createElement('i'),on=[],was;p.style.cssText='position:absolute;visibility:hidden;font-size:10vw';document.head.appendChild(p);
+[].forEach.call(document.styleSheets,function(s){try{[].forEach.call(s.cssRules,function(r){var t=r.media&&r.media.mediaText;if(t&&/max-width:\s*0(px)?\)/.test(t))on.push([r.media,t])})}catch(e){}});
+function fit(){var w=innerWidth,H=innerHeight,z=1;
+if(w&&H&&matchMedia('(hover:hover) and (pointer:fine)').matches){z=parseFloat(getComputedStyle(p).fontSize)*10/w;if(!(z>1.05))z=Math.min(outerWidth/w,outerHeight/H)||1;
+if('MozAppearance' in h.style&&outerHeight>H&&screen.width<=980)z=2}
+var some=z>1.05,big=z>=1.4&&w<=980;h.classList.toggle('zoomf',some);h.classList.toggle('zoom',big);
+if(some){h.style.setProperty('--vw',w/100+'px');h.style.setProperty('--vh',H/100+'px')}else{h.style.removeProperty('--vw');h.style.removeProperty('--vh')}
+if(big!==was){was=big;on.forEach(function(x){x[0].mediaText=big?x[1].replace(/max-width:\s*0(px)?\)/,'max-width:980px)'):x[1]})}}
+fit();addEventListener('resize',fit);['load','visibilitychange'].forEach(function(e){addEventListener(e,function(){var b=was;fit();if(b!==was)dispatchEvent(new Event('resize'))})})}catch(e){}})();</script>
 <script id="a11y-boot">(function(){try{var p=JSON.parse(localStorage.getItem('botik-a11y')||'{}'),h=document.documentElement;
 if(p.t)h.classList.add('a11y-t'+p.t);if(p.c)h.classList.add('a11y-contrast');if(p.l)h.classList.add('a11y-links');
 if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia=function(q){return /prefers-reduced-motion:\s*reduce/.test(q)?{matches:true,media:q,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){}}:mm.call(window,q)}}}catch(e){}})();</script>
@@ -79,7 +90,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
 </main>
 <a class="bar" href="#s-fin" data-contact="whatsapp"><img src="./img/face.webp?v=39d6e467" alt="" width="144" height="144"><span>שיחת היכרות של 20 דקות<small>בחינם, ב-WhatsApp</small></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-icon"/></svg></i></a>
 <footer class="dfoot"><span>יהונתן, בוטיק. הטמעת AI לעסקים ולארגונים.</span><nav aria-label="קישורים"><a href="accessibility.html" target="_blank" rel="noopener">הצהרת נגישות</a><a href="privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a><a href="terms.html" target="_blank" rel="noopener">תנאי שימוש</a><a href="https://www.instagram.com/botik.agent/" target="_blank" rel="noopener">אינסטגרם</a></nav></footer>
-<script id="dorjs" src="./page.js?v=0934def7" data-scene="./scene.js?v=cb123713"></script>
+<script id="dorjs" src="./page.js?v=4ff60c4f" data-scene="./scene.js?v=c3a51175"></script>
 <div class="a11y-panel" id="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title" hidden>
   <button type="button" class="close" data-a11y-close aria-label="סגירת תפריט הנגישות">×</button>
   <h2 id="a11y-title">נגישות</h2>

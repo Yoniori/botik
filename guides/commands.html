@@ -33,7 +33,7 @@ main bdi.q-in{white-space:normal}
 .cmds li{margin-bottom:12px}
 .ex{display:block;font-size:15px;color:var(--muted);margin-top:2px}
 </style>
-<link href="../guide.css?v=6c9489fd" rel="stylesheet">
+<link href="../guide.css?v=58f6af74" rel="stylesheet">
 <link href="../a11y.css?v=b7e1c17c" rel="stylesheet">
 <script id="a11y-boot">(function(){try{var p=JSON.parse(localStorage.getItem('botik-a11y')||'{}'),h=document.documentElement;
 if(p.t)h.classList.add('a11y-t'+p.t);if(p.c)h.classList.add('a11y-contrast');if(p.l)h.classList.add('a11y-links');
@@ -72,6 +72,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li id="c-loop"><strong><bdi dir="ltr">/loop</bdi></strong> מריצה את אותה בקשה שוב ושוב, כל עוד השיחה פתוחה. <span class="ex">לדוגמה: <bdi dir="ltr">/loop 10m</bdi> תבדוק אם ההעלאה הסתיימה</span></li>
     <li id="c-goal"><strong><bdi dir="ltr">/goal</bdi></strong> קובעת יעד, וקלוד ממשיך לעבוד עד שהיעד מתקיים. <span class="ex">לדוגמה: <bdi dir="ltr">/goal</bdi> כל הבדיקות עוברות</span></li>
     <li id="c-deep-research"><strong><bdi dir="ltr">/deep-research</bdi></strong> מחקר עמוק: הרבה חיפושים ברשת, בדיקה של המקורות זה מול זה, ודוח עם הפניות. <span class="ex">לדוגמה: <bdi dir="ltr">/deep-research</bdi> מה המתחרים שלי גובים על משלוח</span></li>
+    <li><strong><bdi dir="ltr">/big-bets</bdi></strong> פותחת סשן בענן שמחפש איזו עבודה תכניס או תחסוך לכם הכי הרבה כסף, ומפרסם את התוצאות בדף. נפתחת בהדרגה, אז היא עוד לא מופיעה אצל כולם. <span class="ex">לדוגמה: <bdi dir="ltr">/big-bets</bdi> להוריד את העלות של השרתים</span></li>
     <li><strong><bdi dir="ltr">/background</bdi></strong> מעבירה את כל השיחה לעבוד ברקע, ומשחררת את הטרמינל. <span class="ex">לדוגמה: <bdi dir="ltr">/background</bdi> תסיים את התיקון ותריץ את הבדיקות</span></li>
     <li><strong><bdi dir="ltr">/fork</bdi></strong> מעתיקה את השיחה לסשן חדש, כלומר שיחה נפרדת, שעובד ברקע, ואתם ממשיכים כאן. <span class="ex">לדוגמה: <bdi dir="ltr">/fork</bdi> תנסה גרסה כהה של הדף</span></li>
     <li id="c-subtask"><strong><bdi dir="ltr">/subtask</bdi></strong> שולחת משימה צדדית לסוכן שעובד ברקע, והתשובה חוזרת לשיחה הזאת. <span class="ex">לדוגמה: <bdi dir="ltr">/subtask</bdi> תמצא איפה בקוד נשלח המייל ללקוח</span></li>
@@ -134,6 +135,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <ul class="qs cmds">
     <li><strong><bdi dir="ltr">/code-review</bdi></strong> בודקת את השינויים בקוד ומחפשת באגים. עם <bdi dir="ltr">--fix</bdi> היא גם מתקנת. גם <bdi dir="ltr">/review</bdi> ו-<bdi dir="ltr">/ship:review</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/code-review high --fix</bdi></span></li>
     <li><strong><bdi dir="ltr">/ultrareview</bdi></strong> בדיקה עמוקה של כמה סוכנים בענן. אותו דבר כמו <bdi dir="ltr">/code-review ultra</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/code-review ultra</bdi></span></li>
+    <li><strong><bdi dir="ltr">/eval-builder</bdi></strong> בודקת אילו באגים מהעבר <bdi dir="ltr">/code-review</bdi> הייתה תופסת בפרויקט שלכם, ועוזרת לכתוב לה כללים כדי שתתפוס יותר. צריך מנוי של קלוד. <span class="ex">לדוגמה: <bdi dir="ltr">/eval-builder</bdi></span></li>
     <li><strong><bdi dir="ltr">/security-review</bdi></strong> בודקת את השינויים בענף שלכם ומחפשת חולשות אבטחה. <span class="ex">לדוגמה: <bdi dir="ltr">/security-review</bdi></span></li>
     <li><strong><bdi dir="ltr">/simplify</bdi></strong> עוברת על הקוד שהשתנה ומפשטת אותו, בלי לחפש באגים. <span class="ex">לדוגמה: <bdi dir="ltr">/simplify</bdi></span></li>
     <li><strong><bdi dir="ltr">/diff</bdi></strong> מראה מה השתנה בקבצים, כולל מה שקלוד ערך. <span class="ex">לדוגמה: <bdi dir="ltr">/diff</bdi></span></li>
@@ -209,6 +211,8 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li><strong><bdi dir="ltr">/team-onboarding</bdi></strong> כותבת מדריך פתיחה לחבר צוות חדש, לפי איך שאתם עובדים. <span class="ex">לדוגמה: <bdi dir="ltr">/team-onboarding</bdi></span></li>
     <li><strong><bdi dir="ltr">/rate-limit-options</bdi></strong> מראה מה אפשר לעשות כשמגיעים למגבלת השימוש. <span class="ex">לדוגמה: <bdi dir="ltr">/rate-limit-options</bdi></span></li>
     <li><strong><bdi dir="ltr">/usage-credits</bdi></strong> פותחת את ההגדרות של קרדיטים נוספים, או שולחת בקשה למנהל. <span class="ex">לדוגמה: <bdi dir="ltr">/usage-credits</bdi></span></li>
+    <li><strong><bdi dir="ltr">/project</bdi></strong> משייכת את השימוש בשיחה לפרויקט ב-<bdi>claude.ai</bdi>, בשביל דוחות השימוש. רק בתוכנית <bdi>Enterprise</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/project</bdi> ואחריה הכתובת של הפרויקט</span></li>
+    <li><strong><bdi dir="ltr">/tags</bdi></strong> מוסיפה לשיחה עד חמישה תגים שהמנהל הגדיר, בשביל דוחות השימוש. רק בתוכנית <bdi>Enterprise</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/tags</bdi></span></li>
     <li><strong><bdi dir="ltr">/upgrade</bdi></strong> פותחת את הדף לשדרוג התוכנית. <span class="ex">לדוגמה: <bdi dir="ltr">/upgrade</bdi></span></li>
     <li><strong><bdi dir="ltr">/login</bdi></strong> ו-<strong><bdi dir="ltr">/logout</bdi></strong> מתחברות לחשבון ומתנתקות ממנו. <span class="ex">לדוגמה: <bdi dir="ltr">/login</bdi></span></li>
     <li><strong><bdi dir="ltr">/access</bdi></strong> מראה לאילו תוכניות אימות החשבון שלכם שייך. <span class="ex">לדוגמה: <bdi dir="ltr">/access</bdi></span></li>
@@ -222,13 +226,15 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li><strong><bdi dir="ltr">/powerup</bdi></strong> שיעורים קצרים עם הדגמות על יכולות של קלוד קוד. <span class="ex">לדוגמה: <bdi dir="ltr">/powerup</bdi></span></li>
     <li><strong><bdi dir="ltr">/doctor</bdi></strong> בודקת את ההתקנה וההגדרות, ומציעה תיקונים. <span class="ex">לדוגמה: <bdi dir="ltr">/doctor</bdi></span></li>
     <li><strong><bdi dir="ltr">/debug</bdi></strong> מתחילה לשמור יומן מפורט ועוזרת למצוא למה משהו לא עובד. <span class="ex">לדוגמה: <bdi dir="ltr">/debug</bdi> החיבור לגוגל דרייב נופל</span></li>
-    <li><strong><bdi dir="ltr">/release-notes</bdi></strong> מראה מה חדש בכל גרסה. <span class="ex">לדוגמה: <bdi dir="ltr">/release-notes</bdi></span></li>
+    <li><strong><bdi dir="ltr">/notifications</bdi></strong> מראה את ההתראות של השיחה הזאת, כמו חיבור לחשבון שעומד לפוג או שרת <bdi>MCP</bdi> שמחכה להתחברות. נפתחת בהדרגה, אז היא עוד לא מופיעה אצל כולם. <span class="ex">לדוגמה: <bdi dir="ltr">/notifications</bdi></span></li>
+    <li><strong><bdi dir="ltr">/changelog</bdi></strong> מראה מה חדש בכל גרסה, ואפשר גם לחפש בה. גם <bdi dir="ltr">/release-notes</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/changelog</bdi></span></li>
     <li><strong><bdi dir="ltr">/restart</bdi></strong> מפעילה מחדש את קלוד קוד וחוזרת לשיחה, כדי שעדכון ייכנס. גם <bdi dir="ltr">/update</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/restart</bdi></span></li>
     <li><strong><bdi dir="ltr">/bug</bdi></strong> מדווחת על תקלה. אתם בוחרים כמה מהשיחה לצרף, ומאשרים לפני שליחה. גם <bdi dir="ltr">/share</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/bug</bdi> ההעתקה לא עובדת</span></li>
     <li><strong><bdi dir="ltr">/feedback</bdi></strong> שולחת משוב על קלוד קוד. <span class="ex">לדוגמה: <bdi dir="ltr">/feedback</bdi> הייתי שמח לעוד ערכות צבע</span></li>
     <li><strong><bdi dir="ltr">/heapdump</bdi></strong> שומרת תמונת מצב של הזיכרון, כשקלוד קוד צורך יותר מדי ממנו. לא מופיעה בתפריט, כותבים אותה במלואה. <span class="ex">לדוגמה: <bdi dir="ltr">/heapdump</bdi></span></li>
     <li><strong><bdi dir="ltr">/setup-bedrock</bdi></strong> ו-<strong><bdi dir="ltr">/setup-vertex</bdi></strong> מגדירות עבודה דרך הענן של אמזון או של גוגל. <span class="ex">לדוגמה: <bdi dir="ltr">/setup-bedrock</bdi></span></li>
     <li><strong><bdi dir="ltr">/radio</bdi></strong> פותחת רדיו לו-פיי בדפדפן. <span class="ex">לדוגמה: <bdi dir="ltr">/radio</bdi></span></li>
+    <li><strong><bdi dir="ltr">/buddy</bdi></strong> חיית מחמד וירטואלית שיושבת ליד שורת הכתיבה, ולפעמים מגיבה למה שאתם עושים. אפשר לקבל אותה מ-15 בדצמבר עד 3 בינואר, בתוכניות <bdi>Pro</bdi>, <bdi>Max</bdi> ו-<bdi>Ultra</bdi>. <span class="ex">לדוגמה: <bdi dir="ltr">/buddy</bdi></span></li>
     <li><strong><bdi dir="ltr">/stickers</bdi></strong> בודקת אם יש מדבקות של קלוד קוד. <span class="ex">לדוגמה: <bdi dir="ltr">/stickers</bdi></span></li>
   </ul>
   <p class="note">המקור: <a href="https://code.claude.com/docs/en/commands" target="_blank" rel="noopener">רשימת הפקודות</a></p>
@@ -303,7 +309,7 @@ disable-model-invocation: true
     <li>הכתבה בקול: <a class="ltr" href="https://code.claude.com/docs/en/voice-dictation" target="_blank" rel="noopener">code.claude.com/docs/en/voice-dictation</a></li>
     <li>קלוד קוד באפליקציה: <a class="ltr" href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener">code.claude.com/docs/en/desktop</a></li>
   </ul>
-  <p class="note">הרשימה נכונה לתיעוד של קלוד קוד ב-8 בדצמבר 2026.</p>
+  <p class="note">הרשימה נכונה לתיעוד של קלוד קוד ב-24.12.2026.</p>
 
   <aside class="end">
     <h2>רוצים כזה לעסק שלכם?</h2>
@@ -343,7 +349,7 @@ disable-model-invocation: true
     <a href="../accessibility.html">הצהרת נגישות</a>
   </div>
 </div>
-<script src="../guide.js?v=8cb8db5e"></script>
+<script src="../guide.js?v=f80be7b9"></script>
 <script src="../a11y.js?v=08efa3fc"></script>
 </body>
 </html>

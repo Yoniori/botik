@@ -3,7 +3,7 @@
 "use strict";
 (()=>{
   const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],root=document.documentElement,me=$("#dorjs");
-  const clamp=(t,a=0,b=1)=>Math.min(b,Math.max(a,t)),seg=(t,a,b)=>clamp((t-a)/(b-a)),mix=(a,b,t)=>a+(b-a)*t,io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out=t=>1-Math.pow(1-t,3),narrow=matchMedia("(max-width:820px),(max-width:980px) and (max-height:640px) and (hover:hover) and (pointer:fine)"),mobile=()=>narrow.matches;
+  const clamp=(t,a=0,b=1)=>Math.min(b,Math.max(a,t)),seg=(t,a,b)=>clamp((t-a)/(b-a)),mix=(a,b,t)=>a+(b-a)*t,io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out=t=>1-Math.pow(1-t,3),narrow=matchMedia("(max-width:820px)"),mobile=()=>narrow.matches||root.classList.contains("zoom");
   root.classList.add("js3");
   const chips=$$(".wchips a"),n=chips.length,slots={hero:$("#slot-hero"),say:$("#slot-say"),dori:$("#slot-dori"),works:$("#slot-works"),fin:$("#slot-fin"),sign:$("#slot-sign")};
   const D=window.DOR={math:{clamp,seg,mix,io,out},mobile,still:false,tilt:.0524,photo:{w:1,h:1},sayAt:0,works:chips.map(a=>({name:a.textContent.trim(),url:a.href,title:a.dataset.t,kind:a.dataset.p})),redraw(){},pick:()=>-1,
@@ -26,11 +26,11 @@
 
   /* מידות: נמדדות פעם אחת, ולא בכל פריים */
   const probe=Object.assign(document.createElement("div"),{className:"probe"});document.body.append(probe);
-  let W=0,H=0,ih=0,top={},edges=[];
+  let W=0,H=0,ih=0,top={},edges=[],heroB=0;
   D.measure=()=>{W=root.clientWidth;H=probe.offsetHeight||innerHeight;ih=innerHeight;const y=scrollY;
     for(const k of["dori","works","fin"]){const r=$("#s-"+k).getBoundingClientRect();top[k]={y:r.top+y,h:r.height}}
     const st=$(".steps").getBoundingClientRect();top.steps={y:st.top+y,h:st.height};edges=$$("[data-cloth]").map(e=>[e.getBoundingClientRect().top+y,e.dataset.cloth]);
-    D.photo={w:slots.hero.offsetWidth,h:slots.hero.offsetHeight};const m=mobile(),hv=seams.hero?seams.hero.v:0,sv=seams.say?seams.say.v:0;
+    heroB=root.classList.contains("zoom")?$(".herotx").getBoundingClientRect().bottom+y:0;D.photo={w:slots.hero.offsetWidth,h:slots.hero.offsetHeight};const m=mobile(),hv=seams.hero?seams.hero.v:0,sv=seams.say?seams.say.v:0;
     seam("hero",slots.hero,m?8:11,m?20:26);seam("say",slots.say,m?12:18,m?16:24);sewn("hero",Math.max(0,hv));sewn("say",Math.max(0,sv));return{W,H}};
   /* הסצנה נבנית מחדש רק כשהמידות שהיא צוירה בהן השתנו. גובה המסך הגדול לא זז כשסרגל הדפדפן בטלפון נעלם */
   let fw=0,fh=0;D.fitted=()=>{fw=W;fh=H};D.resized=()=>root.clientWidth!==fw||(probe.offsetHeight||innerHeight)!==fh;
@@ -49,7 +49,7 @@
   /* מה משתנה עם הגלילה: צבע ראש הדף, התפר סביב הטלאי, החוט של שלושת הצעדים */
   const hd=$("#hd"),bar=$(".bar"),sew=$(".sew");let last=scrollY,pp=-1;
   function upd(){
-    const y=scrollY;const c=D.tone(42);hd.classList.toggle("scrolled",y>8);hd.classList.toggle("onor",c==="orange");hd.classList.toggle("ondark",c==="ink");bar.classList.toggle("off",y+ih*.65>top.fin.y);
+    const y=scrollY;const c=D.tone(42);hd.classList.toggle("scrolled",y>8);hd.classList.toggle("onor",c==="orange");hd.classList.toggle("ondark",c==="ink");/* בהגדלה הפס מחכה שהכותרת וההסבר יעלו מעליו */bar.classList.toggle("off",y+ih*.65>top.fin.y||y+ih-90<heroB);
     const r=slots.say.getBoundingClientRect();D.sayAt=D.still||D.failed?1:seg(ih-(r.top+r.height/2),ih*.12,ih*.52);sewn("say",D.sayAt);
     const p=D.still?1:+clamp((y+ih*.82-top.steps.y)/(top.steps.h+ih*.2)).toFixed(3);if(p!==pp){pp=p;sew.style.setProperty("--pp",p)}
   }
