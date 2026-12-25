@@ -15,7 +15,7 @@ fit();addEventListener('resize',fit);addEventListener('load',again);document.add
 (function(){
   var $=function(s,e){return (e||document).querySelector(s)},$$=function(s,e){return [].slice.call((e||document).querySelectorAll(s))};
   var WA='NzE3Mjk3NDQ1Mjc5',MSG='אהלן, הגעתי דרך האתר של בוטיק. הפנייה שלי: ';
-  $$('[data-contact="whatsapp"]').forEach(function(a){a.href='https://wa.me/'+atob(WA).split('').reverse().join('')+'?text='+encodeURIComponent(MSG);if(matchMedia('(hover:hover) and (pointer:fine)').matches){a.target='_blank';a.rel='noopener'}});
+  $$('[data-contact="whatsapp"]').forEach(function(a){a.href='https://wa.me/'+atob(WA).split('').reverse().join('')+'?text='+encodeURIComponent(a.dataset.msg||MSG);if(matchMedia('(hover:hover) and (pointer:fine)').matches){a.target='_blank';a.rel='noopener'}});
 
   var hd=$('.hd'),thr=$('.thr'),bar=$('.bar'),main=$('#main'),end=$('.end'),foot=$('.dfoot'),h1=$('h1'),last=scrollY;
   /* תוכן עניינים מהכותרות של הדף */
