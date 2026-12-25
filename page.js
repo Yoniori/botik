@@ -181,7 +181,7 @@
   /* מי שנכנס למדריך וחוזר אחורה חוזר לאותו מקום: הרשימה פתוחה, והגלגל על אותו מדריך */
   const all=$("#s-all details"),was=history.state,mem=()=>{try{history.replaceState({...history.state,all:all.open,y:scrollY,g:shown},"")}catch{}};
   /* גם הגלגל חוזר לאותו מדריך. "כל המדריכים" מדף אחר מגיע לרשימה כשהיא פתוחה */
-  if(was&&was.g>0&&was.g<n){cur=to=was.g;label()}[cap.a,...chips,$(".cadk a")].forEach(a=>a.addEventListener("click",mem));if(location.hash==="#s-all"&&!was)all.open=true;
+  if(was&&was.g>0&&was.g<n){cur=to=was.g;label()}[cap.a,...chips,...$$(".cadk a")].forEach(a=>a.addEventListener("click",mem));if(location.hash==="#s-all"&&!was)all.open=true;
   if(was&&was.y!=null){if(was.all)all.open=true;if((performance.getEntriesByType("navigation")[0]||{}).type!=="navigate"){let own=false;["wheel","touchstart","keydown","pointerdown"].forEach(t=>addEventListener(t,()=>own=true,{passive:true,once:true}));const back=()=>{if(!own&&Math.abs(scrollY-was.y)>2)scrollTo({top:was.y,behavior:"instant"})};addEventListener("load",()=>{back();requestAnimationFrame(back);setTimeout(back,250)})}}
   let mt=0;addEventListener("scroll",()=>{if(all.open||history.state?.y!=null){clearTimeout(mt);mt=setTimeout(mem,400)}},{passive:true});all.addEventListener("toggle",mem);all.addEventListener("click",e=>{if(e.target.closest("li a"))mem()});
 
