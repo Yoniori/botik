@@ -8,6 +8,8 @@
 !sitemap.xml
 !guides/
 !guides/*.html
+!articles/
+!articles/*.html
 !img/
 !img/clients/
 !img/clients/*.png

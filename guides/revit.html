@@ -55,7 +55,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
 
 <main class="wrap" id="main">
   <div class="tip"><strong>רוויט והחיבורים עובדים בווינדוס בלבד.</strong> החיבור שבמדריך עובד ברוויט 2023 עד 2027, על וינדוס 10 או 11. רוויט 2027 דורש וינדוס 11. ב-&#8288;<bdi dir="ltr" style="white-space:nowrap">Revit LT</bdi> הוא לא עובד, כי הגרסה הזאת לא תומכת בתוספים.</div>
-  <p>קפיצה ל: <a href="#skill">הסקיל למשרד</a> · <a href="#need">מה צריך</a> · <a href="#install">התקנה</a> · <a href="#export">הרשאה לייצוא</a> · <a href="#requests">חמש בקשות</a> · <a href="#alternatives">חלופות</a> · <a href="#data">מה נשלח לקלוד</a> · <a href="#facts">מה חשוב לדעת</a> · <a href="#sources">המקורות</a></p>
+  <p>קפיצה ל: <a href="#skill">הסקיל למשרד</a> · <a href="#need">מה צריך</a> · <a href="#install">התקנה</a> · <a href="#export">הרשאה לייצוא</a> · <a href="#requests">חמש בקשות</a> · <a href="#alternatives">חלופות</a> · <a href="#data">מה נשלח לקלוד</a> · <a href="#facts">מה חשוב לדעת</a> · <a href="#faq">שאלות נפוצות</a> · <a href="#sources">המקורות</a></p>
 
   <h2 id="skill">הסקיל שבנינו למשרד</h2>
   <p>בנינו סקיל שמלמד את קלוד לעבוד ברוויט כמו משרד בישראל. קוראים לו <bdi dir="ltr" style="white-space:nowrap">botik-revit</bdi>, והוא עובד מעל החיבור <bdi dir="ltr" style="white-space:nowrap">Horizun Community</bdi> שבמדריך הזה. מה יש בו:</p>
@@ -291,6 +291,8 @@ Select-String -Path .\SHA256SUMS.txt -Pattern 'setup.exe'</pre></div>
     </tbody>
   </table></div>
 
+  <p>רוצים להבין מתי מספיק העוזר המובנה? <a href="../articles/autodesk-assistant.html"><bdi dir="ltr" style="white-space:nowrap">Autodesk Assistant</bdi> מול קלוד, בטבלה</a>.</p>
+
   <h2 id="data">מה נשלח לקלוד, ומה נשאר במחשב</h2>
   <p>המודל והחיבור נמצאים במחשב שלכם. מה שקלוד קורא מתוך המודל נשלח ל-&#8288;<bdi>Anthropic</bdi>, החברה שמאחורי קלוד, כחלק מהשיחה.</p>
   <ul>
@@ -307,6 +309,18 @@ Select-String -Path .\SHA256SUMS.txt -Pattern 'setup.exe'</pre></div>
     <li><strong>הגרסה החינמית:</strong> <bdi dir="ltr" style="white-space:nowrap">Community 6.0.0</bdi> כוללת 110 כלים, בלי חשבון ובלי מפתח רישיון. לפי ה-&#8288;<bdi>README</bdi>, דף ההסבר של הפרויקט, כלים חדשים ועדכונים יוצאים רק בגרסה בתשלום.</li>
     <li><strong>עברית:</strong> טקסט עברי מרוויט עלול להתהפך כשפותחים את הקובץ באוטוקאד. כשמעבירים <bdi>DWG</bdi> ליועץ, שולחים לידו גם <bdi>PDF</bdi>.</li>
   </ul>
+
+  <h2 id="faq">שאלות נפוצות</h2>
+  <h3>זה עולה כסף?</h3>
+  <p>החיבור שבמדריך חינמי, בלי חשבון ובלי מפתח רישיון. לקלוד קוד צריך חשבון קלוד בתשלום.</p>
+  <h3>יש חיבור רשמי בין קלוד לרוויט?</h3>
+  <p>כן, מרוויט 2027.2. <bdi>Autodesk</bdi> הוציאה חיבור משלה בגרסת ניסיון, והוא עובד עם קלוד דסקטופ. הוא קורא את המודל ומשנה פרמטרים, ולא בונה קירות או חדרים. <a href="#alternatives">ההשוואה בטבלה</a>.</p>
+  <h3>זה עובד ברוויט <bdi>LT</bdi> או במק?</h3>
+  <p>לא. ב-&#8288;<bdi dir="ltr" style="white-space:nowrap">Revit LT</bdi> אין תוספים, ורוויט עצמו עובד רק בווינדוס.</p>
+  <h3>קלוד משנה את המודל בלי לשאול?</h3>
+  <p>לא. קודם רצה בדיקה בלי שינוי, קלוד מראה מה ישתנה, ורק אחרי שאישרתם הוא מבצע. אפשר גם לבטל את השינוי האחרון.</p>
+  <h3>עובדים גם באוטוקאד. צריך התקנה נפרדת?</h3>
+  <p>כן, לאוטוקאד יש חיבור אחר. <a href="autocad.html">המדריך לאוטוקאד</a>.</p>
 
   <h2 id="sources">המקורות</h2>
   <ul class="sources">
