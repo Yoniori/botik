@@ -1,0 +1,5 @@
+# האתר פתוח לכולם: מנועי חיפוש ומנועי בינה
+User-agent: *
+Allow: /
+
+Sitemap: https://botikagent.com/sitemap.xml
