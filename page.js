@@ -95,7 +95,7 @@
   const cad=(()=>{
     const box=$(".cadp"),art=$(".cadpl",box),view=$(".cadv",box),rows=$$(".cadl button",box),NS=art.namespaceURI,el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
     /* שכבה: מתי מתחילים ומתי גומרים, בשניות */
-    const WHEN={w:[.7,3.3],g:[2,4.2],d:[3.3,5],s:[4.2,5.2],e:[4.7,5.6],b:[4.9,6.9],f:[5.7,7.2],m:[6.5,8],a:[7.4,8.8]},END=9.4,IN=.65;
+    const WHEN={w:[.7,3],g:[1.9,3.9],d:[3.1,4.7],s:[4.2,5.1],e:[4.7,5.5],b:[5.1,7],f:[6,7.4],m:[6.9,8.2],a:[7.8,9]},END=9.6,IN=.65;
     const BOT='<path d="M5 0h2v1H5zM1 1h10v6H1zM0 3h1v2H0zM11 3h1v2h-1z"/><path fill="#0b0b0d" d="M3 3h2v2H3zM7 3h2v2H7z"/><path class="la" d="M3 7h2v3H3zM7 7h2v2H7z"/><path class="lb" d="M3 7h2v2H3zM7 7h2v3H7z"/>';
     let L=null,over=null,raf=0,mode="",io=null;
     rows.forEach(b=>{b.disabled=false;$("i",b).innerHTML=`<svg viewBox="0 0 12 10" fill="currentColor" shape-rendering="crispEdges">${BOT}</svg>`});
@@ -104,7 +104,7 @@
       over=el("svg",{class:"cadbt",viewBox:art.getAttribute("viewBox"),"aria-hidden":"true"},view);const vb=art.viewBox.baseVal;
       L=Object.keys(WHEN).map(k=>{const g=group(k),r=row(k),c=r.style.getPropertyValue("--c"),da=(g.getAttribute("stroke-dasharray")||"").split(/[ ,]+/).map(Number),st=g.dataset.s.split(" ").map(s=>s.split(",").map(Number));
         const th=el("line",{stroke:c,"stroke-width":.07},over),bot=el("g",{fill:c,class:"cadm"},over);bot.innerHTML=BOT;
-        const a=st[0],z=st[st.length-1],far=p=>k==="s"||k==="e"?[p[0],vb.y-1]:[p[0]<9.7?vb.x-1.2:vb.x+vb.width+1.2,p[1]];
+        const a=st[0],z=st[st.length-1],far=p=>k==="s"||k==="e"?[p[0],vb.y+.8]:[p[0]<9.7?vb.x+.6:vb.x+vb.width-.6,p[1]];
         const n=st.length,gap=st.map((p,i)=>i?Math.hypot(p[0]-st[i-1][0],p[1]-st[i-1][1]):0),K=n*.5/(gap.reduce((s,v)=>s+v)||1),at=[0];for(let i=1;i<n;i++)at[i]=at[i-1]+1+gap[i]*K;
         /* at: מתי מגיעים לכל תפר, כולל זמן ההליכה אליו */
         return{k,r,g,c,st,at,th,bot,from:far(a),to:far(z),t:WHEN[k],x:0,y:0,p:-1,els:[...g.children].map(e=>{const len=e.getTotalLength(),pop=e.matches(".n")||k==="f"&&/M.*M/.test(e.getAttribute("d")),n=da[1]&&!pop?Math.max(1,Math.round(len/(da[0]+da[1]))):0;return{e,len,n,pop,d:da[0],g:da[1],v:-1}})}});
@@ -114,8 +114,8 @@
       s.strokeDasharray=full||!v||o.pop?"":o.n?`${o.d} ${o.g} `.repeat(v-1)+`${o.d} ${o.len+9}`:`${o.len*v} ${o.len+9}`;if(o.fill)s.fillOpacity=v/(o.n||1)*.1};
     function frame(t,dt){
       for(const l of L){const[a,z]=l.t,n=l.els.length,C=l.at[n-1],w=n<9?1.3:Math.min(Math.max(2,n*.16),10),p=clamp((t-a)/(z-a)),u=p*(C+w);
-        if(p!==l.p){l.p=p;for(let i=0;i<n;i++)sew(l.els[i],clamp((u-l.at[i])/w));l.r.classList.toggle("todo",p<=0);l.r.classList.toggle("now",p>0&&p<1)}
-        const come=clamp((t-a+IN)/IN),gone=clamp((t-z)/.55),on=come>0&&gone<1;l.bot.style.display=on?"":"none";
+        if(p!==l.p){l.p=p;for(let i=0;i<n;i++)sew(l.els[i],clamp((u-l.at[i])/w));}
+        const come=clamp((t-a+IN)/IN),gone=clamp((t-z)/.45),on=come>0&&gone<1;l.r.classList.toggle("todo",!come);l.r.classList.toggle("now",come>0&&p<1);l.bot.style.display=on?"":"none";
         /* הסוכן הולך לאורך המקומות שבהם תופרים, במהירות אחידה ובלי קפיצות */
         const q=clamp(u-w*.5,0,C);let i=0;while(i<n-1&&l.at[i+1]<=q)i++;const A=l.st[i],B=l.st[Math.min(n-1,i+1)],e=i<n-1?(q-l.at[i])/(l.at[i+1]-l.at[i]):0,h=n<9?e*e*(3-2*e):e;let x=mix(A[0],B[0],h),y=mix(A[1],B[1],h);
         if(come<1){x=mix(l.from[0],x,come);y=mix(l.from[1],y,come);l.x=x;l.y=y}else if(gone){x=mix(l.x0,l.to[0],gone);y=mix(l.y0,l.to[1],gone);l.x=x;l.y=y}else{const e=1-Math.exp(-dt*9);l.x+=(x-l.x)*e;l.y+=(y-l.y)*e;l.x0=l.x;l.y0=l.y}
