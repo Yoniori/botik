@@ -90,49 +90,80 @@
     say.textContent=left===0?"זהו. שניהם אושרו, והסוכן שולח.":left===1?"נשאר אישור אחד.":"שני אישורים מחכים לכם.";$(".nleft",night).textContent=left===2?"2 משימות טופלו, 2 מחכות לאישור":left?"3 משימות טופלו, אחת מחכה לאישור":"כל המשימות טופלו."};
   yes.forEach(b=>b.addEventListener("click",()=>{if(b.getAttribute("aria-disabled")==="true")return;mark(b,b.getAttribute("aria-pressed")!=="true");sum()}));
 
-  /* אוטוקאד: כל סוכן תופר שכבה אחת מתוכנית אמיתית. הדף נטען עם התוכנית השלמה, והיא נתפרת פעם אחת כשמגיעים אליה.
-     הגלילה חופשית: מי שממשיך הלאה משאיר מאחוריו תוכנית שלמה */
+  /* אוטוקאד: כל סוכן משרטט שכבה אחת מתוכנית אמיתית. העיפרון קובע הכול: קו קיים רק איפה שהחוד כבר עבר.
+     הדף נטען עם התוכנית השלמה, והיא משורטטת פעם אחת כשמגיעים אליה. הגלילה חופשית: מי שממשיך הלאה משאיר מאחוריו תוכנית שלמה */
   const cad=(()=>{
-    const box=$(".cadp"),art=$(".cadpl",box),view=$(".cadv",box),rows=$$(".cadl button",box),NS=art.namespaceURI,el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
-    /* שכבה: מתי מתחילים ומתי גומרים, בשניות */
-    const WHEN={w:[.7,3],g:[1.9,3.9],d:[3.1,4.7],s:[4.2,5.1],e:[4.7,5.5],b:[5.1,7],f:[6,7.4],m:[6.9,8.2],a:[7.8,9]},END=9.6,IN=.65;
-    const BOT='<path d="M5 0h2v1H5zM1 1h10v6H1zM0 3h1v2H0zM11 3h1v2h-1z"/><path fill="#0b0b0d" d="M3 3h2v2H3zM7 3h2v2H7z"/><path class="la" d="M3 7h2v3H3zM7 7h2v2H7z"/><path class="lb" d="M3 7h2v2H3zM7 7h2v3H7z"/>';
-    let L=null,over=null,raf=0,mode="",io=null;
-    rows.forEach(b=>{b.disabled=false;$("i",b).innerHTML=`<svg viewBox="0 0 12 10" fill="currentColor" shape-rendering="crispEdges">${BOT}</svg>`});
-    const row=k=>rows.find(b=>b.dataset.k===k),group=k=>$(`[data-l=${k}]`,art),show=(b,on)=>{b.setAttribute("aria-pressed",on);group(b.dataset.k).style.display=on?"":"none"};
+    const box=$(".cadp"),art=$(".cadpl",box),cam=$(".cadc",art),view=$(".cadv",box),rows=$$(".cadl button",box),NS=art.namespaceURI,el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
+    /* לכל סוכן: התחלה וסוף בשניות, וכמה לאט הוא מתחיל. שכבה עם שתי שורות: שני סוכנים */
+    const WHEN={w:[[.5,6.7,0],[2.8,6.9,1.35]],g:[[4.2,6.4,1.3]],s:[[6.8,7.9,1.2]],d:[[7.2,9.2,1.4],[7.4,9.4,1.4]],e:[[8.15,8.85,1.1]],f:[[9.7,11.5,1.3],[9.9,11.7,1.3]],b:[[9.45,11.25,1]],m:[[11.6,13.5,1]],a:[[11.95,13.6,1],[11.95,13.45,1]]},END=13.95,IN=.3,OUT=.25;
+    /* פותחים בתקריב על הפינה הראשונה, ומתרחקים לתוכנית כולה */
+    const BOX=cam.getAttribute("viewBox"),FAR=BOX.split(" ").map(Number),NEAR=[11.45,-19.6,11.4,11.4*FAR[3]/FAR[2]],ZOOM=[2.5,3.9];
+    const BOT='<path d="M5 0h2v1H5zM1 1h10v6H1zM0 3h1v2H0zM11 3h1v2h-1z"/><path fill="#0b0b0d" d="M3 3h2v2H3zM7 3h2v2H7z"/>',LEG=['<path d="M3 7h2v3H3zM7 7h2v2H7z"/>','<path d="M3 7h2v2H3zM7 7h2v3H7z"/>'];
+    let A=null,over=null,cam2=null,raf=0,mode="",io=null;
+    rows.forEach(b=>{b.disabled=false;$("i",b).innerHTML=`<svg viewBox="0 0 12 10" fill="currentColor" shape-rendering="crispEdges">${BOT+LEG[0]}</svg>`});
+    const group=k=>$(`[data-l=${k}]`,art),show=(b,on)=>{b.setAttribute("aria-pressed",on);group(b.dataset.k).style.display=on?"":"none"},look=v=>{const s=v.map(n=>n.toFixed(3)).join(" ");cam.setAttribute("viewBox",s);cam2&&cam2.setAttribute("viewBox",s)};
+    /* איבר: אורך, נקודות קצה, ואיך מגלים אותו עד המקום שבו החוד נמצא */
+    function part(e,k,da){
+      const o={e,k,v:-1,d:da[0],g:da[1]},at=l=>{const p=e.getPointAtLength(l);return[p.x,p.y]};
+      if(e.matches(".n")){/* ספרות: איקס אחרי איקס */
+        const m=e.getAttribute("d").match(/^M[^m]*|m[^m]*/g);let[x,y]=m[0].slice(1).match(/-?[\d.]+/g).map(Number);o.m=m;o.at=[];
+        for(let i=1;i<m.length;i++){const n=m[i].match(/-?(?:\d+\.?\d*|\.\d+)/g).map(Number);if(i%2)o.at.push([x+n[0]+n[2]/2,y+n[1]+n[3]/2]);x+=n[0]+n[2];y+=n[1]+n[3]}
+        o.cost=o.at.length*.2;o.tip=q=>o.at[Math.min(o.at.length-1,Math.floor(q*o.at.length))]}
+      else{o.len=e.getTotalLength();o.cost=o.len;
+        if(k==="g"){o.len/=2;o.cost=o.len;const a=at(0),b=at(o.len+.002),c=[(b[0]-a[0])/2,(b[1]-a[1])/2];o.tip=q=>{const p=at(Math.min(o.len-.002,q*o.len));return[p[0]+c[0],p[1]+c[1]]}}
+        else if(k==="a"){const s=e.getAttribute("d"),a=at(0),X=+s.match(/H([-\d.]+)/)[1],Y=+s.match(/V([-\d.]+)/)[1];o.cost*=1.45;o.tip=q=>{q=q*1.45-1;return q>0?[mix(a[0],X,clamp(q/.45)),mix(a[1],Y,clamp(q/.45))]:at((q+1)*o.len)}}
+        else o.tip=q=>at(q*o.len);o.at2=at}
+      o.a=o.tip(0);o.b=o.tip(1);return o}
+    function draw(o,q){if(q===o.v)return;o.v=q;const s=o.e.style;s.visibility=q>0?"":"hidden";
+      if(o.m){o.e.setAttribute("d",q<1?o.m.slice(0,1+2*Math.ceil(q*o.at.length)).join(""):o.m.join(""));return}
+      if(o.k==="a"){s.fillOpacity=q<1?0:"";o.in=q*1.45-1;if(q<1)q=Math.min(.9999,q*1.45)}
+      if(q>=1||q<=0){s.strokeDasharray="";return}
+      let l=q*o.len,r="";if(o.k==="w")l=Math.max(0,l-Math.min(1.1,o.len*.4)*(1-q));/* המילוי של הקיר נכנס מיד אחרי הקו */
+      o.last=0;if(o.d){for(;l>o.d+o.g;l-=o.d+o.g){r+=`${o.d} ${o.g} `;o.last+=o.d+o.g}o.last+=Math.min(l,o.d)}s.strokeDasharray=r+(o.d&&l>o.d?`${o.d} `:l.toFixed(3)+" ")+(o.len*2+9)}
     function build(){
-      over=el("svg",{class:"cadbt",viewBox:art.getAttribute("viewBox"),"aria-hidden":"true"},view);const vb=art.viewBox.baseVal;
-      L=Object.keys(WHEN).map(k=>{const g=group(k),r=row(k),c=r.style.getPropertyValue("--c"),da=(g.getAttribute("stroke-dasharray")||"").split(/[ ,]+/).map(Number),st=g.dataset.s.split(" ").map(s=>s.split(",").map(Number));
-        const th=el("line",{stroke:c,"stroke-width":.07},over),bot=el("g",{fill:c,class:"cadm"},over);bot.innerHTML=BOT;
-        const a=st[0],z=st[st.length-1],far=p=>k==="s"||k==="e"?[p[0],vb.y+.8]:[p[0]<9.7?vb.x+.6:vb.x+vb.width-.6,p[1]];
-        const n=st.length,gap=st.map((p,i)=>i?Math.hypot(p[0]-st[i-1][0],p[1]-st[i-1][1]):0),K=n*.5/(gap.reduce((s,v)=>s+v)||1),at=[0];for(let i=1;i<n;i++)at[i]=at[i-1]+1+gap[i]*K;
-        /* at: מתי מגיעים לכל תפר, כולל זמן ההליכה אליו */
-        return{k,r,g,c,st,at,th,bot,from:far(a),to:far(z),t:WHEN[k],x:0,y:0,p:-1,els:[...g.children].map(e=>{const len=e.getTotalLength(),pop=e.matches(".n")||k==="f"&&/M.*M/.test(e.getAttribute("d")),n=da[1]&&!pop?Math.max(1,Math.round(len/(da[0]+da[1]))):0;return{e,len,n,pop,d:da[0],g:da[1],v:-1}})}});
+      over=el("svg",{class:"cadbt",viewBox:art.getAttribute("viewBox"),"aria-hidden":"true"},view);cam2=el("svg",{viewBox:FAR.join(" "),x:FAR[0],y:FAR[1],width:FAR[2],height:FAR[3]},over);A=[];
+      for(const k in WHEN){const g=group(k),r=rows.find(b=>b.dataset.k===k),c=r.style.getPropertyValue("--c"),da=(g.getAttribute("stroke-dasharray")||"").split(/[ ,]+/).map(Number),all=[...g.children],n=+g.dataset.n||all.length;
+        WHEN[k].forEach((t,i)=>{const els=(i?all.slice(n):all.slice(0,n)).map(e=>part(e,k,da));let u=0;
+          els.forEach((o,j)=>{o.hop=j?Math.hypot(o.a[0]-els[j-1].b[0],o.a[1]-els[j-1].b[1]):0;u+=o.hop*.5;o.s=u;u+=o.cost;o.z=u});
+          const pool=k==="a"?el("path",{stroke:"none"}):null;pool&&g.prepend(pool);
+          const line=el("path",{fill:"none",stroke:c,"stroke-width":k==="w"?.13:.06,"stroke-linecap":k==="w"?"butt":"round"},cam2),bot=el("g",{class:"cadm"},cam2);
+          const pen=el("g",{},bot);pen.innerHTML=`<path d="M0 0L.5-.24H2.2V.24H.5z" fill="#0b0b0d" stroke="#0b0b0d" stroke-width=".2"/><path d="M.5-.24H1.85V.24H.5z" fill="${k==="w"||k==="b"||k==="s"?"#ff5a1f":"#f7f1e8"}"/><path d="M1.85-.24H2.2V.24H1.85z" fill="#8f919c"/><path d="M0 0L.5-.24V.24z" fill="#ecd9b4"/><path d="M0 0L.24-.115V.115z" fill="${c}"/>`;
+          const man=el("g",{fill:c},bot);man.innerHTML=BOT;const legs=LEG.map(h=>{const q=el("g",{},man);q.innerHTML=h;return q});bot.append(pen);
+          A.push({k,i,g,r,t,els,C:u,line,bot,pen,man,legs,pool,x:0,y:0,g:0,w:0})})}
     }
-    /* כמה מהאיבר כבר תפור. בקו מקווקו: מספר שלם של תפרים */
-    const sew=(o,k)=>{const v=o.pop?+(k>.45):o.n?Math.round(k*o.n):Math.round(k*24)/24;if(v===o.v)return;o.v=v;const s=o.e.style,full=v===(o.n||1);s.visibility=v?"":"hidden";
-      s.strokeDasharray=full||!v||o.pop?"":o.n?`${o.d} ${o.g} `.repeat(v-1)+`${o.d} ${o.len+9}`:`${o.len*v} ${o.len+9}`;if(o.fill)s.fillOpacity=v/(o.n||1)*.1};
+    /* הקצב: הסוכן הראשון מתחיל לאט ובקצב קבוע, ואז מאיץ. השאר מאיצים מהאיבר הראשון */
+    const pace=(l,t)=>{const T=l.t[1]-l.t[0];t=clamp(t,0,T);if(l.t[2])return l.C*Math.pow(t/T,l.t[2]);const v=3.3,S=2,R=1.4,V=(l.C-v*S-v*R/2)/(T-S-R/2);return t<S?v*t:t<S+R?v*t+(V-v)*(t-S)*(t-S)/R/2:v*S+(v+V)/2*R+V*(t-S-R)};
+    const ease=q=>q*q*(3-2*q);
     function frame(t,dt){
-      for(const l of L){const[a,z]=l.t,n=l.els.length,C=l.at[n-1],w=n<9?1.3:Math.min(Math.max(2,n*.16),10),p=clamp((t-a)/(z-a)),u=p*(C+w);
-        if(p!==l.p){l.p=p;for(let i=0;i<n;i++)sew(l.els[i],clamp((u-l.at[i])/w));}
-        const come=clamp((t-a+IN)/IN),gone=clamp((t-z)/.45),on=come>0&&gone<1;l.r.classList.toggle("todo",!come);l.r.classList.toggle("now",come>0&&p<1);l.bot.style.display=on?"":"none";
-        /* הסוכן הולך לאורך המקומות שבהם תופרים, במהירות אחידה ובלי קפיצות */
-        const q=clamp(u-w*.5,0,C);let i=0;while(i<n-1&&l.at[i+1]<=q)i++;const A=l.st[i],B=l.st[Math.min(n-1,i+1)],e=i<n-1?(q-l.at[i])/(l.at[i+1]-l.at[i]):0,h=n<9?e*e*(3-2*e):e;let x=mix(A[0],B[0],h),y=mix(A[1],B[1],h);
-        if(come<1){x=mix(l.from[0],x,come);y=mix(l.from[1],y,come);l.x=x;l.y=y}else if(gone){x=mix(l.x0,l.to[0],gone);y=mix(l.y0,l.to[1],gone);l.x=x;l.y=y}else{const e=1-Math.exp(-dt*9);l.x+=(x-l.x)*e;l.y+=(y-l.y)*e;l.x0=l.x;l.y0=l.y}
-        if(on){l.bot.setAttribute("transform",`translate(${(l.x-1.08).toFixed(2)} ${(l.y-.9).toFixed(2)})scale(.18)`);l.bot.style.opacity=Math.min(1,Math.ceil(come*4)/4,1-Math.floor(gone*4)/4)}
-        /* החוט: מהסוכן אל התפר הקרוב שנתפר עכשיו, עד שהוא נגמר. רחוק מדי, אין חוט */
-        const live=j=>u>l.at[j]&&u<l.at[j]+w,tip=j=>{const o=l.els[j];return o.e.getPointAtLength(o.len*clamp((u-l.at[j])/w))},far=P=>Math.hypot(P.x-l.x,P.y-l.y);
-        if(!(l.o>=0&&live(l.o))){l.o=-1;let m=9;for(let j=0;j<n;j++)if(live(j)){const d=far(tip(j));if(d<m){m=d;l.o=j}}}
-        const P=l.o>=0&&p<1&&tip(l.o),v=P?clamp((6.5-far(P))/1.5):0;l.th.style.display=v?"":"none";if(v){l.th.setAttribute("x1",l.x);l.th.setAttribute("y1",l.y);l.th.setAttribute("x2",P.x);l.th.setAttribute("y2",P.y);l.th.style.opacity=v}}
+      const z=ease(clamp((t-ZOOM[0])/(ZOOM[1]-ZOOM[0]))),v=NEAR.map((n,i)=>mix(n,FAR[i],z));look(v);const big=Math.pow(v[2]/FAR[2],.42)*(narrow.matches?1.22:1),lit={};
+      for(const l of A){const[a,e]=l.t,u=t<a?-1:pace(l,t-a),n=l.els.length,come=clamp((t-a+IN)/IN),gone=clamp((t-e)/OUT),on=come>0&&gone<1;lit[l.k]=[Math.max(lit[l.k]?.[0]||0,come),(lit[l.k]?.[1]||0)+(on&&t<e)];
+        let i=0;for(let j=0;j<n;j++){const o=l.els[j];draw(o,u<=o.s?0:u>=o.z?1:(u-o.s)/o.cost);if(u>=o.s)i=j}
+        l.bot.style.display=on?"":"none";if(!on){l.line.style.display="none";l.pool&&l.pool.setAttribute("d","");continue}
+        /* איפה החוד: על הקו, או מורם באוויר בדרך לאיבר הבא */
+        const o=l.els[i],m=l.els[i+1];let p,up=0,down=u>=o.s&&u<=o.z&&u>=0;
+        if(u<0||come<1){const q=ease(come);p=[o.a[0]+(o.a[0]>v[0]+v[2]/2?-3:3)*(1-q),o.a[1]-1.6*(1-q)];up=1-q*q;down=false}
+        else if(gone){p=[o.b[0],o.b[1]-gone];up=1;down=false}
+        else if(down)p=o.tip(o.v);
+        else{const q=(u-o.z)/(m.s-o.z||1);p=[mix(o.b[0],m.a[0],q),mix(o.b[1],m.a[1],q)];up=Math.sin(q*Math.PI)*clamp(m.hop/1.2)}
+        /* הגוף: מעל הקו, בצד של מרכז התוכנית, כדי שיראו מה שורטט */
+        const top=l.k==="m"&&p[1]<-18,X=top?p[0]>6?-2.35:2.35:p[0]>11?-1.75:1.75,Y=top?.9:-1.95,f=l.x?1-Math.exp(-dt*9):1,go=Math.atan2(Y,X)-(l.x?l.g:0);l.g=(l.x?l.g:0)+Math.atan2(Math.sin(go),Math.cos(go))*f;
+        l.w+=l.x?Math.hypot(p[0]-l.x,p[1]-l.y):0;l.x=p[0];l.y=p[1];const step=Math.floor(l.w/1.1)%2;l.legs[0].style.display=step?"none":"";l.legs[1].style.display=step?"":"none";
+        l.bot.setAttribute("transform",`translate(${p[0].toFixed(3)} ${p[1].toFixed(3)})scale(${big.toFixed(3)})`);l.bot.style.opacity=Math.min(come,1-gone);
+        l.pen.setAttribute("transform",`translate(0 ${(-.55*up).toFixed(2)})rotate(${(l.g*57.296).toFixed(1)})`);l.man.setAttribute("transform",`translate(${(2.92*Math.cos(l.g)-1.5).toFixed(2)} ${(2.92*Math.sin(l.g)-1.25-.2*up).toFixed(2)})scale(.25)`);
+        /* מה שיוצא מהחוד עכשיו: הקו הדק של הקיר לפני המילוי, החוט בין התפר האחרון לחוד, ובדלת גם הזרוע של המחוגה, מהציר אל החוד */
+        let D="";if(down&&!o.m&&o.v<1){if(l.k==="w")D=`M${o.a}L${p}`;else if(l.k!=="g"&&o.d&&!(o.in>0))D=`M${o.at2(o.last)}L${p}`;if(l.k==="d"&&o.v*o.len>Math.hypot(o.b[0]-o.a[0],o.b[1]-o.a[1])/Math.SQRT2+.02)D+=`M${o.a}L${p}`}l.line.style.display=D?"":"none";l.line.setAttribute("d",D);
+        /* השטח: אחרי שמקיפים את הדירה, החוד חוצה אותה והמילוי נפתח אחריו מהפינה */
+        if(l.pool)l.pool.setAttribute("d",down&&o.in>0&&o.v<1?`M${o.a}H${p[0]}V${p[1]}H${o.a[0]}z`:"")}
+      for(const b of rows){const[c,w]=lit[b.dataset.k];b.classList.toggle("todo",!c);b.classList.toggle("now",!!w)}
     }
-    function done(){cancelAnimationFrame(raf);io&&(io.disconnect(),io=null);if(!mode)return;mode="";box.classList.remove("wait","play");rows.forEach(b=>b.classList.remove("todo","now"));if(!L)return;over.style.display="none";for(const l of L){l.p=-1;for(const o of l.els){o.v=-1;o.e.style.cssText=""}}}
-    function play(){if(D.still)return;done();if(!L)build();rows.forEach(b=>show(b,true));mode="play";over.style.display="";let t=0,l=performance.now();for(const o of L.find(x=>x.k==="a").els)o.fill=1;frame(0,0);box.classList.add("play");
+    function done(){cancelAnimationFrame(raf);io&&(io.disconnect(),io=null);if(!mode)return;mode="";box.classList.remove("wait","play");rows.forEach(b=>b.classList.remove("todo","now"));cam.setAttribute("viewBox",BOX);if(!A)return;over.style.display="none";for(const l of A){l.pool&&l.pool.setAttribute("d","");l.x=l.y=l.w=0;for(const o of l.els){draw(o,1);o.v=-1;o.e.removeAttribute("style")}}}
+    function play(){if(D.still)return;done();if(!A)build();rows.forEach(b=>show(b,true));mode="play";over.style.display="";let t=0,l=performance.now();frame(0,0);box.classList.add("play");
       const f=n=>{const dt=Math.min(.05,(n-l)/1000);l=n;t+=dt;if(t>=END){done();watch();return}frame(t,dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f);watch()}
     /* יצאו מהקטע באמצע: גומרים מיד */
     let eye=null;const watch=()=>{eye?.disconnect();eye=null;if(mode!=="play")return;eye=new IntersectionObserver(e=>{if(!e[e.length-1].isIntersecting){done();watch()}});eye.observe(box)};
     rows.forEach(b=>b.addEventListener("click",()=>{done();watch();show(b,b.getAttribute("aria-pressed")!=="true")}));$(".cadr",box).addEventListener("click",play);
     return{done,
-      wait(){mode="wait";rows.forEach(b=>b.classList.add("todo"));box.classList.add("wait");io=new IntersectionObserver(e=>{const x=e[e.length-1];if(x.intersectionRatio>=.55||x.intersectionRect.height>innerHeight*.5)play()},{threshold:[.2,.4,.55,.7],rootMargin:"0px 0px -80px"});io.observe(view)},
+      wait(){mode="wait";look(NEAR);rows.forEach(b=>b.classList.add("todo"));box.classList.add("wait");io=new IntersectionObserver(e=>{const x=e[e.length-1];if(x.intersectionRatio>=.55||x.intersectionRect.height>innerHeight*.5)play()},{threshold:[.2,.4,.55,.7],rootMargin:"0px 0px -80px"});io.observe(view)},
       pass(){if(mode==="wait"&&box.getBoundingClientRect().bottom<0)done()}}
   })();
 
