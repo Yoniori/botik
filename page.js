@@ -57,7 +57,7 @@
   }
   let due=false;
   addEventListener("scroll",()=>{const y=scrollY;if(Math.abs(y-last)>6){hd.classList.toggle("away",y>last&&y>120&&!hd.contains(document.activeElement));last=y}
-    D.redraw();if(!due){due=true;requestAnimationFrame(()=>{due=false;upd()})}},{passive:true});
+    D.redraw();if(!due){due=true;requestAnimationFrame(()=>{due=false;upd();cad.pass()})}},{passive:true});
   hd.addEventListener("focusin",()=>hd.classList.remove("away"));
 
   const slot=slots.works;let drag=null;
@@ -90,10 +90,56 @@
     say.textContent=left===0?"זהו. שניהם אושרו, והסוכן שולח.":left===1?"נשאר אישור אחד.":"שני אישורים מחכים לכם.";$(".nleft",night).textContent=left===2?"2 משימות טופלו, 2 מחכות לאישור":left?"3 משימות טופלו, אחת מחכה לאישור":"כל המשימות טופלו."};
   yes.forEach(b=>b.addEventListener("click",()=>{if(b.getAttribute("aria-disabled")==="true")return;mark(b,b.getAttribute("aria-pressed")!=="true");sum()}));
 
+  /* אוטוקאד: כל סוכן תופר שכבה אחת מתוכנית אמיתית. הדף נטען עם התוכנית השלמה, והיא נתפרת פעם אחת כשמגיעים אליה.
+     הגלילה חופשית: מי שממשיך הלאה משאיר מאחוריו תוכנית שלמה */
+  const cad=(()=>{
+    const box=$(".cadp"),art=$(".cadpl",box),view=$(".cadv",box),rows=$$(".cadl button",box),NS=art.namespaceURI,el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
+    /* שכבה: מתי מתחילים ומתי גומרים, בשניות */
+    const WHEN={w:[.7,3.3],g:[2,4.2],d:[3.3,5],s:[4.2,5.2],e:[4.7,5.6],b:[4.9,6.9],f:[5.7,7.2],m:[6.5,8],a:[7.4,8.8]},END=9.4,IN=.65;
+    const BOT='<path d="M5 0h2v1H5zM1 1h10v6H1zM0 3h1v2H0zM11 3h1v2h-1z"/><path fill="#0b0b0d" d="M3 3h2v2H3zM7 3h2v2H7z"/><path class="la" d="M3 7h2v3H3zM7 7h2v2H7z"/><path class="lb" d="M3 7h2v2H3zM7 7h2v3H7z"/>';
+    let L=null,over=null,raf=0,mode="",io=null;
+    rows.forEach(b=>{b.disabled=false;$("i",b).innerHTML=`<svg viewBox="0 0 12 10" fill="currentColor" shape-rendering="crispEdges">${BOT}</svg>`});
+    const row=k=>rows.find(b=>b.dataset.k===k),group=k=>$(`[data-l=${k}]`,art),show=(b,on)=>{b.setAttribute("aria-pressed",on);group(b.dataset.k).style.display=on?"":"none"};
+    function build(){
+      over=el("svg",{class:"cadbt",viewBox:art.getAttribute("viewBox"),"aria-hidden":"true"},view);const vb=art.viewBox.baseVal;
+      L=Object.keys(WHEN).map(k=>{const g=group(k),r=row(k),c=r.style.getPropertyValue("--c"),da=(g.getAttribute("stroke-dasharray")||"").split(/[ ,]+/).map(Number),st=g.dataset.s.split(" ").map(s=>s.split(",").map(Number));
+        const th=el("line",{stroke:c,"stroke-width":.07},over),bot=el("g",{fill:c,class:"cadm"},over);bot.innerHTML=BOT;
+        const a=st[0],z=st[st.length-1],far=p=>k==="s"||k==="e"?[p[0],vb.y-1]:[p[0]<9.7?vb.x-1.2:vb.x+vb.width+1.2,p[1]];
+        const n=st.length,gap=st.map((p,i)=>i?Math.hypot(p[0]-st[i-1][0],p[1]-st[i-1][1]):0),K=n*.5/(gap.reduce((s,v)=>s+v)||1),at=[0];for(let i=1;i<n;i++)at[i]=at[i-1]+1+gap[i]*K;
+        /* at: מתי מגיעים לכל תפר, כולל זמן ההליכה אליו */
+        return{k,r,g,c,st,at,th,bot,from:far(a),to:far(z),t:WHEN[k],x:0,y:0,p:-1,els:[...g.children].map(e=>{const len=e.getTotalLength(),pop=e.matches(".n")||k==="f"&&/M.*M/.test(e.getAttribute("d")),n=da[1]&&!pop?Math.max(1,Math.round(len/(da[0]+da[1]))):0;return{e,len,n,pop,d:da[0],g:da[1],v:-1}})}});
+    }
+    /* כמה מהאיבר כבר תפור. בקו מקווקו: מספר שלם של תפרים */
+    const sew=(o,k)=>{const v=o.pop?+(k>.45):o.n?Math.round(k*o.n):Math.round(k*24)/24;if(v===o.v)return;o.v=v;const s=o.e.style,full=v===(o.n||1);s.visibility=v?"":"hidden";
+      s.strokeDasharray=full||!v||o.pop?"":o.n?`${o.d} ${o.g} `.repeat(v-1)+`${o.d} ${o.len+9}`:`${o.len*v} ${o.len+9}`;if(o.fill)s.fillOpacity=v/(o.n||1)*.1};
+    function frame(t,dt){
+      for(const l of L){const[a,z]=l.t,n=l.els.length,C=l.at[n-1],w=n<9?1.3:Math.min(Math.max(2,n*.16),10),p=clamp((t-a)/(z-a)),u=p*(C+w);
+        if(p!==l.p){l.p=p;for(let i=0;i<n;i++)sew(l.els[i],clamp((u-l.at[i])/w));l.r.classList.toggle("todo",p<=0);l.r.classList.toggle("now",p>0&&p<1)}
+        const come=clamp((t-a+IN)/IN),gone=clamp((t-z)/.55),on=come>0&&gone<1;l.bot.style.display=on?"":"none";
+        /* הסוכן הולך לאורך המקומות שבהם תופרים, במהירות אחידה ובלי קפיצות */
+        const q=clamp(u-w*.5,0,C);let i=0;while(i<n-1&&l.at[i+1]<=q)i++;const A=l.st[i],B=l.st[Math.min(n-1,i+1)],e=i<n-1?(q-l.at[i])/(l.at[i+1]-l.at[i]):0,h=n<9?e*e*(3-2*e):e;let x=mix(A[0],B[0],h),y=mix(A[1],B[1],h);
+        if(come<1){x=mix(l.from[0],x,come);y=mix(l.from[1],y,come);l.x=x;l.y=y}else if(gone){x=mix(l.x0,l.to[0],gone);y=mix(l.y0,l.to[1],gone);l.x=x;l.y=y}else{const e=1-Math.exp(-dt*9);l.x+=(x-l.x)*e;l.y+=(y-l.y)*e;l.x0=l.x;l.y0=l.y}
+        if(on){l.bot.setAttribute("transform",`translate(${(l.x-1.08).toFixed(2)} ${(l.y-.9).toFixed(2)})scale(.18)`);l.bot.style.opacity=Math.min(1,Math.ceil(come*4)/4,1-Math.floor(gone*4)/4)}
+        /* החוט: מהסוכן אל התפר הקרוב שנתפר עכשיו, עד שהוא נגמר. רחוק מדי, אין חוט */
+        const live=j=>u>l.at[j]&&u<l.at[j]+w,tip=j=>{const o=l.els[j];return o.e.getPointAtLength(o.len*clamp((u-l.at[j])/w))},far=P=>Math.hypot(P.x-l.x,P.y-l.y);
+        if(!(l.o>=0&&live(l.o))){l.o=-1;let m=9;for(let j=0;j<n;j++)if(live(j)){const d=far(tip(j));if(d<m){m=d;l.o=j}}}
+        const P=l.o>=0&&p<1&&tip(l.o),v=P?clamp((6.5-far(P))/1.5):0;l.th.style.display=v?"":"none";if(v){l.th.setAttribute("x1",l.x);l.th.setAttribute("y1",l.y);l.th.setAttribute("x2",P.x);l.th.setAttribute("y2",P.y);l.th.style.opacity=v}}
+    }
+    function done(){cancelAnimationFrame(raf);io&&(io.disconnect(),io=null);if(!mode)return;mode="";box.classList.remove("wait","play");rows.forEach(b=>b.classList.remove("todo","now"));if(!L)return;over.style.display="none";for(const l of L){l.p=-1;for(const o of l.els){o.v=-1;o.e.style.cssText=""}}}
+    function play(){if(D.still)return;done();if(!L)build();rows.forEach(b=>show(b,true));mode="play";over.style.display="";let t=0,l=performance.now();for(const o of L.find(x=>x.k==="a").els)o.fill=1;frame(0,0);box.classList.add("play");
+      const f=n=>{const dt=Math.min(.05,(n-l)/1000);l=n;t+=dt;if(t>=END){done();watch();return}frame(t,dt);raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f);watch()}
+    /* יצאו מהקטע באמצע: גומרים מיד */
+    let eye=null;const watch=()=>{eye?.disconnect();eye=null;if(mode!=="play")return;eye=new IntersectionObserver(e=>{if(!e[e.length-1].isIntersecting){done();watch()}});eye.observe(box)};
+    rows.forEach(b=>b.addEventListener("click",()=>{done();watch();show(b,b.getAttribute("aria-pressed")!=="true")}));$(".cadr",box).addEventListener("click",play);
+    return{done,
+      wait(){mode="wait";rows.forEach(b=>b.classList.add("todo"));box.classList.add("wait");io=new IntersectionObserver(e=>{const x=e[e.length-1];if(x.intersectionRatio>=.55||x.intersectionRect.height>innerHeight*.5)play()},{threshold:[.2,.4,.55,.7],rootMargin:"0px 0px -80px"});io.observe(view)},
+      pass(){if(mode==="wait"&&box.getBoundingClientRect().bottom<0)done()}}
+  })();
+
   const talk=$(".talk"),lines=JSON.parse(talk.dataset.lines);let li=0;
   $(".doribtn").addEventListener("click",()=>{li=(li+1)%lines.length;talk.classList.remove("pop");void talk.offsetWidth;talk.textContent=lines[li];talk.classList.add("pop");D.redraw()});
   const still=$("[data-still]");
-  function setStill(v){D.still=v;root.classList.toggle("still",v);still.setAttribute("aria-pressed",v);if(v){cancelAnimationFrame(run);wait?.disconnect();night.classList.remove("wait","play");clock.textContent="בלילה";sewn("hero");sewn("say")}upd();D.redraw()}
+  function setStill(v){D.still=v;root.classList.toggle("still",v);still.setAttribute("aria-pressed",v);if(v){cancelAnimationFrame(run);wait?.disconnect();night.classList.remove("wait","play");clock.textContent="בלילה";sewn("hero");sewn("say");cad.done()}upd();D.redraw()}
   /* הכפתור בראש הדף ו"עצירת אנימציות" בתפריט הנגישות הם אותה בחירה. a11y.js שומר אותה ומודיע כאן */
   addEventListener("botik-still",e=>{if(e.detail!==D.still)setStill(e.detail)});
   still.addEventListener("click",()=>window.botikStill?botikStill(!D.still):setStill(!D.still));
@@ -109,7 +155,7 @@
   let mt=0;addEventListener("scroll",()=>{if(all.open||history.state?.y!=null){clearTimeout(mt);mt=setTimeout(mem,400)}},{passive:true});all.addEventListener("toggle",mem);all.addEventListener("click",e=>{if(e.target.closest("li a"))mem()});
 
   D.measure();{let p={};try{p=JSON.parse(localStorage.getItem("botik-a11y")||"{}")}catch{}if(p.s||(!p.m&&!matchMedia("(prefers-reduced-motion: no-preference)").matches))setStill(true)}
-  if(!D.still){night.classList.add("wait");const o=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){o.disconnect();night.classList.remove("wait");play()}}),{rootMargin:"0px 0px -22% 0px"});o.observe($(".nboard"))}
+  if(!D.still){cad.wait();night.classList.add("wait");const o=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){o.disconnect();night.classList.remove("wait");play()}}),{rootMargin:"0px 0px -22% 0px"});o.observe($(".nboard"))}
   const again2=()=>{D.measure();upd();D.redraw()};upd();addEventListener("load",again2);document.fonts?.ready.then(again2);
   if("ResizeObserver"in window)new ResizeObserver(again2).observe(document.body);else addEventListener("resize",again2);
 
