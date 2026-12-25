@@ -124,7 +124,7 @@ fit();addEventListener('resize',fit);addEventListener('load',again);document.add
     if(!sew)thr.style.setProperty('--p',(max>0?Math.max(0,Math.min(1,y/max)):0).toFixed(4));
     var dk=(end||foot).getBoundingClientRect().top;
     hd.classList.toggle('scrolled',y>8);hd.classList.toggle('ondark',dk<42);if(bar)bar.classList.toggle('off',dk<innerHeight*(end?.65:1)||/* בהגדלה הפס מחכה שהכותרת תעלה מעליו */document.documentElement.classList.contains('zoom')&&!!h1&&h1.getBoundingClientRect().bottom>innerHeight-90);
-    var c=-1;heads.forEach(function(h,i){if(h.getBoundingClientRect().top<170)c=i});
+    var c=-1;heads.forEach(function(h,i){if(h.getBoundingClientRect().top<200)c=i});
     if(c!==cur){cur=c;links.forEach(function(a,i){a.classList.toggle('on',i===c);if(i===c)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
   }
   addEventListener('scroll',function(){var y=scrollY;if(Math.abs(y-last)>6){hd.classList.toggle('away',y>last&&y>120&&!hd.contains(document.activeElement));last=y}upd()},{passive:true});
