@@ -87,8 +87,8 @@ main .row{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 10px}
 
 /* בלוק להעתקה */
 .block{position:relative;margin:16px 0 26px;border-radius:16px;background:var(--weave-d),var(--ink);color:#ececef;overflow:hidden}
-.block-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px 12px 12px;padding-inline:20px 12px;color:#c9c9d0;font-size:15px;line-height:1.35;border-block-end:2px dashed #3a3a41}
-.block-head>span{position:relative;min-inline-size:0;padding-inline-start:18px;overflow-wrap:anywhere}.block-head>span::before{content:"";position:absolute;inset-inline-start:0;inset-block-start:.42em;inline-size:8px;block-size:8px;background:var(--or)}
+.block-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px 12px 12px;padding-inline:20px 12px;color:#c9c9d0;font-size:15px;line-height:1.35;border-block-end:2px dashed #3a3a41}
+/* שם ארוך: הכפתור יורד שורה, ומילה לא נחתכת */.block-head>span{position:relative;flex:1 1 auto;inline-size:min-content;min-inline-size:0;max-inline-size:100%;box-sizing:border-box;padding-inline-start:18px;overflow-wrap:break-word}.block-head>.copy{margin-inline-start:auto}.block-head>span::before{content:"";position:absolute;inset-inline-start:0;inset-block-start:.42em;inline-size:8px;block-size:8px;background:var(--or)}
 .block pre{margin:0;padding:20px 22px 22px;font-family:var(--code);font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;text-align:start}
 .block pre.cmd{direction:ltr;text-align:left;color:var(--accent-light);white-space:pre;overflow-x:auto;overflow-wrap:normal}
 .block pre.prompt{font-family:var(--f);font-size:17px}
