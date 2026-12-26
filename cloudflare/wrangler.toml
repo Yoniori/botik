@@ -1,0 +1,15 @@
+# האתר botikagent.com ב-Cloudflare: קבצים בלבד, בלי קוד שרת.
+# מעלים רק דרך cloudflare/publish.sh, שבונה קודם את dist/ מהקבצים שבגיט.
+name = "botik-site"
+compatibility_date = "2026-11-01"
+workers_dev = false                # בלי כתובת ציבורית נוספת, כדי שלא יהיה עותק של האתר
+preview_urls = false
+
+# Route ולא Custom Domain: רשומות ה-DNS של גיטהאב נשארות, ולכן החזרה לאחור היא כיבוי העננה.
+# כל עוד הרשומות DNS only, הגולשים ממשיכים להגיע לגיטהאב גם אחרי ההעלאה.
+routes = [{ pattern = "botikagent.com/*", zone_name = "botikagent.com" }]
+
+[assets]
+directory = "../dist"
+html_handling = "none"             # הכתובות נשארות עם .html, כמו היום
+not_found_handling = "404-page"
