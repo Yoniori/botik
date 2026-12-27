@@ -15,6 +15,9 @@ fit();addEventListener('resize',fit);addEventListener('load',again);document.add
 (function(){
   var $=function(s,e){return (e||document).querySelector(s)},$$=function(s,e){return [].slice.call((e||document).querySelectorAll(s))};
   var WA='NzE3Mjk3NDQ1Mjc5',MSG='אהלן, הגעתי דרך האתר של בוטיק. הפנייה שלי: ';
+  /* במדריך, המילה שבטלאי הכתום נכנסת להודעה */
+  var KW=$('.kw'),CAN=$('link[rel=canonical]');
+  if(KW&&CAN&&/\/guides\/[\w-]+\.html$/.test(CAN.href)&&!/\/index\.html$/.test(CAN.href))MSG='אהלן, הגעתי דרך האתר של בוטיק, מהמדריך "'+KW.textContent.trim()+'". הפנייה שלי: ';
   $$('[data-contact="whatsapp"]').forEach(function(a){a.href='https://wa.me/'+atob(WA).split('').reverse().join('')+'?text='+encodeURIComponent(a.dataset.msg||MSG);if(matchMedia('(hover:hover) and (pointer:fine)').matches){a.target='_blank';a.rel='noopener'}});
 
   var hd=$('.hd'),thr=$('.thr'),bar=$('.bar'),main=$('#main'),end=$('.end'),foot=$('.dfoot'),h1=$('h1'),last=scrollY;
