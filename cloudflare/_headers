@@ -1,3 +1,21 @@
 # עשר דקות, כמו בגיטהאב
 /*
   Cache-Control: public, max-age=600
+
+# Cloudflare לא מציין את הקידוד בעצמו, ובלעדיו עברית בקובץ טקסט נראית כג'יבריש
+/*.html
+  Content-Type: text/html; charset=utf-8
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+/*.css
+  Content-Type: text/css; charset=utf-8
+/*.js
+  Content-Type: text/javascript; charset=utf-8
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+/
+  Content-Type: text/html; charset=utf-8
+/guides/
+  Content-Type: text/html; charset=utf-8
+/articles/
+  Content-Type: text/html; charset=utf-8
