@@ -65,8 +65,11 @@ if A == "dist":
     print(f"{len(files)} קבצים, זהים: {len(files) - len(bad)}")
     print("\n".join(bad))
     # לפני שהעננה דלוקה Cloudflare עלול רק להעביר את הדפים מגיטהאב. אז התוכן זהה, אבל ההעלאה לא נבדקה.
-    via_github = B in DIRECT and get(B, "/index.html")[5]
-    print("מי עונה:", "גיטהאב, דרך Cloudflare. ההעלאה עוד לא מוגשת!" if via_github else "השרת עצמו, לא גיטהאב")
+    # בכתובת רגילה המחשב עלול עוד לזכור את הכתובת הישנה, עד שעה אחרי שינוי ב-DNS.
+    via_github = get(B, "/index.html")[5]
+    print("מי עונה:", "השרת עצמו, לא גיטהאב" if not via_github else
+          "גיטהאב, דרך Cloudflare. ההעלאה עוד לא מוגשת!" if B in DIRECT else
+          "גיטהאב, ישירות. המחשב הזה עוד זוכר את הכתובת הישנה, או שהעננות כבויות")
     sys.exit(1 if bad else 2 if via_github else 0)
 
 with ThreadPoolExecutor(8) as ex:
