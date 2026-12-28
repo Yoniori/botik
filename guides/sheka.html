@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>איך לחבר את קלוד למייל, ליומן ולדרייב: 3 בקשות מוכנות | בוטיק</title>
-<meta name="description" content="איך מחברים את Claude למייל, ליומן ולדרייב, ושלוש בקשות מוכנות להעתקה: סיכום בוקר, חשבוניות החודש ומיילים שלא נענו.">
+<meta name="description" content="איך מחברים את קלוד (Claude) ל-Gmail, ליומן ולדרייב, באיזה מנוי, אילו הרשאות לתת ומה עושים כשהחיבור לא עובד. עם שלוש בקשות מוכנות להעתקה.">
 <link rel="canonical" href="https://botikagent.com/guides/sheka.html">
 <meta property="og:title" content="איך לחבר את קלוד למייל, ליומן ולדרייב: 3 בקשות מוכנות">
-<meta property="og:description" content="איך מחברים את Claude למייל, ליומן ולדרייב, ושלוש בקשות מוכנות להעתקה: סיכום בוקר, חשבוניות החודש ומיילים שלא נענו.">
+<meta property="og:description" content="איך מחברים את קלוד (Claude) ל-Gmail, ליומן ולדרייב, באיזה מנוי, אילו הרשאות לתת ומה עושים כשהחיבור לא עובד. עם שלוש בקשות מוכנות להעתקה.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://botikagent.com/guides/sheka.html">
 <meta property="og:image" content="https://botikagent.com/img/og.png">
@@ -19,7 +19,7 @@
 <meta property="og:locale" content="he_IL">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7f7f8">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://botikagent.com/guides/sheka.html#article","headline":"איך לחבר את קלוד למייל, ליומן ולדרייב","description":"איך מחברים את Claude למייל, ליומן ולדרייב, ושלוש בקשות מוכנות להעתקה: סיכום בוקר, חשבוניות החודש ומיילים שלא נענו.","inLanguage":"he","datePublished":"2026-11-25","url":"https://botikagent.com/guides/sheka.html","mainEntityOfPage":"https://botikagent.com/guides/sheka.html","author":{"@type":"Person","@id":"https://botikagent.com/#yehonatan","name":"יהונתן אורי","url":"https://botikagent.com/#me"},"publisher":{"@type":"Organization","@id":"https://botikagent.com/#org","name":"בוטיק","url":"https://botikagent.com/"},"isPartOf":{"@type":"WebSite","@id":"https://botikagent.com/#website","name":"בוטיק","url":"https://botikagent.com/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://botikagent.com/guides/sheka.html#article","headline":"איך לחבר את קלוד למייל, ליומן ולדרייב","description":"איך מחברים את קלוד (Claude) ל-Gmail, ליומן ולדרייב, באיזה מנוי, אילו הרשאות לתת ומה עושים כשהחיבור לא עובד. עם שלוש בקשות מוכנות להעתקה.","inLanguage":"he","datePublished":"2026-11-25","dateModified":"2026-12-29","url":"https://botikagent.com/guides/sheka.html","mainEntityOfPage":"https://botikagent.com/guides/sheka.html","author":{"@type":"Person","@id":"https://botikagent.com/#yehonatan","name":"יהונתן אורי","url":"https://botikagent.com/#me"},"publisher":{"@type":"Organization","@id":"https://botikagent.com/#org","name":"בוטיק","url":"https://botikagent.com/"},"isPartOf":{"@type":"WebSite","@id":"https://botikagent.com/#website","name":"בוטיק","url":"https://botikagent.com/"}}]}</script>
 <link href="../fonts/fonts.css" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%228%22%20fill%3D%22%23E8551E%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%225%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20stroke-dasharray%3D%223%202.4%22/%3E%3Ctext%20x%3D%2220%22%20y%3D%2229%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-weight%3D%22800%22%20font-size%3D%2224%22%20fill%3D%22%23fff%22%3E%D7%91%3C/text%3E%3C/svg%3E">
 <link href="../guide.css?v=736a4e79" rel="stylesheet">
@@ -38,15 +38,19 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <span class="kw" style="--n:3.4">שקע</span>
     <h1>איך לחבר את קלוד למייל, ליומן ולדרייב</h1>
     <p>שלושה צעדים לחיבור, ושלוש בקשות מוכנות להעתקה: סיכום בוקר, חשבוניות החודש ומיילים שלא נענו.</p>
-    <span class="checked"><a href="../index.html#me">יהונתן אורי, בוטיק</a>. המידע נבדק ב-25 בנובמבר 2026.<br>נכתב לפי דפי העזרה הרשמיים של Claude. בסוף יש קישורים למקור.</span>
+    <span class="checked"><a href="../index.html#me">יהונתן אורי, בוטיק</a>. המידע נבדק ב-29 בדצמבר 2026. עודכן ב-29 בדצמבר 2026.<br>נכתב לפי דפי העזרה הרשמיים של Claude. בסוף יש קישורים למקור.</span>
   </div>
 </div>
 
 <main class="wrap" id="main">
+  <p>קפיצה ל: <a href="#connect">איך מחברים</a> · <a href="#services">מייל, יומן ודרייב, כל אחד בנפרד</a> · <a href="#permissions">מה מותר לקלוד לעשות</a> · <a href="#prompts">הבקשות המוכנות</a> · <a href="#fix">כשהחיבור לא עובד</a> · <a href="#faq">שאלות נפוצות</a> · <a href="#sources">המקורות</a></p>
+
   <div class="needs">
     <h2>מה צריך לפני שמתחילים</h2>
     <ul>
-      <li>חשבון <bdi>Claude</bdi>. לפי דף העזרה, חיבורים מהספרייה זמינים בכל התוכניות, כולל החינמית.</li>
+      <li>חשבון <bdi>Claude</bdi>. החיבורים ל-<bdi>Gmail</bdi>, ליומן ולדרייב זמינים בכל התוכניות, כולל החינמית.</li>
+      <li>חשבון <bdi>Google</bdi>, של העסק או פרטי.</li>
+      <li>במנוי <bdi>Team</bdi> או <bdi>Enterprise</bdi>: מי שמנהל את חשבון קלוד של הארגון מוסיף את החיבור פעם אחת. בהרבה ארגונים חדשים הוא כבר מופעל. אחר כך כל עובד מתחבר עם החשבון שלו.</li>
       <li>לסיכום הבוקר האוטומטי: משימה מתוזמנת ב-<bdi>Cowork</bdi>, שזמינה רק במנוי בתשלום (<bdi>Pro</bdi>, <bdi>Max</bdi>, <bdi>Ultra</bdi>, <bdi>Team</bdi> או <bdi>Enterprise</bdi>).</li>
       <li>מחשב. התקנת חיבורים בטלפון עדיין בבטא.</li>
     </ul>
@@ -55,15 +59,56 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <h2>מה זה, בשורה אחת</h2>
   <p><bdi>MCP</bdi> (השיטה שמאחורי החיבורים) הוא שקע, כמו שקע חשמל: הוא מחבר את <bdi>Claude</bdi> לכלים שאתם כבר עובדים איתם, כמו המייל, היומן והדרייב. בלי חיבור, <bdi>Claude</bdi> רואה רק את מה שהדבקתם לו בשיחה.</p>
 
-  <h2>איך מחברים, בשלושה צעדים</h2>
+  <h2 id="connect">איך מחברים, בשלושה צעדים</h2>
   <ol>
-    <li>ב-<bdi>Claude</bdi> נכנסים ל<strong>התאמה אישית</strong> ← <strong>חיבורים</strong>.</li>
-    <li>בוחרים חיבור מהספרייה, למשל <bdi>Gmail</bdi>, היומן של <bdi>Google</bdi> או <bdi>Google Drive</bdi>, וקוראים את התיאור שלו.</li>
-    <li>לוחצים <strong>התחברות</strong>, נכנסים לחשבון, וקוראים מה החיבור מבקש לפני שמאשרים.</li>
+    <li>ב-<bdi>Claude</bdi> נכנסים ל<strong>התאמה אישית</strong> ← <strong>חיבורים</strong>. אפשר גם ישר מהקישור: <a class="ltr" href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">claude.ai/customize/connectors</a>.</li>
+    <li>בוחרים חיבור מהספרייה: <bdi>Gmail</bdi>, <bdi>Google Calendar</bdi> או <bdi>Google Drive</bdi>, וקוראים את התיאור שלו.</li>
+    <li>לוחצים <strong>התחברות</strong>, נכנסים לחשבון <bdi>Google</bdi>, קוראים מה החיבור מבקש ומאשרים.</li>
   </ol>
+  <p><strong>איך יודעים שזה הצליח?</strong> החיבור מופיע ברשימת החיבורים שלכם, בלי כפתור התחברות לידו.</p>
+  <p><strong>ואז, בשיחה:</strong> לוחצים על <bdi>+</bdi> ליד תיבת ההודעה, מוצאים את החיבור ומוודאים שהוא דלוק. מכאן פשוט שואלים בעברית.</p>
   <div class="tip">מתחילים בחיבור אחד, למשל המייל. שמות התפריטים בעברית עשויים להיות קצת שונים אצלכם.</div>
 
-  <h2>שלוש הבקשות המוכנות</h2>
+  <h2 id="services">מייל, יומן ודרייב: כל אחד בנפרד</h2>
+  <p>אלה שלושה חיבורים שונים. מחברים רק את מה שצריך, ואפשר להוסיף אחר כך.</p>
+  <div class="table-wrap" tabindex="0"><table>
+    <thead><tr><th>החיבור</th><th>מה קלוד קורא</th><th>מה הוא יכול לעשות</th></tr></thead>
+    <tbody>
+      <tr><td><strong><bdi>Gmail</bdi></strong></td><td>מחפש מיילים, קורא ומסכם. פותח צרופות עד כ-12 מגה.</td><td>כותב טיוטות, שולח, עונה, מעביר, מסדר בתוויות ומעביר לאשפה.</td></tr>
+      <tr><td><strong>היומן של <bdi>Google</bdi></strong></td><td>פגישות, משתתפים וזמנים פנויים, גם ביומנים ששיתפו אתכם.</td><td>מוסיף, משנה ומוחק פגישות, ועונה להזמנות.</td></tr>
+      <tr><td><strong><bdi>Google Drive</bdi></strong></td><td>מסמכים, גיליונות, מצגות, <bdi>PDF</bdi>, קובצי <bdi>Office</bdi> ותמונות.</td><td>יוצר קבצים. משתף, מזיז ומעביר לאשפה רק קבצים שהוא יצר.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>לחבר את קלוד ל-<bdi>Gmail</bdi></h3>
+  <p>זה החיבור שהכי כדאי להתחיל בו. אחרי שהוא דלוק, מדביקים את <a href="#unanswered">הבקשה למיילים שלא עניתם עליהם</a>: היא רק קוראת, ורואים מיד אם החיבור עובד. כדי שקלוד יקרא גם צרופות בשיחה רגילה, צריך שהאפשרות <bdi>Code execution and file creation</bdi> תהיה פעילה בהגדרות.</p>
+
+  <h3>לחבר את קלוד ליומן</h3>
+  <p>בקשה ראשונה לניסיון:</p>
+  <div class="block"><div class="block-head"><span>בשיחה חדשה</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">מה הפגישות שלי מחר, לפי שעה? איפה יש לי שעה פנויה, ואיפה יש שתי פגישות באותו זמן?
+אל תוסיף ואל תשנה שום דבר ביומן.</pre></div>
+  <p>כשקלוד מוסיף או משנה פגישה, היומן של <bdi>Google</bdi> יכול לשלוח מייל למוזמנים. לא רוצים? מוסיפים לבקשה: "בלי לשלוח הודעה למוזמנים".</p>
+
+  <h3>לחבר את קלוד לדרייב</h3>
+  <p>בקשה ראשונה לניסיון:</p>
+  <div class="block"><div class="block-head"><span>בשיחה חדשה</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">תחפש בדרייב שלי את המסמך האחרון על [שם הלקוח או הפרויקט].
+תסכם אותו בחמש שורות, ותרשום מה עוד פתוח ומי צריך לטפל בזה. תצרף קישור למסמך.
+אל תשנה שום קובץ.</pre></div>
+  <p>כדי שקלוד יערוך מסמך, גיליון או מצגת של <bdi>Google</bdi>, מוסיפים מאותה ספרייה גם את החיבור של <bdi>Google Docs</bdi>, <bdi>Google Sheets</bdi> או <bdi>Google Slides</bdi>.</p>
+
+  <h3>ומי שעובד עם אאוטלוק?</h3>
+  <p>יש חיבור אחר, <bdi>Microsoft 365</bdi>, גם הוא בכל התוכניות. חשבון פרטי, כמו <bdi>Outlook.com</bdi> או <bdi>Hotmail</bdi>, מחברים לבד דרך האתר של קלוד, בתוכניות <bdi>Free</bdi>, <bdi>Pro</bdi>, <bdi>Max</bdi> ו-<bdi>Ultra</bdi>. חשבון של עבודה צריך אישור של מנהל המערכת בארגון. <a href="https://claude.com/docs/connectors/microsoft/365" target="_blank" rel="noopener">הצעדים בדף הרשמי, באנגלית</a>.</p>
+
+  <h2 id="permissions">מה מותר לקלוד לעשות, ואיפה קובעים את זה</h2>
+  <p>אחרי שחיברתם, קלוד מחפש וקורא בלי לשאול. פעולה שמשנה משהו, כמו שליחת מייל או מחיקת פגישה, מתחילה במצב שבו הוא מבקש אישור. קובעים את זה בשלושה מקומות:</p>
+  <ol>
+    <li><strong>בדף של החיבור.</strong> נכנסים ל<a href="https://claude.ai/customize/connectors/yours" target="_blank" rel="noopener">רשימת החיבורים שלכם</a>, בוחרים למשל <bdi>Gmail</bdi>, ומוצאים את <bdi>Tool permissions</bdi>. לכל פעולה בוחרים: <bdi>Needs approval</bdi> (שואל לפני), <bdi>Always allow</bdi> (לא שואל) או <bdi>Blocked</bdi> (כבוי). רוצים שקלוד רק יקרא? מסמנים <bdi>Blocked</bdi> בפעולות השליחה והשינוי.</li>
+    <li><strong>בתיבת ההודעה.</strong> אם מופיעה שם בחירת מצב, <bdi>Manual</bdi> אומר שמאשרים כל שינוי. במצב <bdi>Auto</bdi> קלוד יכול לשלוח ולשנות בלי לשאול, אלא אם בדיקה אוטומטית עצרה את הפעולה.</li>
+    <li><strong>במשימה מתוזמנת.</strong> לכל משימה יש מצב אישור משלה. למשימה שנוגעת במייל בוחרים <bdi>Manual</bdi>.</li>
+  </ol>
+  <p>כשקלוד מבקש אישור, קוראים מה הוא עומד לעשות ובוחרים <bdi>Allow once</bdi>. בפעם הבאה הוא ישאל שוב.</p>
+
+  <h2 id="prompts">שלוש הבקשות המוכנות</h2>
 
   <h3>1. סיכום בוקר, כל יום לבד</h3>
   <p>ב-<bdi>Cowork</bdi> יוצרים <strong>משימה מתוזמנת</strong>, בוחרים "כל יום" ושעה, למשל 8:00, ומדביקים:</p>
@@ -88,7 +133,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
 אל תשלח ואל תעביר שום דבר. אני בודק ושולח בעצמי.</pre></div>
   <div class="warn">בודקים כל שורה בטבלה מול החשבונית עצמה לפני ששולחים. לא בדקתי איך <bdi>Claude</bdi> קורא חשבוניות בעברית, ובכל פורמט זה יכול להיות אחרת.</div>
 
-  <h3>3. מיילים שעוד לא עניתי עליהם</h3>
+  <h3 id="unanswered">3. מיילים שעוד לא עניתי עליהם</h3>
   <p>בקשה בקריאה בלבד, טובה לניסיון הראשון אחרי שחיברתם את המייל:</p>
   <div class="block"><div class="block-head"><span>בשיחה חדשה</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">תסכם לי את המיילים מהשבוע האחרון שעוד לא עניתי עליהם.
 לכל אחד: מי שלח, מה הוא רוצה ומה הדחיפות. תמיין מהדחוף ביותר.
@@ -101,8 +146,40 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <li><strong>מי מאשר?</strong> כל שליחה, מחיקה או תשלום: רק אתם. ובמשימה מתוזמנת לא נותנים לו לשלוח שום דבר. דף השימוש הבטוח ב-<bdi>Cowork</bdi> ממליץ לא לתזמן משימות ששולחות הודעות בשמכם.</li>
   </ol>
 
-  <h2>מקורות רשמיים</h2>
+  <h2 id="fix">כשהחיבור לא עובד</h2>
+  <ul>
+    <li><strong>קלוד עונה שאין לו גישה למייל:</strong> לוחצים על <bdi>+</bdi> בשיחה ובודקים שהחיבור דלוק.</li>
+    <li><strong>ליד החיבור כתוב <bdi>Reconnect</bdi>:</strong> קלוד איבד את הגישה לחשבון. לוחצים ומתחברים שוב.</li>
+    <li><strong>השגיאה חוזרת:</strong> בדף של החיבור לוחצים <bdi>Disconnect</bdi>, ומחברים מחדש. עדיין לא? פותחים חלון פרטי, סוגרים לשוניות אחרות של קלוד ומנסים שם.</li>
+    <li><strong>גם זה לא עזר:</strong> נכנסים ל-<a class="ltr" href="https://myaccount.google.com/connections" target="_blank" rel="noopener">myaccount.google.com/connections</a>, מוצאים את החיבור של <bdi>Claude</bdi> ומוחקים אותו. את השורה הנפרדת של הכניסה לקלוד עם <bdi>Google</bdi> משאירים. אחר כך מחברים שוב.</li>
+    <li><strong>כתוב <bdi>Access blocked</bdi>, או שצריך אישור של מנהל:</strong> זה חשבון <bdi>Google</bdi> של ארגון. מנהל המערכת מאשר את <bdi>Claude</bdi> בממשק הניהול של <bdi>Google</bdi>, תחת <bdi dir="ltr">Security &gt; Access and data control &gt; API controls &gt; Manage third-party app access</bdi>, מחכים כ-15 דקות ומנסים שוב.</li>
+    <li><strong>החיבור לא מופיע ברשימה:</strong> במנוי <bdi>Team</bdi> או <bdi>Enterprise</bdi> מבקשים ממי שמנהל את חשבון קלוד בארגון להוסיף אותו.</li>
+    <li><strong>צרופה לא נפתחת:</strong> בודקים שהיא קטנה מכ-12 מגה, ושהאפשרות <bdi>Code execution and file creation</bdi> פעילה.</li>
+  </ul>
+
+  <h2 id="faq">שאלות נפוצות</h2>
+  <h3>אפשר לחבר את קלוד למייל בחינם?</h3>
+  <p>כן. החיבורים ל-<bdi>Gmail</bdi>, ליומן ולדרייב כלולים גם בתוכנית <bdi>Free</bdi>. מנוי בתשלום צריך בשביל סיכום בוקר שרץ לבד, כי משימות מתוזמנות לא כלולות בחינמית.</p>
+  <h3>קלוד יכול לשלוח מיילים במקומי?</h3>
+  <p>כן. הוא יכול לשלוח, לענות ולהעביר. בברירת המחדל, מחוץ למצב <bdi>Auto</bdi>, הוא מבקש אישור לפני כל שליחה. <a href="#permissions">כאן רואים איפה קובעים את זה</a>.</p>
+  <h3>איפה מקלידים את הסיסמה של <bdi>Google</bdi>?</h3>
+  <p>בדף הכניסה של <bdi>Google</bdi>, שנפתח בזמן החיבור. לא כותבים סיסמה בשיחה עם קלוד.</p>
+  <h3>המיילים שלי משמשים לאימון של קלוד?</h3>
+  <p>לפי דף העזרה, <bdi>Anthropic</bdi> לא מאמנת את המודלים על המידע מהחיבורים האלה. בחשבון פרטי (<bdi>Free</bdi>, <bdi>Pro</bdi>, <bdi>Max</bdi> או <bdi>Ultra</bdi>) שבו אישרתם להשתמש בשיחות לאימון, מה שהעתקתם מהמייל לשיחה, ותשובות של קלוד עם פרטים ממנו, כן יכולים לשמש לזה.</p>
+  <h3>איפה נשמר מה שקלוד קרא?</h3>
+  <p>בשרתים של <bdi>Anthropic</bdi>, יחד עם השיחה. מוחקים את השיחה, והמידע שנשלף בה נמחק איתה. ב-<bdi>Claude Duet</bdi> מידע שכבר נקרא יכול להישאר גם במשימות ובזיכרון.</p>
+  <h3>זה עובד גם בטלפון?</h3>
+  <p>כן. מחברים במחשב, ואז החיבור זמין גם באפליקציה של קלוד לאייפון ולאנדרואיד, באותו חשבון.</p>
+  <h3>איך מנתקים?</h3>
+  <p>ב<a href="https://claude.ai/customize/connectors/yours" target="_blank" rel="noopener">רשימת החיבורים</a> בוחרים את החיבור ולוחצים <bdi>Disconnect</bdi>. חשבון ה-<bdi>Google</bdi> עצמו נשאר כמו שהיה.</p>
+
+  <h2 id="sources">מקורות רשמיים</h2>
   <ul class="sources">
+    <li><bdi>Gmail</bdi>, יומן ודרייב: <a class="ltr" href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors" target="_blank" rel="noopener">support.claude.com/en/articles/10166901</a></li>
+    <li>החיבור ל-<bdi>Gmail</bdi>: <a class="ltr" href="https://claude.com/docs/connectors/google/gmail" target="_blank" rel="noopener">claude.com/docs/connectors/google/gmail</a></li>
+    <li>החיבור ליומן: <a class="ltr" href="https://claude.com/docs/connectors/google/calendar" target="_blank" rel="noopener">claude.com/docs/connectors/google/calendar</a></li>
+    <li>החיבור לדרייב: <a class="ltr" href="https://claude.com/docs/connectors/google/drive" target="_blank" rel="noopener">claude.com/docs/connectors/google/drive</a></li>
+    <li>החיבור ל-<bdi>Microsoft 365</bdi>: <a class="ltr" href="https://claude.com/docs/connectors/microsoft/365" target="_blank" rel="noopener">claude.com/docs/connectors/microsoft/365</a></li>
     <li>חיבורים: <a class="ltr" href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" target="_blank" rel="noopener">support.claude.com/en/articles/11176164</a></li>
     <li>חיבור מותאם אישית: <a class="ltr" href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">support.claude.com/en/articles/11175166</a></li>
     <li>משימות מתוזמנות ב-<bdi>Cowork</bdi>: <a class="ltr" href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork" target="_blank" rel="noopener">support.claude.com/en/articles/13854387</a></li>
