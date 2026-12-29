@@ -19,7 +19,7 @@
 <meta property="og:locale" content="he_IL">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7f7f8">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://botikagent.com/guides/kapso.html#article","headline":"תבנית לסוכן מכירות בוואטסאפ ומדריך חיבור","description":"תבנית לסוכן מכירות בוואטסאפ עם Kapso וקלוד קוד: תמונות, מלאי, קרוסלה, שיחות קודמות, טופס שכבר מולא, הזמנה וקישור לתשלום.","inLanguage":"he","datePublished":"2026-12-01","url":"https://botikagent.com/guides/kapso.html","mainEntityOfPage":"https://botikagent.com/guides/kapso.html","author":{"@type":"Person","@id":"https://botikagent.com/#yehonatan","name":"יהונתן אורי","url":"https://botikagent.com/#me"},"publisher":{"@type":"Organization","@id":"https://botikagent.com/#org","name":"בוטיק","url":"https://botikagent.com/"},"isPartOf":{"@type":"WebSite","@id":"https://botikagent.com/#website","name":"בוטיק","url":"https://botikagent.com/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://botikagent.com/guides/kapso.html#article","headline":"תבנית לסוכן מכירות בוואטסאפ ומדריך חיבור","description":"תבנית לסוכן מכירות בוואטסאפ עם Kapso וקלוד קוד: תמונות, מלאי, קרוסלה, שיחות קודמות, טופס שכבר מולא, הזמנה וקישור לתשלום.","inLanguage":"he","datePublished":"2026-12-01","dateModified":"2026-12-29","url":"https://botikagent.com/guides/kapso.html","mainEntityOfPage":"https://botikagent.com/guides/kapso.html","author":{"@type":"Person","@id":"https://botikagent.com/#yehonatan","name":"יהונתן אורי","url":"https://botikagent.com/#me"},"publisher":{"@type":"Organization","@id":"https://botikagent.com/#org","name":"בוטיק","url":"https://botikagent.com/"},"isPartOf":{"@type":"WebSite","@id":"https://botikagent.com/#website","name":"בוטיק","url":"https://botikagent.com/"}}]}</script>
 <link href="../fonts/fonts.css" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%228%22%20fill%3D%22%23E8551E%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%225%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20stroke-dasharray%3D%223%202.4%22/%3E%3Ctext%20x%3D%2220%22%20y%3D%2229%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-weight%3D%22800%22%20font-size%3D%2224%22%20fill%3D%22%23fff%22%3E%D7%91%3C/text%3E%3C/svg%3E">
 <style>
@@ -54,8 +54,8 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
     <span class="kw" style="--n:5.0">קאפסו</span>
     <h1>תבנית לסוכן מכירות בוואטסאפ ומדריך חיבור</h1>
     <p>לקוחה שולחת תמונה של זר פרחים. הסוכן מבין מה רואים בה, בודק במלאי, מציג לה זרים ופותח טופס שכבר מולא. אחרי שהיא מאשרת, הוא רושם הזמנה ושולח קישור לתשלום. <strong>כל השיחה קורית בוואטסאפ.</strong> בונים אותו עם <bdi>Kapso</bdi>, השירות שבו הסוכן פועל, ועם קלוד קוד, ומחברים אותו למערכות של העסק.</p>
-    <p><a href="#template">לתבנית</a> · <a href="#claude">לחיבור קלוד קוד</a> · <a href="#agent">לבניית הסוכן</a></p>
-    <span class="checked"><a href="../index.html#me">יהונתן אורי, בוטיק</a>. המידע נבדק ב-30 בנובמבר וב-1 בדצמבר 2026.<br>הצעדים והפקודות לפי התיעוד הרשמי. התבנית, הפרומפטים ושמות הכלים שמחברים הם הצעה שלנו.</span>
+    <p><a href="#connect">איך מחברים את קלוד לוואטסאפ</a> · <a href="#template">לתבנית</a> · <a href="#claude">לחיבור קלוד קוד</a> · <a href="#agent">לבניית הסוכן</a></p>
+    <span class="checked"><a href="../index.html#me">יהונתן אורי, בוטיק</a>. המידע נבדק ב-29 בדצמבר 2026. עודכן ב-29 בדצמבר 2026.<br>הצעדים והפקודות לפי התיעוד הרשמי. התבנית, הפרומפטים ושמות הכלים שמחברים הם הצעה שלנו.</span>
   </div>
 </div>
 
@@ -72,6 +72,16 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   </ol>
   <p><strong>וקלוד קוד עוזר לבנות את הסוכן.</strong> דרך ה-<bdi>MCP</bdi> של <bdi>Kapso</bdi> (החיבור ביניהם), ועם ההרשאות המתאימות, הוא יכול ליצור, לעדכן ולפרסם תהליכי עבודה, וליצור ולפרוס פונקציות. אפשר להיעזר בו גם כדי להכין את הטופס. התהליך הפעיל ב-<bdi>Kapso</bdi> הוא זה שמטפל בלקוחות. כשהתהליך והטריגר שלו פעילים, הודעה חדשה מתחילה אותו.</p>
   <p class="note">המקור: <a href="https://docs.kapso.ai/docs/flows/step-types/agent-node#built-in-tools" target="_blank" rel="noopener">תמונות ושיחות קודמות</a>, <a href="https://docs.kapso.ai/docs/flows/step-types/agent-node#custom-tools" target="_blank" rel="noopener">חיבור למערכות</a>, <a href="https://docs.kapso.ai/docs/flows/step-types/agent-ui-skills" target="_blank" rel="noopener">קרוסלה, טופס, כפתורים וקישור לתשלום</a>, <a href="https://docs.kapso.ai/docs/whatsapp/mcp#tools" target="_blank" rel="noopener">בנייה דרך <bdi>MCP</bdi></a> ו<a href="https://docs.kapso.ai/docs/flows/triggers#whatsapp-message-trigger" target="_blank" rel="noopener">הפעלה בהודעה חדשה</a>. המסקנה שהסוכן מתחיל גם כשהחנות סגורה היא שלנו, כי בתיאור הטריגר אין תנאי של שעות פתיחה.</p>
+
+  <h2 id="connect">איך מחברים את קלוד לוואטסאפ?</h2>
+  <p>מחברים מספר עסקי ל-<bdi>Kapso</bdi>, ואז מחברים את קלוד ל-<bdi>Kapso</bdi>. זה עובד עם מספר של וואטסאפ עסקי. באפליקציה של קלוד לא צריך טרמינל:</p>
+  <ol>
+    <li>פותחים פרויקט ב-<bdi>Kapso</bdi> ו<a href="#start">מחברים מספר</a>.</li>
+    <li>בקלוד נכנסים ל-<bdi dir="ltr">Customize → Connectors</bdi> ומוסיפים <bdi>custom connector</bdi> עם הכתובת <code>https://api.kapso.ai/mcp</code>. בתוכניות <bdi>Team</bdi> ו-<bdi>Enterprise</bdi> בעלים של הארגון מוסיף אותו.</li>
+    <li>מתחברים ל-<bdi>Kapso</bdi> ובוחרים פרויקט.</li>
+  </ol>
+  <p>ברירת המחדל היא קריאה בלבד: קלוד יכול לקרוא מידע מ-<bdi>Kapso</bdi> ולענות לכם עליו. כדי שהוא גם ישלח הודעות, מוסיפים לו את ההרשאה <code>mcp:messages:send</code>. רוצים סוכן שעונה ללקוחות לבד? זה המשך המדריך.</p>
+  <p class="note">המקור: <a href="https://docs.kapso.ai/docs/whatsapp/mcp#claude" target="_blank" rel="noopener">התיעוד של <bdi>Kapso</bdi></a></p>
 
   <h2 id="template">התבנית לסוכן</h2>
   <p>היא בנויה לפי המכירה שבסיפור למעלה. מחליפים את מה שבסוגריים המרובעים, ומתאימים לעסק. יש בה חמישה חלקים: הוראות, כלים שמחברים, טופס, הודעות עם תמונות וכפתורים, ושיחות בדיקה. השאלה עם הפרטים משיחה קודמת, ומילוי הטופס בהם, הם שילוב שלנו.</p>
@@ -485,7 +495,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <ul>
     <li>בוחרים <code>kapso</code>, לוחצים <bdi>Enter</bdi> ובוחרים <strong><bdi>Authenticate</bdi></strong>.</li>
     <li>בדפדפן נכנסים ל-<bdi>Kapso</bdi> ובוחרים את הפרויקט.</li>
-    <li>ברירת המחדל היא <bdi>Read only</bdi>. כדי לבנות, בוחרים <strong><bdi>Custom</bdi></strong> ומסמנים את ההרשאות לפעולות שצריך. אין צורך ב-<bdi>Full access</bdi>.</li>
+    <li>ברירת המחדל היא <bdi>Read only</bdi>. כדי לבנות, בוחרים <strong><bdi>Custom</bdi></strong>. לכל תחום בוחרים <bdi>Off</bdi>, <bdi>Read</bdi> או <bdi>All</bdi>, ואפשר לפתוח תחום ולסמן רק את ההרשאות שצריך. אין צורך ב-<bdi>Full access</bdi>.</li>
   </ul>
   <div class="table-wrap parts"><table>
     <thead><tr><th scope="col">מה רוצים לעשות</th><th scope="col">ההרשאה בתיעוד</th></tr></thead>
@@ -507,7 +517,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <div class="block"><div class="block-head"><span>פרומפט 1 · תוכנית</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">אני רוצה לבנות ב-Kapso את סוכן המכירות שמתואר בתבנית בסוף.
 הסוכן צריך להבין תמונה, לבדוק מלאי, להציג קרוסלה, לקרוא שיחות קודמות, לפתוח טופס שכבר מולא בפרטים הידועים, לרשום הזמנה ולשלוח קישור לתשלום.
 
-קודם תבדוק בכלים של Kapso, ב-search_docs ובפעולת help, איך בונים כל חלק ואילו הרשאות צריך. אם חסר מידע, תגיד מה חסר ואל תנחש.
+קודם תבדוק בכלי search של Kapso, ואם הוא לא זמין אז בתיעוד שב-docs.kapso.ai, איך בונים כל חלק ואילו הרשאות צריך. אם חסר מידע, תגיד מה חסר ואל תנחש.
 
 תציג לי תוכנית קצרה:
 1. מה כבר יש ב-Kapso ומה מחברים.
@@ -571,10 +581,10 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   </ul>
   <h3>איך מכינים אותו</h3>
   <ol>
-    <li><strong>יוצרים טיוטת <bdi>Flow</bdi>.</strong> אפשר במטא: ב-<bdi>WhatsApp Manager</bdi> נכנסים ל-<bdi>Account tools → Flows</bdi>. אפשר גם לבקש מקלוד ליצור טיוטה דרך כלי <code>whatsapp_flows</code>, עם הרשאות הקריאה והכתיבה. נותנים לו את הקובץ מחלק 3 ומבקשים במפורש לא לפרסם.</li>
+    <li><strong>יוצרים טיוטת <bdi>Flow</bdi>.</strong> אפשר במטא: ב-<bdi>WhatsApp Manager</bdi> נכנסים ל-<bdi>Account tools → Flows</bdi>. אפשר גם לבקש מקלוד ליצור טיוטה דרך הכלי <code>create_whatsapp_flow</code>, עם הרשאות הקריאה והכתיבה. נותנים לו את הקובץ מחלק 3 ומבקשים במפורש לא לפרסם.</li>
     <li><strong>מסנכרנים.</strong> אם יצרתם במטא, נכנסים ב-<bdi>Kapso</bdi> ל-<strong><bdi>WhatsApp → Flows</bdi></strong> ולוחצים על <strong><bdi>Sync flows</bdi></strong>.</li>
     <li><strong>מתאימים ובודקים.</strong> פותחים את הטופס. ב-<strong><bdi>Editor</bdi></strong> שמים את הקובץ, וב-<strong><bdi>Info</bdi></strong> מגדירים את מספר הוואטסאפ. בודקים את המסך ואת השדות בתצוגה המקדימה.</li>
-    <li><strong>מפרסמים.</strong> אחרי שהטופס מוכן, לוחצים על <strong><bdi>Publish</bdi></strong>. טופס שפורסם במטא אי אפשר להחזיר לטיוטה, ולכן משלימים את הבדיקה של הטיוטה קודם.</li>
+    <li><strong>מפרסמים.</strong> אחרי שהטופס מוכן, לוחצים על <strong><bdi>Publish</bdi></strong>. נפתח חלון שבודק את הטופס מול מטא, ומשם מפרסמים. טופס שפורסם במטא אי אפשר להחזיר לטיוטה, ולכן משלימים את הבדיקה של הטיוטה קודם.</li>
   </ol>
   <p>אחרי הפרסום, מוסיפים אותו לסוכן לפי <a href="#messages">חלק 4</a>. אם אין עדיין אימות במטא, ממשיכים באותו תהליך, עם שאלות בצ'אט וכפתורי אישור במקום הטופס. הטופס יצטרף אחרי שכל התנאים מתקיימים.</p>
   <p class="note">המקור: <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/gettingstarted" target="_blank" rel="noopener">התנאים של מטא</a>, <a href="https://docs.kapso.ai/docs/whatsapp/flows/overview" target="_blank" rel="noopener">אימות העסק</a>, <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/flowjson" target="_blank" rel="noopener">יצירה במטא</a>, <a href="https://docs.kapso.ai/docs/whatsapp/flows/kapso-integration#dashboard-workflow" target="_blank" rel="noopener">סנכרון, עריכה ופרסום ב-<bdi>Kapso</bdi></a>, <a href="https://docs.kapso.ai/docs/flows/step-types/agent-ui-skills#whatsapp-flow-skills" target="_blank" rel="noopener">החשבון והחיבור לסוכן</a> ו<a href="https://docs.kapso.ai/docs/whatsapp/mcp#tools" target="_blank" rel="noopener">יצירה ופרסום דרך <bdi>MCP</bdi></a></p>

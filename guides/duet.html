@@ -19,7 +19,7 @@
 <meta property="og:locale" content="he_IL">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7f7f8">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://botikagent.com/guides/duet.html#article","headline":"Claude Duet: העוזר שמתחיל לעבוד לפני שמבקשים","description":"איך מתקינים את Claude Duet, מחברים מייל ויומן, ומה לבקש ממנו: 5 בקשות מוכנות לבעל עסק, כללים לפעולות בלי אישור, ואיפה בודקים קרדיט.","inLanguage":"he","datePublished":"2026-12-11","url":"https://botikagent.com/guides/duet.html","mainEntityOfPage":"https://botikagent.com/guides/duet.html","author":{"@type":"Person","@id":"https://botikagent.com/#yehonatan","name":"יהונתן אורי","url":"https://botikagent.com/#me"},"publisher":{"@type":"Organization","@id":"https://botikagent.com/#org","name":"בוטיק","url":"https://botikagent.com/"},"isPartOf":{"@type":"WebSite","@id":"https://botikagent.com/#website","name":"בוטיק","url":"https://botikagent.com/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://botikagent.com/guides/duet.html#article","headline":"Claude Duet: העוזר שמתחיל לעבוד לפני שמבקשים","description":"איך מתקינים את Claude Duet, מחברים מייל ויומן, ומה לבקש ממנו: 5 בקשות מוכנות לבעל עסק, כללים לפעולות בלי אישור, ואיפה בודקים קרדיט.","inLanguage":"he","datePublished":"2026-12-11","dateModified":"2026-12-29","url":"https://botikagent.com/guides/duet.html","mainEntityOfPage":"https://botikagent.com/guides/duet.html","author":{"@type":"Person","@id":"https://botikagent.com/#yehonatan","name":"יהונתן אורי","url":"https://botikagent.com/#me"},"publisher":{"@type":"Organization","@id":"https://botikagent.com/#org","name":"בוטיק","url":"https://botikagent.com/"},"isPartOf":{"@type":"WebSite","@id":"https://botikagent.com/#website","name":"בוטיק","url":"https://botikagent.com/"}}]}</script>
 <link href="../fonts/fonts.css" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%228%22%20fill%3D%22%23E8551E%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%225%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20stroke-dasharray%3D%223%202.4%22/%3E%3Ctext%20x%3D%2220%22%20y%3D%2229%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-weight%3D%22800%22%20font-size%3D%2224%22%20fill%3D%22%23fff%22%3E%D7%91%3C/text%3E%3C/svg%3E">
 <style>
@@ -48,15 +48,16 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <div class="wrap">
     <span class="kw" style="--n:4.0">דואט</span>
     <h1><bdi>Claude Duet</bdi>: העוזר שמתחיל לעבוד לפני שמבקשים</h1>
-    <p>כותבים לו כמו לאדם. הוא קורא את המייל והיומן, שולח כל בוקר סיכום של היום, מכין טיוטות ומחכה לאישור שלכם. מ-10 בדצמבר 2026 הוא פתוח למנויים בתשלום, בלי רשימת המתנה, וזמין גם בישראל. כאן ההתקנה, החיבור הראשון ו-5 בקשות מוכנות לבעל עסק.</p>
-    <span class="checked"><a href="../index.html#me">יהונתן אורי, בוטיק</a>. המידע נבדק ב-11 בדצמבר 2026.</span>
+    <p>קלוד דואט (<bdi>Claude Duet</bdi>) הוא סוכן <bdi>AI</bdi> לעבודה של <bdi>Anthropic</bdi>, החברה שמאחורי קלוד. כותבים לו כמו לאדם, והוא קורא את המייל והיומן, שולח כל בוקר סיכום של היום, מכין טיוטות ומחכה לאישור שלכם. הוא כלול במנויים <bdi>Pro</bdi>, <bdi>Max</bdi>, <bdi>Ultra</bdi> ו-<bdi>Team</bdi>, בלי רשימת המתנה, וזמין גם בישראל. כאן ההתקנה, החיבור הראשון ו-5 בקשות מוכנות לבעל עסק.</p>
+    <span class="checked"><a href="../index.html#me">יהונתן אורי, בוטיק</a>. המידע נבדק ב-29 בדצמבר 2026. עודכן ב-29 בדצמבר 2026.</span>
   </div>
 </div>
 
 <main class="wrap" id="main">
   <p>קפיצה ל: <a href="#install">התקנה</a> · <a href="#connect">חיבור ראשון</a> · <a href="#requests">5 בקשות מוכנות</a> · <a href="#rules">כללים</a> · <a href="#credit">קרדיט</a></p>
 
-  <h2 id="what">מה הוא עושה</h2>
+  <h2 id="what">מה זה קלוד דואט, ומה הוא עושה</h2>
+  <p>בצ'אט הרגיל אתם פותחים שיחה ושואלים. קלוד דואט מתחיל לבד: הוא בודק מה חדש באפליקציות שחיברתם, ופונה אליכם עם מה שדורש החלטה. מ-10 בדצמבר 2026 הוא פתוח למנויי <bdi>Pro</bdi>, <bdi>Max</bdi>, <bdi>Ultra</bdi> ו-<bdi>Team</bdi>, במדינות שבהן הוא זמין.</p>
   <ul>
     <li><strong>תדריך בוקר.</strong> כל בוקר הוא שולח סיכום של היום והעדיפויות שלכם.</li>
     <li><strong>עובד ברקע.</strong> לאורך היום הוא בודק את האפליקציות המחוברות כל כמה שעות, מקדם משימות וחוזר להתכתבויות שנעצרו באמצע.</li>
@@ -68,7 +69,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <ul>
     <li>חשבון קלוד בתוכנית בתשלום: <bdi>Pro</bdi>, <bdi>Max</bdi>, <bdi>Ultra</bdi> או <bdi>Team</bdi>. בתוכנית החינמית הוא לא זמין.</li>
     <li>תוכנית שמחויבת באחת מ-153 המדינות שבהן דואט זמין. ישראל ביניהן.</li>
-    <li>השימוש בו נספר במגבלות הרגילות של התוכנית שלכם. תדריך הבוקר והבדיקות ברקע נספרים במגבלה השבועית.</li>
+    <li>בלי תוספת תשלום מעבר למנוי. השימוש בו נספר במגבלות הרגילות של התוכנית שלכם. תדריך הבוקר והבדיקות ברקע נספרים במגבלה השבועית.</li>
   </ul>
 
   <h2 id="install">התקנה</h2>
@@ -108,7 +109,7 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <p class="note">בעברית: ״כל שישי בשלוש, תכין לי סיכום של השבוע: מה נסגר, מה פתוח ומי לא קיבל תשובה.״</p>
 
   <h2 id="rules">כללים: מה הוא עושה בלי לשאול</h2>
-  <p>אומרים לו פעם אחת אילו צעדים מותר לו לעשות בלי לשאול, והוא שומר את זה ככלל קבוע. משנים כלל בהודעה אליו, או ב-<bdi dir="ltr">Settings &gt; Rules</bdi>.</p>
+  <p>אומרים לו פעם אחת אילו צעדים מותר לו לעשות בלי לשאול, והוא שומר את זה ככלל קבוע. משנים כלל בהודעה אליו, או בהגדרות: <bdi dir="ltr">Settings &gt; Rules</bdi> או <bdi>Rules and instructions</bdi>.</p>
   <div class="block"><div class="block-head"><span>דוגמה לכלל</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt" dir="ltr" style="direction:ltr;text-align:left">You can save drafts and add calendar events with no guests without asking. Before any email goes out from me, ask me first.</pre></div>
   <p class="note">בעברית: ״מותר לך לשמור טיוטות ולהוסיף ליומן אירועים בלי משתתפים, בלי לשאול. לפני כל מייל שיוצא ממני, תשאל אותי.״</p>
   <ul>
@@ -119,16 +120,16 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   </ul>
 
   <h2 id="credit">יש לי קרדיט?</h2>
-  <p>נכנסים באתר ל-<bdi dir="ltr">Settings &gt; Usage</bdi>. אם יש לכם קרדיט של דואט, הוא מופיע שם. לפי <bdi>Anthropic</bdi>, הוא ניתן לחשבונות נבחרים בארה״ב.</p>
+  <p>נכנסים באתר ל-<bdi dir="ltr">Settings &gt; Usage</bdi>. אם יש לכם קרדיט של דואט, הוא מופיע שם. לפי <bdi>Anthropic</bdi>, הוא ניתן לחשבונות נבחרים בארה״ב שהיו להם דואט ותוכנית בתשלום לפני 23 בנובמבר 2026, והוא נגמר ב-8 בינואר 2027.</p>
 
   <h2 id="sources">המקורות</h2>
   <ul class="sources">
     <li>מתחילים עם <bdi>Claude Duet</bdi>: <a class="ltr" href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet" target="_blank" rel="noopener">support.claude.com/en/articles/17631495</a></li>
     <li>היציאה משלב הניסיון: <a class="ltr" href="https://claude.com/changelog/claude-duet-out-of-research-preview" target="_blank" rel="noopener">claude.com/changelog/claude-duet-out-of-research-preview</a></li>
     <li>דף המוצר: <a class="ltr" href="https://claude.com/product/claude-duet" target="_blank" rel="noopener">claude.com/product/claude-duet</a></li>
-    <li>הקרדיט: <a class="ltr" href="https://support.claude.com/en/articles/18518702-claude-duet-promotional-credit" target="_blank" rel="noopener">support.claude.com/en/articles/18518702</a></li>
+    <li>הקרדיט: <a class="ltr" href="https://support.claude.com/en/articles/18518702-claude-duet-promotional-credit-november-offer" target="_blank" rel="noopener">support.claude.com/en/articles/18518702</a></li>
   </ul>
-  <p class="note">המדריך נכון למקורות מ-11 בדצמבר 2026.</p>
+  <p class="note">המדריך נכון למקורות מ-29 בדצמבר 2026.</p>
 
   <nav class="needs" aria-labelledby="related">
     <h2 id="related">עוד מדריכים להמשך</h2>

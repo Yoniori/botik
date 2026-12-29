@@ -19,7 +19,7 @@
 <meta property="og:locale" content="he_IL">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7f7f8">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://botikagent.com/guides/hatkana.html#article","headline":"איך להתקין קלוד קוד (Claude Code)","description":"מדריך בעברית להתקנת Claude Code: מהאפליקציה בלי טרמינל, או בפקודה אחת.","inLanguage":"he","datePublished":"2026-11-24","url":"https://botikagent.com/guides/hatkana.html","mainEntityOfPage":"https://botikagent.com/guides/hatkana.html","author":{"@type":"Person","@id":"https://botikagent.com/#yehonatan","name":"יהונתן אורי","url":"https://botikagent.com/#me"},"publisher":{"@type":"Organization","@id":"https://botikagent.com/#org","name":"בוטיק","url":"https://botikagent.com/"},"isPartOf":{"@type":"WebSite","@id":"https://botikagent.com/#website","name":"בוטיק","url":"https://botikagent.com/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://botikagent.com/guides/hatkana.html#article","headline":"איך להתקין קלוד קוד (Claude Code)","description":"מדריך בעברית להתקנת Claude Code: מהאפליקציה בלי טרמינל, או בפקודה אחת.","inLanguage":"he","datePublished":"2026-11-24","dateModified":"2026-12-29","url":"https://botikagent.com/guides/hatkana.html","mainEntityOfPage":"https://botikagent.com/guides/hatkana.html","author":{"@type":"Person","@id":"https://botikagent.com/#yehonatan","name":"יהונתן אורי","url":"https://botikagent.com/#me"},"publisher":{"@type":"Organization","@id":"https://botikagent.com/#org","name":"בוטיק","url":"https://botikagent.com/"},"isPartOf":{"@type":"WebSite","@id":"https://botikagent.com/#website","name":"בוטיק","url":"https://botikagent.com/"}}]}</script>
 <link href="../fonts/fonts.css" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%228%22%20fill%3D%22%23E8551E%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%225%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20stroke-dasharray%3D%223%202.4%22/%3E%3Ctext%20x%3D%2220%22%20y%3D%2229%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-weight%3D%22800%22%20font-size%3D%2224%22%20fill%3D%22%23fff%22%3E%D7%91%3C/text%3E%3C/svg%3E">
 <link href="../guide.css?v=736a4e79" rel="stylesheet">
@@ -37,8 +37,8 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <div class="wrap">
     <span class="kw" style="--n:5.0">התקנה</span>
     <h1>איך להתקין קלוד קוד (<bdi>Claude Code</bdi>)</h1>
-    <p>שתי דרכים להתחיל: מהאפליקציה למחשב, בלי טרמינל, או בפקודה אחת בטרמינל (החלון שבו כותבים פקודות למחשב).</p>
-    <span class="checked"><a href="../index.html#me">יהונתן אורי, בוטיק</a>. המידע נבדק ב-24 בנובמבר 2026.<br>לפי התיעוד הרשמי. דברים משתנים מהר, ולכן בסוף יש קישורים למקור.</span>
+    <p>קלוד קוד להורדה נמצא באתר הרשמי, <a class="ltr" href="https://claude.com/download">claude.com/download</a>. יש שתי דרכים להתחיל: האפליקציה למחשב, בלי טרמינל, או פקודה אחת בטרמינל (החלון שבו כותבים פקודות למחשב).</p>
+    <span class="checked"><a href="../index.html#me">יהונתן אורי, בוטיק</a>. המידע נבדק ב-29 בדצמבר 2026. עודכן ב-29 בדצמבר 2026.<br>לפי התיעוד הרשמי. בסוף יש קישורים למקור.</span>
   </div>
 </div>
 
@@ -46,20 +46,21 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <div class="needs">
     <h2>מה צריך לפני שמתחילים</h2>
     <ul>
-    <li><strong>מנוי בתשלום ל-<bdi>Claude</bdi>:</strong> <bdi>Pro</bdi>, <bdi>Max</bdi>, <bdi>Ultra</bdi>, <bdi>Team</bdi> או <bdi>Enterprise</bdi>. התוכנית החינמית לא כוללת את <bdi>Claude Code</bdi>.</li>
+    <li><strong>מנוי בתשלום ל-<bdi>Claude</bdi>:</strong> <bdi>Pro</bdi>, <bdi>Max</bdi>, <bdi>Ultra</bdi>, <bdi>Team</bdi> או <bdi>Enterprise</bdi>. התוכנית החינמית לא כוללת את <bdi>Claude Code</bdi>. <a href="claude-code.html#price">כמה עולה כל תוכנית</a></li>
     <li>מחשב: מק או וינדוס (בלינוקס האפליקציה היא גרסת ניסיון).</li>
+    <li>תיקייה חדשה, ריקה או עם עותקים של קבצים, לניסיון הראשון.</li>
   </ul>
-    <p class="warnline">⚠️ עובדים על <strong>תיקייה חדשה לניסוי</strong>, לא על קבצים חשובים (פירוט בסעיף "משימה ראשונה בטוחה").</p>
   </div>
   <h2>מה זה, בשורה אחת</h2>
-  <p>Claude הרגיל רץ באתר ובאפליקציה (בטלפון ובמחשב): מדברים איתו, מעלים קובץ, ומקבלים תשובה או קובץ. Claude Code מקבל תיקייה שלמה: קורא את הקבצים, עורך אותם ומריץ פקודות, לפי מה שאתם מבקשים במילים. הוא רץ במחשב שלכם, או בדפדפן ב-<code>claude.ai/code</code> על פרויקט שלכם.</p>
+  <p>Claude הרגיל רץ באתר ובאפליקציה (בטלפון ובמחשב): מדברים איתו, מעלים קובץ, ומקבלים תשובה או קובץ. Claude Code מקבל תיקייה שלמה: קורא את הקבצים, עורך אותם ומריץ פקודות, לפי מה שאתם מבקשים במילים. הוא רץ במחשב שלכם, או בדפדפן ב-<code>claude.ai/code</code> על פרויקט שלכם. <a href="claude-code.html">מה זה קלוד קוד, כמה זה עולה ולמי זה מתאים</a></p>
 
   <h2>דרך א: בלי טרמינל (מומלץ למתחילים)</h2>
   <ol>
-    <li>מורידים את אפליקציית Claude למחשב מהאתר הרשמי ומתקינים.</li>
+    <li>מורידים את אפליקציית Claude למחשב מהאתר הרשמי, <a class="ltr" href="https://claude.com/download">claude.com/download</a>, ומתקינים. קלוד קוד נמצא בתוכה.</li>
     <li>מתחברים עם החשבון שלכם.</li>
-    <li>לוחצים על הלשונית <strong>Code</strong>.</li>
-    <li>בוחרים תיקייה לעבוד עליה (<strong>Open folder</strong>).</li>
+    <li>לוחצים על הלשונית <strong>Code</strong>, בראש סרגל הצד.</li>
+    <li>בוחרים <strong><bdi>Local</bdi></strong> (עבודה במחשב שלכם), ואז תיקייה לעבוד עליה (<strong><bdi>Open folder</bdi></strong>).</li>
+    <li>בשורה שמתחת לתיבת הכתיבה בוחרים במצב <strong><bdi>Manual</bdi></strong>, שבו הוא שואל לפני שהוא משנה קבצים. אם הבחירה לא שם, לוחצים על <strong>+</strong> ואז על <strong><bdi>Permission mode</bdi></strong>.</li>
     <li>כותבים מה אתם רוצים, במילים רגילות. למשל: "תסביר לי מה יש בתיקייה הזאת".</li>
     <li>בודקים את השינויים שהוא מציע לפני שמאשרים.</li>
   </ol>
@@ -87,22 +88,25 @@ claude</pre></div>
 
   <h2>משימה ראשונה בטוחה</h2>
   <ul>
-    <li>עובדים על <strong>תיקייה חדשה לניסוי</strong>, לא על קבצים חשובים.</li>
+    <li>עובדים על <strong>תיקייה חדשה לניסיון</strong>. רוצים לנסות על קבצים שלכם? מעתיקים אליה עותק.</li>
     <li>מבקשים משהו פשוט: "תבנה לי דף אינטרנט אחד עם שם העסק שלי ושעות הפעילות".</li>
-    <li>משאירים את המצב שבו הוא <strong>מבקש אישור לפני כל שינוי</strong>. רק כשמבינים מה הוא עושה, מרפים.</li>
+    <li>עובדים במצב <strong><bdi>Manual</bdi></strong>, שבו הוא <strong>מבקש אישור לפני שהוא משנה קבצים</strong>. בטרמינל לוחצים <code>Shift+Tab</code> עד שכתוב מתחת לתיבת הכתיבה <code>manual mode on</code>. אחרי שמכירים את דרך העבודה שלו, אפשר לעבור למצב אחר.</li>
   </ul>
 
   <h2>שלושה טיפים</h2>
   <ol>
     <li>כתבו כמו לעובד חדש: מה המטרה, מה אסור, מה התוצאה שאתם מצפים לה.</li>
-    <li>אל תתנו לו גישה לסיסמאות או לקבצים רגישים.</li>
+    <li>פתחו לו תיקייה אחת, רק עם מה שצריך למשימה. סיסמאות וקבצים רגישים נשארים במקום אחר.</li>
     <li>אם משהו לא ברור, שאלו אותו "מה בדיוק אתה עומד לעשות?" לפני שמאשרים.</li>
   </ol>
+
+  <p>מחפשים משימה ראשונה אמיתית? <a href="router.html">האינטרנט בבית איטי, ומוצאים איפה זה נתקע</a>, עם בקשות להעתקה.</p>
 
   <h2>מקורות רשמיים</h2>
   <ul class="sources">
     <li>התחלה מהירה: <a class="ltr" href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">code.claude.com/docs/en/quickstart</a></li>
     <li>האפליקציה למחשב: <a class="ltr" href="https://code.claude.com/docs/en/desktop-quickstart" target="_blank" rel="noopener">code.claude.com/docs/en/desktop-quickstart</a></li>
+    <li>מצבי האישור: <a class="ltr" href="https://code.claude.com/docs/en/permission-modes">code.claude.com/docs/en/permission-modes</a></li>
     <li>התקנה מתקדמת ופתרון בעיות: <a class="ltr" href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">code.claude.com/docs/en/setup</a></li>
   </ul>
 
