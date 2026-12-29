@@ -22,6 +22,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://botikagent.com/architects.html#page","name":"מחברים את קלוד לאוטוקאד ולרוויט במשרד שלכם","description":"יהונתן מבוטיק מחבר את קלוד לאוטוקאד ולרוויט, לאדריכלים, מהנדסים ומעצבי פנים. מה קלוד עושה בשרטוט ובמודל, ואיך זה עובד במשרד.","inLanguage":"he","url":"https://botikagent.com/architects.html","publisher":{"@type":"Organization","@id":"https://botikagent.com/#org","name":"בוטיק","url":"https://botikagent.com/"},"isPartOf":{"@type":"WebSite","@id":"https://botikagent.com/#website","name":"בוטיק","url":"https://botikagent.com/"}}]}</script>
 <link href="fonts/fonts.css" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%228%22%20fill%3D%22%23E8551E%22/%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%225%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20stroke-dasharray%3D%223%202.4%22/%3E%3Ctext%20x%3D%2220%22%20y%3D%2229%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-weight%3D%22800%22%20font-size%3D%2224%22%20fill%3D%22%23fff%22%3E%D7%91%3C/text%3E%3C/svg%3E">
+<style>
+.block pre.prompt{unicode-bidi:isolate;direction:rtl}
+</style>
 <link href="guide.css?v=736a4e79" rel="stylesheet">
 <link href="a11y.css?v=2e47c1e9" rel="stylesheet">
 <script id="a11y-boot">(function(){try{var p=JSON.parse(localStorage.getItem('botik-a11y')||'{}'),h=document.documentElement;
@@ -76,6 +79,24 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
       <tr><td><strong>מודל ברוויט</strong></td><td>ממספר חדרים ודלתות, בונה לוחות ומכין גיליונות. <a href="guides/revit.html#requests">חמש בקשות</a></td></tr>
     </tbody>
   </table></div>
+  <h2 id="requests">שלוש בקשות להעתקה, לניסיון ראשון</h2>
+  <p>אחרי <a href="guides/autocad.html#install">שהחיבור מותקן</a>, שמים עותק של שרטוט בתיקיית העבודה ומדביקים בקלוד קוד. שלוש הבקשות רק קוראות ומסכמות, והשרטוט נשאר כמו שהוא.</p>
+  <h3>1. מה יש בקובץ שקיבלתי?</h3>
+  <div class="block"><div class="block-head"><span>מדביקים בקלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">תפתח את plan.dxf דרך החיבור לאוטוקאד. רק תקרא ממנו, בלי לשנות אותו.
+תגיד לי באיזו יחידת מידה הוא מצויר, ותכין טבלה של השכבות: שם השכבה, כמה פריטים יש בה, ומה לדעתך היא מכילה.
+בסוף תרשום שכבות ריקות, ושכבות שנראות כפולות.</pre></div>
+  <h3>2. מה השטח של כל חדר, וכמה דלתות וחלונות יש?</h3>
+  <div class="block"><div class="block-head"><span>מדביקים בקלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">תפתח את plan.dxf דרך החיבור לאוטוקאד. רק תקרא ממנו, בלי לשנות אותו.
+תמדוד את השטח של כל קו סגור בשכבה A-AREA, ותתאים לו את שם החדר שכתוב בתוכו.
+תספור דלתות וחלונות לפי שם הבלוק. אם שני בלוקים יושבים על אותה נקודה, תספור אחד ותכתוב לי איפה זה.
+תראה לי טבלה אחת, ורשימה של מה שלא הצלחת למדוד.</pre></div>
+  <p>שם השכבה הוא דוגמה. כותבים במקומו את השכבה שלכם. <a href="articles/ktav-kamuyot.html#prepare">איך מכינים שרטוט שאפשר למדוד</a>.</p>
+  <h3>3. מה חסר לפני ששולחים ליועץ?</h3>
+  <div class="block"><div class="block-head"><span>מדביקים בקלוד קוד</span><button class="copy" type="button">העתקה</button></div><pre tabindex="0" class="prompt">תפתח את plan.dxf דרך החיבור לאוטוקאד. רק תקרא ממנו, בלי לשנות אותו.
+תכין לי רשימת בדיקה לפני שליחה: חדרים בלי שם, טקסטים שנמצאים בשכבה 0, בלוקים שיושבים פעמיים על אותה נקודה ושכבות ריקות.
+לכל דבר שמצאת תכתוב איפה הוא בשרטוט. אני מחליט מה לתקן.</pre></div>
+  <p>עובדים ברוויט? <a href="guides/revit.html#requests">חמש בקשות מוכנות, מקומה פשוטה ועד סט גיליונות</a>.</p>
+
   <h2 id="accurate">כמה זה מדויק?</h2>
   <p>ציירנו לבדיקה דירה של חמישה חדרים. החיבור מדד את כולם, והשטחים יצאו זהים לחישוב לפי המידות. הדיוק תלוי בסדר של השרטוט: קו סגור לכל חדר, ובלוק לכל סוג דלת. <a href="articles/ktav-kamuyot.html">המספרים, ואיך מכינים את השרטוט</a>.</p>
   <h2 id="how">איך זה עובד אצלכם במשרד</h2>
@@ -116,6 +137,13 @@ if(p.s){h.classList.add('a11y-still');var mm=window.matchMedia;window.matchMedia
   <p>לא. קלוד לוקח את העבודה שחוזרת על עצמה. אתם בודקים ומחליטים.</p>
   <h3>אפשר לנסות לבד קודם?</h3>
   <p>כן. <a href="guides/autocad.html">המדריך להתקנה של קלוד באוטוקאד</a> פתוח לכולם, ויש גם <a href="articles/">מאמרים לאדריכלים</a> עם בדיקות ובקשות להעתקה.</p>
+
+  <h2 id="guides">כל המדריכים והמאמרים לאדריכלים</h2>
+  <ul>
+    <li><strong>מתקינים לבד:</strong> <a href="guides/autocad.html">חיבור קלוד לאוטוקאד</a> · <a href="guides/revit.html">חיבור קלוד לרוויט</a></li>
+    <li><strong>פרקי הסדרה:</strong> <a href="guides/archive.html">דף ישן הופך לשרטוט</a> · <a href="guides/finishes.html">ריצוף, תקרה וכמויות</a> · <a href="guides/autocad4.html">משרבוט לבניין</a> · <a href="guides/apartment.html">תוכנית דירה להדמיה</a></li>
+    <li><strong>בדיקות והשוואות:</strong> <a href="articles/ktav-kamuyot.html">כתב כמויות</a> · <a href="articles/autolisp.html">ליספ</a> · <a href="articles/autocad-mac.html">אוטוקאד במק</a> · <a href="articles/autodesk-assistant.html"><bdi>Autodesk Assistant</bdi> מול קלוד</a></li>
+  </ul>
 
   <h2 id="who">מי מחבר</h2>
   <p>אני יהונתן אורי. למדתי מדעי המחשב עם התמחות במדעי הנתונים, ועבדתי שנתיים ב-&#8288;<bdi>Wiser</bdi> כמנתח הטמעת <bdi>AI</bdi>. ב-2026 פתחתי את בוטיק. אני לא מוכר כלי מסוים. מתחילים מהעסק, ואם משהו לא שווה את זה, אני אומר. <a href="index.html#me">עוד עליי</a></p>
