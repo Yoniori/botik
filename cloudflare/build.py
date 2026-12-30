@@ -5,7 +5,7 @@
 
 wrangler מעלה מהדיסק ולא מגיט. לכן לא מפנים אותו לשורש המאגר, אלא לתיקייה הזאת.
 """
-import os, shutil, subprocess, sys
+import json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
@@ -23,6 +23,25 @@ for f in files:
     dst = os.path.join(DIST, f)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     shutil.copyfile(os.path.join(ROOT, f), dst)
+
+# פרטי המוכר בדף התנאים. המאגר ציבורי, ולכן בגיט יש רק סוגריים, והפרטים נכנסים כאן מקובץ מקומי. בלי הפרטים לא מעלים
+TERMS, LOCAL = os.path.join(DIST, "terms.html"), os.path.join(os.path.dirname(ROOT), "academy/learner-area/terms-course.py")
+KEYS = ["מספר עוסק או זהות", "כתובת למכתבים", "מייל"]
+page = open(TERMS, encoding="utf-8").read()
+if any(f"[{k}]" in page for k in KEYS):
+    line = re.search(r"^SELLER = (\{.*\})$", open(LOCAL, encoding="utf-8").read(), re.M) if os.path.exists(LOCAL) else None
+    seller = json.loads(line[1]) if line else {}
+    if not all(seller.get(k) for k in KEYS):
+        shutil.rmtree(DIST)
+        sys.exit("חסרים פרטי המוכר לדף התנאים. לא מעלים.")
+    secret = [re.sub(r"\D", "", seller[KEYS[0]]), seller[KEYS[1]]]
+    for f in files:
+        if any(s.encode() in open(os.path.join(ROOT, f), "rb").read() for s in secret):
+            shutil.rmtree(DIST)
+            sys.exit(f"פרט אישי נמצא במאגר הציבורי, בקובץ {f}. לא מעלים.")
+    for k in KEYS:
+        page = page.replace(f"[{k}]", seller[k])
+    open(TERMS, "w", encoding="utf-8").write(page)
 
 # כתובות שגיטהאב מגיש היום בלי .html, ותיקיות
 rules, pages = [], [f for f in files if f.endswith(".html")]
