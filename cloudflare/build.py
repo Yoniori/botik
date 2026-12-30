@@ -24,24 +24,20 @@ for f in files:
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     shutil.copyfile(os.path.join(ROOT, f), dst)
 
-# פרטי המוכר בדף התנאים. המאגר ציבורי, ולכן בגיט יש רק סוגריים, והפרטים נכנסים כאן מקובץ מקומי. בלי הפרטים לא מעלים
-TERMS, LOCAL = os.path.join(DIST, "terms.html"), os.path.join(os.path.dirname(ROOT), "academy/learner-area/terms-course.py")
-KEYS = ["מספר עוסק או זהות", "כתובת למכתבים", "מייל"]
-page = open(TERMS, encoding="utf-8").read()
-if any(f"[{k}]" in page for k in KEYS):
-    line = re.search(r"^SELLER = (\{.*\})$", open(LOCAL, encoding="utf-8").read(), re.M) if os.path.exists(LOCAL) else None
-    seller = json.loads(line[1]) if line else {}
-    if not all(seller.get(k) for k in KEYS):
+# פרטים אישיים לא עולים לאתר, באף קובץ. הם נמצאים רק בשרת של הקורס, והקונה רואה אותם שם לפני התשלום (הוראה של יונתן, 30.12.2026).
+# הרשימה עצמה בקובץ מקומי שלא נמצא במאגר. בלעדיה אי אפשר לבדוק, ולכן לא מעלים
+LOCAL = os.path.join(os.path.dirname(ROOT), "academy/learner-area/terms-course.py")
+line = re.search(r"^SELLER = (\{.*\})$", open(LOCAL, encoding="utf-8").read(), re.M) if os.path.exists(LOCAL) else None
+seller = json.loads(line[1]) if line else {}
+if len(seller) != 3 or not all(seller.values()):
+    shutil.rmtree(DIST)
+    sys.exit("אי אפשר לבדוק שאין באתר פרטים אישיים: הקובץ המקומי חסר או לא מלא. לא מעלים.")
+private = [v for v in seller.values()] + [n for v in seller.values() for n in re.findall(r"\d{7,}", v)]
+for f in files:
+    data = open(os.path.join(DIST, f), "rb").read()
+    if any(s.encode() in data for s in private):
         shutil.rmtree(DIST)
-        sys.exit("חסרים פרטי המוכר לדף התנאים. לא מעלים.")
-    secret = [re.sub(r"\D", "", seller[KEYS[0]]), seller[KEYS[1]]]
-    for f in files:
-        if any(s.encode() in open(os.path.join(ROOT, f), "rb").read() for s in secret):
-            shutil.rmtree(DIST)
-            sys.exit(f"פרט אישי נמצא במאגר הציבורי, בקובץ {f}. לא מעלים.")
-    for k in KEYS:
-        page = page.replace(f"[{k}]", seller[k])
-    open(TERMS, "w", encoding="utf-8").write(page)
+        sys.exit(f"פרט אישי נמצא בקובץ {f}. לא מעלים.")
 
 # כתובות שגיטהאב מגיש היום בלי .html, ותיקיות
 rules, pages = [], [f for f in files if f.endswith(".html")]
