@@ -8,8 +8,8 @@
 !course.html
 !course/
 !course/*
-!course/lesson-1/
-!course/lesson-1/*
+!course/lesson-1*/
+!course/lesson-1*/*
 !robots.txt
 !sitemap.xml
 !guides/
